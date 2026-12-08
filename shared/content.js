@@ -804,84 +804,95 @@
         es:'El kit de herramientas móvil para ingenieros de hardware y redes.'
       },
       description:{
-        'zh-Hans':'NetPulse 专为 iPhone 与 iPad 设计，集成 BLE/GATT 调试、局域网设备扫描、ONVIF 摄像头管理、RTSP 极速预览及网络链路诊断。全本地运行，零云端依赖。',
-        'zh-Hant':'NetPulse 專為 iPhone 與 iPad 設計，整合 BLE/GATT 除錯、區域網路裝置掃描、ONVIF 攝影機管理、RTSP 極速預覽及網路鏈路診斷。全本機執行，零雲端依賴。',
-        en:'NetPulse is an on-device field toolkit for iPhone & iPad, combining BLE/GATT debugging, LAN discovery, ONVIF camera management, RTSP live preview, and network link diagnostics. Zero cloud dependencies.',
-        ja:'NetPulse は iPhone & iPad 向けに設計されたポータブル診断ツールです。BLE/GATT デバッグ、LAN 機器検出、ONVIF カメラ管理、RTSP プレビュー、ネットワーク診断を完全ローカルで提供します。',
-        ko:'NetPulse는 iPhone 및 iPad를 위한 모바일 툴킷으로 BLE/GATT 디버깅, 로컬 네트워크 장치 검색, ONVIF 카메라 관리, RTSP 실시간 프리뷰 및 네트워크 진단을 100% 로컬에서 지원합니다.',
-        de:'NetPulse ist das mobile Toolkit für iPhone & iPad: BLE/GATT-Debugging, LAN-Erkennung, ONVIF-Kamerasteuerung, RTSP-Live-Vorschau und Netzwerkdiagnose. Komplett lokal ohne Cloud.',
-        fr:'NetPulse est la boîte à outils mobile pour iPhone et iPad : débogage BLE/GATT, découverte réseau local, caméras ONVIF, aperçu RTSP et diagnostic réseau. Entièrement local, zéro cloud.',
-        es:'NetPulse es el kit de herramientas para iPhone y iPad: depuración BLE/GATT, escaneo de red local, cámaras ONVIF, vista previa RTSP y diagnóstico de red. 100% local y sin nube.'
+        'zh-Hans':'NetPulse 专为 iPhone 与 iPad 设计，集成 BLE/GATT 调试与固件升级、局域网与 SNMPv1/v2c/v3 运维诊断、ONVIF/RTSP(S) 监控云台与对讲、链路测速及现场记录。端侧本地优先运行，支持可选私有 iCloud 机位同步，无开发者自建云服务器。',
+        'zh-Hant':'NetPulse 專為 iPhone 與 iPad 設計，整合 BLE/GATT 除錯與韌體升級、區域網路與 SNMPv1/v2c/v3 維運診斷、ONVIF/RTSP(S) 監控雲台與對講、鏈路測速及現場紀錄。端側本機優先執行，支援可選私有 iCloud 機位同步，無開發者自建雲端伺服器。',
+        en:'NetPulse is a local-first field toolkit for iPhone & iPad combining BLE/GATT debugging and OTA firmware updates, LAN & SNMPv1/v2c/v3 diagnostics, ONVIF/RTSP(S) cameras with PTZ and talkback, link checks, and Field Reports, with optional private iCloud camera sync and no developer servers.',
+        ja:'NetPulse は iPhone & iPad 向けのローカル優先診断ツールです。BLE/GATT デバッグ・OTA 更新、LAN・SNMPv1/v2c/v3 診断、ONVIF/RTSP(S) カメラ制御と通話、回線診断、現場レポートを統合し、任意のプライベート iCloud 同期に対応（独自サーバーなし）。',
+        ko:'NetPulse는 iPhone 및 iPad용 로컬 우선 툴킷으로 BLE/GATT 디버깅 및 OTA 업데이트, LAN 및 SNMPv1/v2c/v3 진단, ONVIF/RTSP(S) 카메라 제어·통화, 링크 테스트 및 현장 리포트를 제공하며 선택적 비공개 iCloud 동기화를 지원합니다(개발자 서버 없음).',
+        de:'NetPulse ist das lokale Diagnose-Toolkit für iPhone & iPad: BLE/GATT-Debugging & OTA-Updates, LAN- & SNMPv1/v2c/v3-Analyse, ONVIF/RTSP(S)-Kameras mit PTZ & Gegensprechen, Link-Tests und Einsatzberichte – mit optionalem privatem iCloud-Sync ohne eigene Server.',
+        fr:'NetPulse est une boîte à outils locale pour iPhone et iPad : débogage BLE/GATT et mises à jour OTA, diagnostic LAN & SNMPv1/v2c/v3, caméras ONVIF/RTSP(S) avec PTZ et interphonie, tests de lien et rapports de terrain, avec sync iCloud privée optionnelle et sans serveur développeur.',
+        es:'NetPulse es un kit local para iPhone y iPad que integra depuración BLE/GATT y OTA, diagnóstico LAN y SNMPv1/v2c/v3, cámaras ONVIF/RTSP(S) con PTZ e interfonía, pruebas de enlace e informes de campo, con sincronización privada iCloud opcional y sin servidores propios.'
       },
       features:[
-        ['BLE 雷达与 GATT 调试','BLE Scanner & GATT Console','Scanner BLE & Console GATT','BLE-Scanner & GATT-Konsole','Escáner BLE y Consola GATT','BLE 레이더 및 GATT 디버거','BLE スキャン & GATT コンソール','BLE 雷達與 GATT 除錯'],
-        ['局域网发现与端口扫描','LAN Discovery & Port Scan','Découverte LAN & Scan de ports','LAN-Erkennung & Port-Scan','Detección LAN y Escaneo de puertos','LAN 장치 검색 및 포트 스캔','LAN 機器検索 & ポートスキャン','區域網路搜尋與連接埠掃描'],
-        ['ONVIF 监控与 RTSP 预览','ONVIF Cameras & RTSP Live','Caméras ONVIF & Aperçu RTSP','ONVIF-Kameras & RTSP-Live','Cámaras ONVIF y RTSP directo','ONVIF 카메라 및 RTSP 프리뷰','ONVIF カメラ & RTSP プレビュー','ONVIF 監控與 RTSP 預覽'],
-        ['链路诊断与带宽测速','Link Diagnostics & Speed Test','Diagnostic de liaison & Test de débit','Diagnose & Geschwindigkeitstest','Diagnóstico de red y Test de velocidad','네트워크 진단 및 속도 측정','回線診断 & スピードテスト','鏈路診斷與頻寬測速']
+        ['BLE 雷达与 GATT 终端','BLE Radar & GATT Console','Radar BLE & Console GATT','BLE-Radar & GATT-Konsole','Radar BLE y Consola GATT','BLE 레이더 및 GATT 터미널','BLE レーダー & GATT 端末','BLE 雷達與 GATT 終端'],
+        ['局域网发现与 SNMP 运维','LAN Discovery & SNMP Diagnostics','Découverte LAN & SNMP','LAN-Erkennung & SNMP-Diagnose','Detección LAN y SNMP','LAN 검색 및 SNMP 진단','LAN 検索 & SNMP 運用','區域網路搜尋與 SNMP 維運'],
+        ['ONVIF 安防与 RTSP/RTSPS 预览','ONVIF Cameras & RTSP/RTSPS','Caméras ONVIF & RTSP/RTSPS','ONVIF-Kameras & RTSP/RTSPS','Cámaras ONVIF y RTSP/RTSPS','ONVIF 카메라 및 RTSP/RTSPS','ONVIF カメラ & RTSP/RTSPS','ONVIF 安防與 RTSP/RTSPS 預覽'],
+        ['链路诊断、测速与现场记录','Link Diagnostics, Speed & Field Reports','Diagnostic, Débit & Rapports','Diagnose, Speedtest & Berichte','Diagnóstico, Velocidad e Informes','링크 진단, 속도 측정 및 현장 리포트','回線診断・速度測定・現場レポート','鏈路診斷、測速與現場紀錄']
       ],
       featuresDetail:[
         {
-          title:{'zh-Hans':'BLE 雷达与 GATT 调试','zh-Hant':'BLE 雷達與 GATT 除錯',en:'BLE Scanner & GATT Console',ja:'BLE スキャン & GATT コンソール',ko:'BLE 레이더 및 GATT 디버거',de:'BLE-Scanner & GATT-Konsole',fr:'Scanner BLE & Console GATT',es:'Escáner BLE y Consola GATT'},
-          desc:{'zh-Hans':'实时 RSSI 曲线、广播包结构化解析、特征值读写与监听，支持 Nordic DFU / MCUmgr 固件升级。','zh-Hant':'即時 RSSI 曲線、廣播封包結構化解析、特徵值讀寫與監聽，支援 Nordic DFU / MCUmgr 韌體升級。',en:'Live RSSI charts, parsed advertisement packets, read/write/notify console, and Nordic DFU / MCUmgr firmware updates.',ja:'リアルタイム RSSI グラフ、パケット解析、キャラクタリスティック読み書き、Nordic DFU / MCUmgr ファームウェア更新。',ko:'실시간 RSSI 신호 차트, 브로드캐스트 패킷 분석, 특성 읽기/쓰기/구독 및 Nordic DFU / MCUmgr 펌웨어 업데이트.',de:'Echtzeit-RSSI-Diagramme, Paket-Parser, Lesen/Schreiben/Benachrichtigungen und Nordic DFU / MCUmgr-Updates.',fr:'Graphiques RSSI en direct, analyse des trames, lecture/écriture/notification et mises à jour Nordic DFU / MCUmgr.',es:'Gráficos RSSI en tiempo real, análisis de tramas, lectura/escritura/notificación y actualización Nordic DFU / MCUmgr.'}
+          title:{'zh-Hans':'BLE 雷达与 GATT 终端','zh-Hant':'BLE 雷達與 GATT 終端',en:'BLE Radar & GATT Console',ja:'BLE レーダー & GATT 端末',ko:'BLE 레이더 및 GATT 터미널',de:'BLE-Radar & GATT-Konsole',fr:'Radar BLE & Console GATT',es:'Radar BLE y Consola GATT'},
+          desc:{'zh-Hans':'实时 RSSI 曲线与 4,057 厂商 / 1,357 UUID 离线 SIG 字典，支持外设模拟、L2CAP CoC、标准运动健康解码与趋势图、条件宏、Swift/ESP32/Python 代码生成及 Nordic DFU / MCUboot / SUIT 固件升级。','zh-Hant':'即時 RSSI 曲線與 4,057 廠商 / 1,357 UUID 離線 SIG 字典，支援周邊模擬、L2CAP CoC、標準運動健康解碼與趨勢圖、條件巨集、Swift/ESP32/Python 程式碼產生及 Nordic DFU / MCUboot / SUIT 韌體升級。',en:'Live RSSI curves, offline SIG registry (4,057 vendors, 1,357 UUIDs), Peripheral Lab, L2CAP CoC, health/fitness decoders & live trends, conditional macros, Swift/ESP32/Python code gen, and Nordic DFU / MCUboot / SUIT OTA updates.',ja:'リアルタイム RSSI グラフ、4,057 社 / 1,357 UUID オフライン辞書、ペリフェラル模擬、L2CAP CoC、健康・フィットネスデコード＆推移、条件分岐マクロ、Swift/ESP32/Python 生成、Nordic DFU / MCUboot / SUIT 更新に対応。',ko:'실시간 RSSI 차트, 4,057 제조사 / 1,357 UUID 오프라인 사전, 주변기기 시뮬레이터, L2CAP CoC, 표준 헬스 디코더 및 추이 차트, 조건부 매크로, Swift/ESP32/Python 코드 생성, Nordic DFU / MCUboot / SUIT OTA 지원.',de:'Echtzeit-RSSI, Offline-SIG-Register (4.057 Anbieter / 1.357 UUIDs), Peripheral Lab, L2CAP CoC, Health-/Fitness-Decoder & Trends, Bedingungsmakros, Swift/ESP32/Python-Codegen und Nordic DFU / MCUboot / SUIT.',fr:'Courbes RSSI en direct, registre SIG hors ligne (4 057 vendeurs, 1 357 UUID), Peripheral Lab, L2CAP CoC, décodeurs santé/fitness, macros conditionnelles, code Swift/ESP32/Python et OTA Nordic DFU / MCUboot / SUIT.',es:'Curvas RSSI en vivo, diccionario SIG local (4.057 fabricantes, 1.357 UUID), Peripheral Lab, L2CAP CoC, decodificadores de salud/deporte, macros condicionales, código Swift/ESP32/Python y OTA Nordic DFU / MCUboot / SUIT.'}
         },
         {
-          title:{'zh-Hans':'局域网发现与端口扫描','zh-Hant':'區域網路搜尋與連接埠掃描',en:'LAN Discovery & Port Scan',ja:'LAN 機器検索 & ポートスキャン',ko:'LAN 장치 검색 및 포트 스캔',de:'LAN-Erkennung & Port-Scan',fr:'Découverte LAN & Scan de ports',es:'Detección LAN y Escaneo de puertos'},
-          desc:{'zh-Hans':'通过 mDNS/Bonjour、SSDP 与广播扫描识别设备，支持 IPv4/IPv6 Ping 监测、路径追踪与常用端口探测。','zh-Hant':'透過 mDNS/Bonjour、SSDP 與廣播掃描識別裝置，支援 IPv4/IPv6 Ping 監測、路徑追蹤與常用連接埠探測。',en:'Identify devices via mDNS/Bonjour, SSDP, and broadcast sweeps; run IPv4/IPv6 Ping monitors, traceroute, and port checks.',ja:'mDNS/Bonjour、SSDP で端末を特定。IPv4/IPv6 Ping 監視、Traceroute、ポート診断に対応。',ko:'mDNS/Bonjour, SSDP 및 브로드캐스트 스캔으로 장치 식별. IPv4/IPv6 Ping 모니터링, Traceroute, 포트 검사.',de:'Geräte über mDNS/Bonjour und SSDP finden; IPv4/IPv6-Ping, Traceroute und Portprüfungen ausführen.',fr:'Identifiez les appareils via mDNS/Bonjour et SSDP ; effectuez des pings IPv4/IPv6, traceroutes et scans de ports.',es:'Identifica dispositivos con mDNS/Bonjour y SSDP; ejecuta monitor Ping IPv4/IPv6, traceroute y escaneo de puertos.'}
+          title:{'zh-Hans':'局域网发现与 SNMP 运维','zh-Hant':'區域網路搜尋與 SNMP 維運',en:'LAN Discovery & SNMP Diagnostics',ja:'LAN 検索 & SNMP 運用',ko:'LAN 검색 및 SNMP 진단',de:'LAN-Erkennung & SNMP-Diagnose',fr:'Découverte LAN & SNMP',es:'Detección LAN y SNMP'},
+          desc:{'zh-Hans':'Bonjour/SSDP/ONVIF 发现、有界 IPv4 与 IPv6 (/120–/128) 扫描、自定义 TCP 端口、多目标 Ping 与路由追踪，内置 SNMPv1/v2c/v3 与设备端 .mib/.my/ZIP 编译器、前台 Trap/Inform 接收及多路由器邻居变更对比。','zh-Hant':'Bonjour/SSDP/ONVIF 搜尋、有界 IPv4 與 IPv6 (/120–/128) 掃描、自訂 TCP 連接埠、多目標 Ping 與路由追蹤，內建 SNMPv1/v2c/v3 與裝置端 .mib/.my/ZIP 編譯器、前景 Trap/Inform 接收及多路由器鄰居變更比對。',en:'Bonjour/SSDP/ONVIF discovery, bounded IPv4 & IPv6 (/120–/128) sweeps, custom TCP ports, multi-target Ping, UDP traceroute, NetBIOS, SNMPv1/v2c/v3 with on-device .mib/.my/ZIP compiler, foreground Trap/Inform listener, and multi-router neighbor diffs.',ja:'Bonjour/SSDP/ONVIF 検出、有界 IPv4・IPv6 (/120–/128) 探索、カスタム TCP ポート、複数ホスト Ping・ルート追跡、SNMPv1/v2c/v3 と端末内 .mib/.my/ZIP コンパイラ、フォアグラウンド Trap/Inform 受信、複数ルーター隣接比較を搭載。',ko:'Bonjour/SSDP/ONVIF 검색, 범위 제한 IPv4 및 IPv6 (/120–/128) 스캔, 사용자 지정 TCP 포트, 다중 대상 Ping, 경로 추적, 기기 내 .mib/.my/ZIP 컴파일러 기반 SNMPv1/v2c/v3, 포그라운드 Trap/Inform 수신 및 다중 라우터 이웃 비교.',de:'Bonjour/SSDP/ONVIF-Erkennung, begrenzte IPv4- & IPv6-Sweeps (/120–/128), TCP-Ports, Multi-Ping, UDP-Traceroute, NetBIOS, SNMPv1/v2c/v3 mit lokalem .mib/.my/ZIP-Compiler, Trap/Inform-Monitor und Multi-Router-Nachbarvergleich.',fr:'Découverte Bonjour/SSDP/ONVIF, balayages IPv4 et IPv6 (/120–/128), ports TCP, Ping multicible, traceroute UDP, NetBIOS, SNMPv1/v2c/v3 avec compilateur .mib/.my/ZIP local, écoute Trap/Inform et suivi de tables voisines.',es:'Descubrimiento Bonjour/SSDP/ONVIF, barridos IPv4 e IPv6 (/120–/128), puertos TCP, Ping multiobjetivo, traceroute UDP, NetBIOS, SNMPv1/v2c/v3 con compilador .mib/.my/ZIP local, receptor Trap/Inform y comparativa entre routers.'}
         },
         {
-          title:{'zh-Hans':'ONVIF 监控与 RTSP 预览','zh-Hant':'ONVIF 監控與 RTSP 預覽',en:'ONVIF Cameras & RTSP Live',ja:'ONVIF カメラ & RTSP プレビュー',ko:'ONVIF 카메라 및 RTSP 실시간 프리뷰',de:'ONVIF-Kameras & RTSP-Live',fr:'Caméras ONVIF & Aperçu RTSP',es:'Cámaras ONVIF y RTSP en directo'},
-          desc:{'zh-Hans':'WS-Discovery 自动探测摄像头，低延迟 RTSP 直连秒开，支持 PTZ 云台控制与双向音频对讲。','zh-Hant':'WS-Discovery 自動探測攝影機，低延遲 RTSP 直連秒開，支援 PTZ 雲台控制與雙向音訊對講。',en:'Auto-discover cameras via WS-Discovery, stream low-latency RTSP feeds, and control PTZ with two-way audio talkback.',ja:'WS-Discovery による自動検出、低遅延 RTSP 再生、PTZ 雲台操作、双方向インターホン通話に対応。',ko:'WS-Discovery 자동 검색, 초저지연 RTSP 스트리밍, PTZ 팬/틸트 제어 및 양방향 오디오 통화 지원.',de:'Kameras per WS-Discovery finden, latenzarme RTSP-Streams abspielen, PTZ steuern und Gegensprechen nutzen.',fr:'Détection automatique WS-Discovery, flux RTSP ultra-rapides, contrôle PTZ et interphonie bidirectionnelle.',es:'Descubrimiento WS-Discovery, streaming RTSP de baja latencia, control PTZ e interfonía bidireccional.'}
+          title:{'zh-Hans':'ONVIF 安防与 RTSP/RTSPS 预览','zh-Hant':'ONVIF 安防與 RTSP/RTSPS 預覽',en:'ONVIF Cameras & RTSP/RTSPS',ja:'ONVIF カメラ & RTSP/RTSPS',ko:'ONVIF 카메라 및 RTSP/RTSPS',de:'ONVIF-Kameras & RTSP/RTSPS',fr:'Caméras ONVIF & RTSP/RTSPS',es:'Cámaras ONVIF y RTSP/RTSPS'},
+          desc:{'zh-Hans':'Media1/Media2 设备接入、低延迟播放与四路看板、画中画及不进备份的本地录像，支持 PTZ 与预设巡航、PullPoint 事件历史、6 种编码双向对讲及可选私有 iCloud 机位同步。','zh-Hant':'Media1/Media2 裝置接入、低延遲播放與四路看板、子母畫面及不進備份的本機錄影，支援 PTZ 與預設巡航、PullPoint 事件歷史、6 種編碼雙向對講及可選私有 iCloud 機位同步。',en:'Media1/Media2 discovery, low-latency RTSP/RTSPS playback, 4-camera dashboard, PiP, backup-excluded local recording, PTZ & preset tours, PullPoint event history, 6-codec two-way talkback, and optional private iCloud camera sync.',ja:'Media1/Media2 接続、低遅延 RTSP/RTSPS 再生と 4 画面表示、PiP・バックアップ除外ローカル録画、PTZ とプリセットツアー、PullPoint イベント履歴、6 コーデック双方向通話、任意のプライベート iCloud 同期に対応。',ko:'Media1/Media2 연결, 저지연 RTSP/RTSPS 재생 및 4분할 대시보드, PiP 및 백업 제외 로컬 녹화, PTZ 및 프리셋 투어, PullPoint 이벤트 기록, 6종 코덱 양방향 통화 및 선택적 비공개 iCloud 동기화.',de:'Media1/Media2-Erkennung, latenzarme RTSP/RTSPS-Wiedergabe, 4-Kamera-Dashboard, PiP, lokale Aufnahmen (ohne Backup), PTZ & Preset-Touren, PullPoint-Ereignisverlauf, 6-Codec-Gegensprechen und optionaler iCloud-Sync.',fr:'Découverte Media1/Media2, lecture RTSP/RTSPS fluide, tableau 4 caméras, PiP, enregistrement local exclu des sauvegardes, PTZ et rondes, historique PullPoint, interphonie 6 codecs et sync iCloud privée optionnelle.',es:'Conexión Media1/Media2, reproducción RTSP/RTSPS de baja latencia, panel de 4 cámaras, PiP, grabación local excluida de copias, PTZ y recorridos, historial PullPoint, interfonía de 6 códecs y sincronización privada iCloud opcional.'}
         },
         {
-          title:{'zh-Hans':'链路诊断与带宽测速','zh-Hant':'鏈路診斷與頻寬測速',en:'Link Diagnostics & Speed Test',ja:'回線診断 & スピードテスト',ko:'네트워크 진단 및 속도 측정',de:'Diagnose & Geschwindigkeitstest',fr:'Diagnostic de liaison & Test de débit',es:'Diagnóstico de red y Test de velocidad'},
-          desc:{'zh-Hans':'内置 Cloudflare 测速模块、DNS 记录解析、Wake-on-LAN 远程唤醒，安全导出带防注入校验的 CSV 报告。','zh-Hant':'內建 Cloudflare 測速模組、DNS 記錄解析、Wake-on-LAN 遠端喚醒，安全匯出帶防注入校驗的 CSV 報告。',en:'Integrated Cloudflare speed tests, DNS queries, Wake-on-LAN, and safe CSV report exports with formula protection.',ja:'Cloudflare 速度測定、DNS レコード検索、Wake-on-LAN、数式インジェクション対策済み CSV 出力。',ko:'Cloudflare 속도 측정 모듈, DNS 레코드 조회, Wake-on-LAN, 수식 인젝션 방지 안전 CSV 내보내기.',de:'Integrierter Cloudflare-Speedtest, DNS-Abfragen, Wake-on-LAN und sichere CSV-Exporte mit Formelschutz.',fr:'Test de débit Cloudflare intégré, requêtes DNS, Wake-on-LAN et exports CSV sécurisés contre l’injection.',es:'Test de velocidad Cloudflare, consultas DNS, Wake-on-LAN y exportación de informes CSV protegidos.'}
+          title:{'zh-Hans':'链路诊断、测速与现场记录','zh-Hant':'鏈路診斷、測速與現場紀錄',en:'Link Diagnostics, Speed & Field Reports',ja:'回線診断・速度測定・現場レポート',ko:'링크 진단, 속도 측정 및 현장 리포트',de:'Diagnose, Speedtest & Berichte',fr:'Diagnostic, Débit & Rapports',es:'Diagnóstico, Velocidad e Informes'},
+          desc:{'zh-Hans':'内置 Cloudflare 带宽趋势测速、HTTP(S) TLS 证书探测、DNS/DoH/RDAP(WHOIS) 与 Wake-on-LAN（离线 IEEE 厂商索引），统一沉淀现场记录并支持防注入校验的安全 CSV/JSON 导出。','zh-Hant':'內建 Cloudflare 頻寬趨勢測速、HTTP(S) TLS 憑證探測、DNS/DoH/RDAP(WHOIS) 與 Wake-on-LAN（離線 IEEE 廠商索引），統一沉澱現場紀錄並支援防注入校驗的安全 CSV/JSON 匯出。',en:'Integrated Cloudflare speed trends, HTTP(S) TLS inspection, DNS/DoH/RDAP(WHOIS), Wake-on-LAN with offline IEEE OUI lookup, unified Field Reports, and formula-safe protected CSV/JSON exports.',ja:'Cloudflare 回線速度推移、HTTP(S) TLS 証明書検証、DNS/DoH/RDAP(WHOIS)、Wake-on-LAN（オフライン IEEE OUI 照合）、統一された現場レポート、数式安全な CSV/JSON 書き出しに対応。',ko:'Cloudflare 속도 추이 측정, HTTP(S) TLS 인증서 검사, DNS/DoH/RDAP(WHOIS), Wake-on-LAN(오프라인 IEEE 제조사 조회), 통합 현장 리포트 및 수식 인젝션 방지 CSV/JSON 내보내기.',de:'Cloudflare-Speedtest-Verlauf, HTTP(S)-TLS-Prüfung, DNS/DoH/RDAP(WHOIS), Wake-on-LAN mit lokalem IEEE-OUI-Index, einheitliche Einsatzberichte sowie formelsichere CSV/JSON-Exporte.',fr:'Tendances de débit Cloudflare, inspection TLS HTTP(S), DNS/DoH/RDAP(WHOIS), Wake-on-LAN avec index IEEE local, rapports de terrain unifiés et exports CSV/JSON protégés contre l’injection.',es:'Tendencias de velocidad Cloudflare, inspección TLS HTTP(S), DNS/DoH/RDAP(WHOIS), Wake-on-LAN con índice IEEE local, informes de campo unificados y exportaciones CSV/JSON seguras.'}
         }
       ],
       factStrip:{
-        'zh-Hans':['端侧离线优先','无开发者云服务器','无广告与商业追踪'],
-        'zh-Hant':['端側離線優先','無開發者雲端伺服器','無廣告與商業追蹤'],
-        en:['100% On-Device & Offline','No Developer Cloud','No Ads or Tracking'],
-        ja:['端末内完結・オフライン対応','独自サーバーなし','広告・追跡なし'],
-        ko:['100% 기기 내 처리 & 오프라인','개발자 서버 없음','광고 및 추적 없음'],
-        de:['100% Lokal & Offline','Keine Entwickler-Server','Keine Werbung/Tracking'],
-        fr:['100% Local & Hors-ligne','Aucun serveur tiers','Sans pub ni suivi'],
-        es:['100% Local y Fuera de línea','Sin servidores propios','Sin publicidad ni rastreo']
+        'zh-Hans':['端侧本地优先','可选私有 iCloud 同步','无自建服务器与追踪'],
+        'zh-Hant':['端側本機優先','可選私有 iCloud 同步','無自建伺服器與追蹤'],
+        en:['Local-First On Device','Optional Private iCloud','No Ads or Tracking'],
+        ja:['端末内ローカル優先','任意のプライベート iCloud','独自サーバー・追跡なし'],
+        ko:['기기 내 로컬 우선','선택적 비공개 iCloud','개발자 서버 및 추적 없음'],
+        de:['Lokal-First auf dem Gerät','Optionales privates iCloud','Keine Server & kein Tracking'],
+        fr:['Traitement local prioritaire','iCloud privé optionnel','Sans serveur ni traqueur'],
+        es:['Local primero en el dispositivo','iCloud privado opcional','Sin servidores ni rastreo']
       },
       privacySummary:{
-        'zh-Hans':'应用在你的 iPhone/iPad 本地网络与蓝牙环境中运行。不设自建数据服务器，不收集设备资产或网络拓扑，不含广告与追踪 SDK。',
-        'zh-Hant':'App 在你的 iPhone/iPad 區域網路與藍牙環境中執行。不設自建資料伺服器，不收集裝置資產或網路拓撲，不含廣告與追蹤 SDK。',
-        en:'NetPulse operates entirely within your local Wi-Fi, Ethernet, and Bluetooth environment. No telemetry servers, no topology collection, and zero tracking SDKs.',
-        ja:'NetPulse は iPhone/iPad のローカルネットワークと Bluetooth 内でのみ動作します。外部サーバーへの送信、トポロジー収集、追跡 SDK は一切ありません。',
-        ko:'NetPulse는 iPhone/iPad의 로컬 네트워크 및 블루투스 환경에서만 작동합니다. 외부 데이터 서버, 네트워크 정보 수집, 추적 SDK가 전혀 없습니다.',
-        de:'NetPulse arbeitet vollständig im lokalen WLAN-, Ethernet- und Bluetooth-Umfeld. Keine Telemetrie-Server, keine Topologie-Erfassung und kein Tracking.',
-        fr:'NetPulse fonctionne entièrement sur votre réseau local et en Bluetooth. Aucun serveur de télémétrie, aucune collecte de topologie, aucun traqueur.',
-        es:'NetPulse opera íntegramente en tu entorno de red local y Bluetooth. Sin servidores externos, sin recopilación de topología y sin rastreadores.'
+        'zh-Hans':'应用在你的本地蓝牙与网络环境中本地优先运行，不设账户、无自建数据服务器、不含广告或追踪 SDK。可选的 Pro 机位同步仅向你个人的 Apple CloudKit 私有数据库写入已剥离账号密码与参数的地址；按需触发的测速、DoH、RDAP/WHOIS 与 IEEE 公共索引直接与对应服务通信，购买由 Apple StoreKit 2 处理。',
+        'zh-Hant':'App 在你的本機藍牙與網路環境中優先執行，不設帳號、無自建資料伺服器、不含廣告或追蹤 SDK。可選的 Pro 機位同步僅向你個人的 Apple CloudKit 私有資料庫寫入已剝離帳密與參數的位址；按需觸發的測速、DoH、RDAP/WHOIS 與 IEEE 索引直接與對應服務通訊，購買由 Apple StoreKit 2 處理。',
+        en:'NetPulse runs local-first within your Bluetooth and local network environment with no accounts, developer servers, ads, or tracking SDKs. Optional Pro camera sync stores only sanitized URLs (credentials, queries, and fragments stripped) in your private Apple CloudKit database; on-demand speed tests, DoH, RDAP/WHOIS, and IEEE OUI downloads contact those providers directly, and purchases use Apple StoreKit 2.',
+        ja:'NetPulse は Bluetooth とローカルネットワーク内でローカル優先で動作し、アカウント、独自サーバー、広告・追跡 SDK を持ちません。任意の Pro カメラ同期は認証情報やクエリを除去した URL のみを個人の Apple CloudKit プライベート DB に保存し、速度測定・DoH・RDAP/WHOIS・IEEE 公開リスト取得は手動実行時のみ各提供元へ直接接続します（購入処理は Apple StoreKit 2）。',
+        ko:'NetPulse는 블루투스 및 로컬 네트워크 환경에서 로컬 우선으로 작동하며 계정, 개발자 서버, 광고 또는 추적 SDK가 없습니다. 선택적 Pro 카메라 동기화는 인증 정보와 쿼리를 제거한 URL만 개인 Apple CloudKit 비공개 데이터베이스에 저장하며, 수동 실행 시 속도 측정·DoH·RDAP/WHOIS·IEEE 조회가 해당 제공자와 직접 통신하고 결제는 Apple StoreKit 2로 처리됩니다.',
+        de:'NetPulse arbeitet lokal im Bluetooth- und Heimnetz-Umfeld ohne Konten, eigene Server, Werbung oder Tracking-SDKs. Optionaler Pro-Kamera-Sync speichert nur bereinigte URLs ohne Zugangsdaten in deiner privaten Apple CloudKit-Datenbank; Speedtests, DoH, RDAP/WHOIS und IEEE-Abrufe erfolgen nur manuell direkt beim Anbieter, Käufe über Apple StoreKit 2.',
+        fr:'NetPulse fonctionne en local dans votre environnement Bluetooth et réseau local, sans compte, serveur développeur, publicité ni traqueur. La synchronisation Pro optionnelle n’enregistre que des URL nettoyées (sans identifiants ni paramètres) dans votre base privée Apple CloudKit ; les tests de débit, DoH, RDAP/WHOIS et téléchargements IEEE s’effectuent directement sur demande, et les achats passent par Apple StoreKit 2.',
+        es:'NetPulse opera de forma local en tu red local y Bluetooth, sin cuentas, servidores propios, anuncios ni rastreadores. La sincronización Pro opcional solo guarda URLs limpias (sin credenciales ni parámetros) en tu base privada de Apple CloudKit; las pruebas de velocidad, DoH, RDAP/WHOIS y listas IEEE contactan directamente al proveedor bajo demanda, y las compras usan Apple StoreKit 2.'
       },
       customFaq:{
         'zh-Hans':[
-          {q:'NetPulse 会把扫描到的内网或蓝牙设备上传吗？',a:'绝对不会。所有的 BLE 广播、GATT 数据、局域网设备列表、端口扫描结果及 RTSP 视频流均在设备端本地实时处理，绝不上传任何服务器。'},
-          {q:'为什么需要本地网络和蓝牙权限？',a:'iOS 强制要求获取本地网络权限以扫描局域网 Bonjour/mDNS、SSDP 与 ONVIF 摄像头，以及探测主机端口；蓝牙权限用于扫描 BLE 外设并调试 GATT 特征值。NetPulse 不会利用这些权限采集你的位置。'},
-          {q:'对讲麦克风音频会被录音或保存吗？',a:'不会。仅在你在 ONVIF 摄像头控制页主动开启对讲时，麦克风音频才会被采集并直接通过 RTSP 协议推流至摄像头；应用不会录制、不会持久化、更不会上传云端。'},
-          {q:'测速功能是如何工作的？',a:'测速模块直接连接 Cloudflare 官方测速节点测量下载/上传带宽与延迟，仅在用户主动触发测速时产生测试流量，不会附带任何本地网络设备隐私数据。'}
+          {q:'NetPulse 会把扫描到的内网或蓝牙设备上传吗？',a:'不会。BLE 广播、GATT 数据、局域网设备清单、SNMP 查询与 RTSP 视频流均在设备本地实时处理，无开发者自建服务器。仅当 Pro 用户主动点击 iCloud 机位同步时，会将机位名称和剥离用户名、密码、查询参数与片段后的地址写入你个人的 Apple CloudKit 私有数据库。'},
+          {q:'为什么需要蓝牙、本地网络、麦克风和通知权限？',a:'蓝牙权限用于扫描 BLE 外设、GATT 调试及用户主动开启的外设模拟；本地网络权限用于 Bonjour/mDNS、SSDP、ONVIF 发现、端口探测、RTSP 播放与前台 SNMP；麦克风仅在主动点击摄像头对讲时采集实时语音；通知权限可选用于多目标 Ping 或 ONVIF 前台告警（不含设备地址）。所有扫描和监测均仅在前台运行，不用于定位追踪。'},
+          {q:'摄像头凭据、本地录像、事件历史和对讲音频如何保护？',a:'RTSP 账号密码保存在本机钥匙串；Pro 本地录像（每段上限 20 分钟 / 1 GB、最多 50 段 / 5 GB）与 ONVIF PullPoint 事件历史（最多保留 30 天）保存在启用 iOS 文件保护且排除在设备备份之外的应用目录中；对讲音频仅在内存实时编码并通过 RTSP/TCP 或经系统证书验证的 RTSPS/TLS/TCP 发送，不录制也不上传。'},
+          {q:'哪些功能会主动访问外部网络服务？',a:'仅在你明确触发以下功能时才会直连对应第三方服务，不经过 NetPulse 服务器：Cloudflare 测速节点、Google Public DNS (DoH)、IANA 引导的 RDAP / WHOIS（TCP 43）、standards-oui.ieee.org（下载公共 OUI CSV，请求不含任何 MAC 地址），以及 Apple CloudKit（可选同步）与 Apple StoreKit 2（内购与恢复购买）。'},
+          {q:'免费版与 Pro 的边界是什么？无硬件怎么体验？',a:'无首屏强制付费墙。基础 BLE 扫描、GATT 读写、CSV 导出、局域网扫描、Ping、DNS、测速、只读 SNMP、1 个摄像头及 60 秒 RTSP 预览均可免费使用；内置 BLE 虚拟演示传感器方便在无实体硬件时体验调试流程。Pro 解锁条件宏、三端代码生成、无限 RTSP 预览与本地录像、四路看板、画中画及 iCloud 机位同步。'}
         ],
         'zh-Hant':[
-          {q:'NetPulse 會上傳掃描到的區域網路或藍牙裝置嗎？',a:'絕對不會。所有 BLE 廣播、GATT 資料、區域網路裝置清單、連接埠掃描結果及 RTSP 視訊流均在裝置本機即時處理，絕不上傳任何伺服器。'},
-          {q:'為什麼需要區域網路和藍牙權限？',a:'iOS 強制要求取得區域網路權限以搜尋區網 Bonjour/mDNS、SSDP 與 ONVIF 攝影機，以及探測主機連接埠；藍牙權限用於掃描 BLE 外設並除錯 GATT 特徵值。NetPulse 不會利用這些權限收集你的位置。'},
-          {q:'對講麥克風音訊會被錄音或儲存嗎？',a:'不會。僅在你在 ONVIF 攝影機控制頁主動開啟對講時，麥克風音訊才會被採集並直接透過 RTSP 協定推流至攝影機；App 不會錄製、不會持久化、更不會上傳雲端。'},
-          {q:'測速功能是如何運作的？',a:'測速模組直接連線 Cloudflare 官方測速節點測量下載/上傳頻寬與延遲，僅在使用者主動觸發測速時產生測試流量，不會附帶任何區網裝置隱私資料。'}
+          {q:'NetPulse 會上傳掃描到的區域網路或藍牙裝置嗎？',a:'不會。BLE 廣播、GATT 資料、區域網路裝置清單、SNMP 查詢與 RTSP 視訊流均在裝置本機即時處理，無開發者自建伺服器。僅當 Pro 使用者主動點擊 iCloud 機位同步時，才會將機位名稱與已剝離帳號密碼、查詢參數和片段的位址寫入您個人的 Apple CloudKit 私有資料庫。'},
+          {q:'為什麼需要藍牙、區域網路、麥克風與通知權限？',a:'藍牙權限用於掃描 BLE 外設、GATT 除錯與主動開啟的周邊模擬；區域網路權限用於 Bonjour/mDNS、SSDP、ONVIF 探索、連接埠探測、RTSP 播放與前景 SNMP；麥克風僅於主動開啟攝影機對講時即時收音；通知權限為可選項目，僅用於前景 Ping 或 ONVIF 告警（不含裝置位址）。所有監測僅於前景執行，不用於定位追蹤。'},
+          {q:'攝影機憑證、本機錄影、事件歷史與對講音訊如何保護？',a:'RTSP 帳號密碼儲存於本機鑰匙圈；Pro 本機錄影（單段上限 20 分鐘 / 1 GB、最多 50 段 / 5 GB）與 ONVIF PullPoint 事件歷史（保留 30 天）儲存於啟用 iOS 檔案保護且排除於裝置備份之外的目錄；對講音訊僅於記憶體即時處理並透過 RTSP/TCP 或經憑證驗證的 RTSPS/TLS/TCP 傳送，不錄製不上傳。'},
+          {q:'哪些功能會主動連線外部網路服務？',a:'僅在您明確觸發以下功能時才會直連對應服務，不經過 NetPulse 伺服器：Cloudflare 測速節點、Google Public DNS (DoH)、IANA 引導之 RDAP / WHOIS（TCP 43）、standards-oui.ieee.org（下載公開 OUI CSV，請求不含 MAC 位址），以及 Apple CloudKit（可選同步）與 Apple StoreKit 2（內購處理）。'},
+          {q:'免費版與 Pro 的邊界為何？沒有硬體如何體驗？',a:'無首屏強制付費牆。基礎 BLE 掃描、GATT 讀寫、CSV 匯出、區網掃描、Ping、DNS、測速、唯讀 SNMP、1 組攝影機與 60 秒 RTSP 預覽皆可免費使用；App 內建 BLE 模擬感測器方便體驗流程。Pro 解鎖條件巨集、三端程式碼產生、無限制 RTSP 預覽與本機錄影、四路看板、子母畫面及 iCloud 機位同步。'}
         ],
         en:[
-          {q:'Does NetPulse upload discovered LAN or Bluetooth devices?',a:'Never. All BLE advertisements, GATT data, LAN device inventories, port scan results, and RTSP video feeds are processed strictly on-device in real time without any cloud upload.'},
-          {q:'Why does NetPulse request Local Network and Bluetooth permissions?',a:'iOS requires Local Network permission to discover Bonjour/mDNS, SSDP, and ONVIF devices and to probe ports; Bluetooth permission is required to scan and communicate with BLE peripherals. NetPulse never uses these permissions for location tracking.'},
-          {q:'Is talkback microphone audio recorded or stored?',a:'No. The microphone is accessed only while you actively use two-way talkback with an ONVIF camera. Audio streams directly to the camera over RTSP and is never recorded, saved, or uploaded.'},
-          {q:'How does the speed test feature work?',a:'The speed test module communicates directly with official Cloudflare speed endpoints to measure bandwidth and latency. Test traffic is generated solely when initiated by the user and carries no local network inventory data.'}
+          {q:'Does NetPulse upload discovered LAN or Bluetooth devices?',a:'No. BLE advertisements, GATT payloads, LAN inventories, SNMP queries, and RTSP streams are processed locally on your device with no developer-run backend. Only when Pro users explicitly tap Sync are camera names and sanitized URLs (usernames, passwords, queries, and fragments stripped) written to your private Apple CloudKit database.'},
+          {q:'Why does NetPulse request Bluetooth, Local Network, Microphone, and Notification permissions?',a:'Bluetooth enables BLE scanning, GATT debugging, and opt-in Peripheral Lab advertising; Local Network is required by iOS for Bonjour/mDNS, SSDP, ONVIF discovery, port checks, RTSP playback, and foreground SNMP; Microphone is used only during active camera talkback; Notifications are optional foreground alerts for multi-target Ping or ONVIF events (omitting device addresses). No permission is used for location tracking.'},
+          {q:'How are camera credentials, local recordings, event history, and talkback audio protected?',a:'Saved RTSP credentials stay in the iOS Keychain. Pro local recordings (up to 20 min / 1 GB per clip, 50 clips / 5 GB total) and ONVIF PullPoint event history (30-day retention) reside in file-protected, backup-excluded local storage. Talkback audio streams in memory directly to your camera over RTSP/TCP or certificate-validated RTSPS/TLS/TCP without recording or uploading.'},
+          {q:'Which external services are contacted on demand?',a:'Only when you explicitly trigger them does NetPulse connect directly to: Cloudflare speed test nodes, Google Public DNS (optional DoH), IANA-bootstrapped RDAP / WHOIS (TCP 43), standards-oui.ieee.org (downloading public IEEE OUI CSVs without sending any MAC address), plus Apple CloudKit (opt-in sync) and Apple StoreKit 2 (purchases and restores).'},
+          {q:'What is included for free vs Pro, and is there a Demo mode?',a:'There is no first-run paywall. Basic BLE scanning, GATT read/write, CSV exports, LAN discovery, Ping, DNS, speed tests, read-only SNMP, 1 saved camera, and 60-second RTSP previews are free, alongside a built-in simulated BLE sensor for hardware-free testing. Pro unlocks conditional macros, Swift/ESP32/Python code generation, unlimited RTSP & local recording, 4-camera dashboard, PiP, and iCloud camera sync.'}
+        ],
+        ja:[
+          {q:'スキャンした LAN や Bluetooth 機器の情報はアップロードされますか？',a:'いいえ。BLE アドバタイズ、GATT データ、LAN インベントリ、SNMP クエリ、RTSP 映像は端末内で処理され、開発者サーバーは存在しません。Pro ユーザーが明示的に同期を実行した場合のみ、認証情報やクエリを除去したカメラ名と URL が個人の Apple CloudKit プライベートデータベースに保存されます。'},
+          {q:'Bluetooth・ローカルネットワーク・マイク・通知の権限が必要な理由は？',a:'Bluetooth は BLE スキャンや GATT デバッグ、任意のペリフェラル模擬に使用します。ローカルネットワークは Bonjour/SSDP/ONVIF 検出、ポート検査、RTSP 再生、フォアグラウンド SNMP に必須です。マイクはカメラ通話時のみ使用し、通知はアドレスを含まない任意のフォアグラウンドアラート用です。位置追跡には一切使用しません。'},
+          {q:'カメラ認証情報・ローカル録画・イベント履歴・通話音声はどう保護されますか？',a:'RTSP の認証情報は iOS キーチェーンに保管されます。Pro ローカル録画（最大 20 分 / 1 GB・50 本 / 合計 5 GB）および ONVIF PullPoint イベント履歴（30 日保持）はファイル保護付きでバックアップ対象外に保存されます。通話音声は録音・アップロードせず、RTSP/TCP または証明書検証済み RTSPS/TLS/TCP で直接送信されます。'},
+          {q:'外部サービスと通信する機能はありますか？',a:'ユーザーが明示的に実行した場合のみ、NetPulse サーバーを介さず次の提供元へ直接接続します：Cloudflare（回線速度測定）、Google Public DNS（任意の DoH）、IANA RDAP / WHOIS（TCP 43）、standards-oui.ieee.org（MAC アドレスを送信せず OUI CSV を取得）、および Apple CloudKit（任意同期）と Apple StoreKit 2（課金処理）。'},
+          {q:'無料版と Pro 版の違い、およびデモ機能について教えてください。',a:'初回起動時の強制課金はありません。基本の BLE スキャン、GATT 読み書き、CSV 出力、LAN 検出、Ping、DNS、速度測定、読み取り専用 SNMP、カメラ 1 台・60 秒 RTSP プレビューは無料で利用でき、実機なしで試せる BLE デモセンサーも内蔵しています。Pro では条件分岐マクロ、コード生成、無制限 RTSP・録画、4 画面、PiP、iCloud 同期が解放されます。'}
         ]
       },
       faq:[
-        ['NetPulse 会把扫描到的内网或蓝牙设备上传吗？','绝对不会。所有的 BLE 广播、GATT 数据、局域网设备列表、端口扫描结果及 RTSP 视频流均在设备端本地实时处理，绝不上传任何服务器。'],
-        ['为什么需要本地网络和蓝牙权限？','iOS 强制要求获取本地网络权限以扫描局域网 Bonjour/mDNS、SSDP 与 ONVIF 摄像头，以及探测主机端口；蓝牙权限用于扫描 BLE 外设并调试 GATT 特征值。NetPulse 不会利用这些权限采集你的位置。'],
-        ['对讲麦克风音频会被录音或保存吗？','不会。仅在你在 ONVIF 摄像头控制页主动开启对讲时，麦克风音频才会被采集并直接通过 RTSP 协议推流至摄像头；应用不会录制、不会持久化、更不会上传云端。'],
-        ['测速功能是如何工作的？','测速模块直接连接 Cloudflare 官方测速节点测量下载/上传带宽与延迟，仅在用户主动触发测速时产生测试流量，不会附带任何本地网络设备隐私数据。']
+        ['NetPulse 会把扫描到的内网或蓝牙设备上传吗？','不会。BLE 广播、GATT 数据、局域网设备清单、SNMP 查询与 RTSP 视频流均在设备本地实时处理，无开发者自建服务器。仅当 Pro 用户主动点击 iCloud 机位同步时，会将机位名称和剥离用户名、密码、查询参数与片段后的地址写入你个人的 Apple CloudKit 私有数据库。'],
+        ['为什么需要蓝牙、本地网络、麦克风和通知权限？','蓝牙权限用于扫描 BLE 外设、GATT 调试及用户主动开启的外设模拟；本地网络权限用于 Bonjour/mDNS、SSDP、ONVIF 发现、端口探测、RTSP 播放与前台 SNMP；麦克风仅在主动点击摄像头对讲时采集实时语音；通知权限可选用于多目标 Ping 或 ONVIF 前台告警（不含设备地址）。所有扫描和监测均仅在前台运行，不用于定位追踪。'],
+        ['摄像头凭据、本地录像、事件历史和对讲音频如何保护？','RTSP 账号密码保存在本机钥匙串；Pro 本地录像（每段上限 20 分钟 / 1 GB、最多 50 段 / 5 GB）与 ONVIF PullPoint 事件历史（最多保留 30 天）保存在启用 iOS 文件保护且排除在设备备份之外的应用目录中；对讲音频仅在内存实时编码并通过 RTSP/TCP 或经系统证书验证的 RTSPS/TLS/TCP 发送，不录制也不上传。'],
+        ['哪些功能会主动访问外部网络服务？','仅在你明确触发以下功能时才会直连对应第三方服务，不经过 NetPulse 服务器：Cloudflare 测速节点、Google Public DNS (DoH)、IANA 引导的 RDAP / WHOIS（TCP 43）、standards-oui.ieee.org（下载公共 OUI CSV，请求不含任何 MAC 地址），以及 Apple CloudKit（可选同步）与 Apple StoreKit 2（内购与恢复购买）。'],
+        ['免费版与 Pro 的边界是什么？无硬件怎么体验？','无首屏强制付费墙。基础 BLE 扫描、GATT 读写、CSV 导出、局域网扫描、Ping、DNS、测速、只读 SNMP、1 个摄像头及 60 秒 RTSP 预览均可免费使用；内置 BLE 虚拟演示传感器方便在无实体硬件时体验调试流程。Pro 解锁条件宏、三端代码生成、无限 RTSP 预览与本地录像、四路看板、画中画及 iCloud 机位同步。']
       ]
     },
     'pastepipe': {
@@ -1276,34 +1287,34 @@
     },
       'netpulse': {
       title: [
-        '网络探测、BLE 调试与本地诊断',
-        'Network Discovery, BLE Debugging & Local Diagnostics',
-        'Découverte réseau, débogage BLE et diagnostic local',
-        'Netzwerkerkennung, BLE-Debugging & lokale Diagnose',
-        'Detección de red, depuración BLE y diagnóstico local',
-        '네트워크 검색, BLE 디버깅 및 로컬 진단',
-        'ネットワーク検出・BLE デバッグ・ローカル診断',
-        '網路探測、BLE 除錯與本機診斷'
+        'BLE/GATT 调试、局域网/SNMP 诊断与摄像头监控',
+        'BLE/GATT Debugging, LAN/SNMP & Camera Monitoring',
+        'Débogage BLE/GATT, diagnostic LAN/SNMP et caméras',
+        'BLE/GATT-Debugging, LAN/SNMP & Kameraüberwachung',
+        'Depuración BLE/GATT, diagnóstico LAN/SNMP y cámaras',
+        'BLE/GATT 디버깅, LAN/SNMP 진단 및 카메라 모니터링',
+        'BLE/GATT デバッグ・LAN/SNMP 診断・カメラ監視',
+        'BLE/GATT 除錯、區域網路/SNMP 診斷與攝影機監控'
       ],
       body: [
-        'BLE 广播与 GATT 交互、局域网设备发现、端口探测、ONVIF 摄像头拉流及测速均在设备端直接与目标设备通信，不经过任何开发者中转云服务器。',
-        'BLE advertisements and GATT sessions, LAN device discovery, port probes, ONVIF camera streams, and speed tests communicate directly with target endpoints without developer proxy servers.',
-        'Les échanges BLE/GATT, la découverte LAN, les scans de ports, les flux ONVIF et les tests de débit communiquent directement avec les cibles, sans serveur relais du développeur.',
-        'BLE/GATT-Sitzungen, LAN-Erkennung, Port-Scans, ONVIF-Streams und Speedtests kommunizieren direkt mit Zielgeräten – ohne Entwickler-Zwischenserver.',
-        'Las sesiones BLE/GATT, detección LAN, escaneo de puertos, flujos ONVIF y tests de velocidad se comunican directamente con los dispositivos de destino sin intermediarios.',
-        'BLE/GATT 통신, LAN 장치 검색, 포트 검사, ONVIF 스트리밍 및 속도 측정은 개발자 중계 서버 없이 대상 장치와 직접 통신합니다.',
-        'BLE/GATT 通信、LAN 機器検出、ポート診断、ONVIF カメラ再生、速度テストは開発者の中継サーバーを経由せず対象端末と直接通信します。',
-        'BLE 廣播與 GATT 互動、區域網路裝置搜尋、連接埠探測、ONVIF 攝影機串流及測速均在裝置端直接與目標裝置通訊，不經過任何開發者中轉雲端伺服器。'
+        'BLE 广播、GATT 读写与 L2CAP CoC、DFU/MCUboot/SUIT 固件升级、Bonjour/SSDP/ICMP/端口扫描、SNMPv1/v2c/v3 查询与 Trap/Inform 接收、ONVIF/RTSP(S) 播放与六编码对讲以及现场记录均在设备端直接执行，不经过开发者自建服务器。',
+        'BLE scans, GATT & L2CAP CoC, DFU/MCUboot/SUIT updates, Bonjour/SSDP/ICMP/port sweeps, SNMPv1/v2c/v3 queries & Trap/Inform reception, ONVIF/RTSP(S) playback & talkback, and Field Reports run directly on your device with no developer servers.',
+        'Les échanges BLE/GATT et L2CAP CoC, mises à jour DFU/MCUboot/SUIT, scans LAN, requêtes SNMPv1/v2c/v3 et Trap/Inform, flux ONVIF/RTSP(S), interphonie et rapports de terrain s’exécutent directement sur l’appareil sans serveur développeur.',
+        'BLE/GATT & L2CAP CoC, DFU/MCUboot/SUIT-Updates, LAN-Scans, SNMPv1/v2c/v3 & Trap/Inform, ONVIF/RTSP(S)-Streams, Gegensprechen und Einsatzberichte laufen direkt auf deinem Gerät ohne Entwickler-Server.',
+        'Los análisis BLE/GATT y L2CAP CoC, actualizaciones DFU/MCUboot/SUIT, escaneos LAN, consultas SNMPv1/v2c/v3 y Trap/Inform, flujos ONVIF/RTSP(S), interfonía e informes de campo se ejecutan en el dispositivo sin servidores propios.',
+        'BLE/GATT 및 L2CAP CoC, DFU/MCUboot/SUIT 업데이트, LAN 스캔, SNMPv1/v2c/v3 조회 및 Trap/Inform 수신, ONVIF/RTSP(S) 재생과 통화, 현장 리포트는 개발자 서버 없이 기기에서 직접 처리됩니다.',
+        'BLE/GATT・L2CAP CoC、DFU/MCUboot/SUIT 更新、LAN 探索、SNMPv1/v2c/v3・Trap/Inform 受信、ONVIF/RTSP(S) 再生と通話、現場レポートは開発者サーバーを介さず端末上で直接実行されます。',
+        'BLE 廣播、GATT 讀寫與 L2CAP CoC、DFU/MCUboot/SUIT 韌體升級、Bonjour/SSDP/ICMP/連接埠掃描、SNMPv1/v2c/v3 查詢與 Trap/Inform 接收、ONVIF/RTSP(S) 播放與六編碼對講以及現場紀錄均在裝置端直接執行，不經過開發者自建伺服器。'
       ],
       local: [
-        '设备别名、调试宏、测速与 Ping 历史保存在设备受保护沙盒中，并排除在 iCloud 云备份之外。凭据安全存储于钥匙串或仅驻留内存，导出临时报表在分享后自动销毁。',
-        'Device aliases, macros, speed-test logs, and Ping histories stay in protected local storage excluded from iCloud backups. Credentials reside in Keychain or memory, and export files are purged after sharing.',
-        'Les alias, macros, historiques de ping et de débit sont conservés dans un stockage local protégé exclu d’iCloud. Les identifiants sont au trousseau ou en mémoire, et les exports sont détruits après partage.',
-        'Geräte-Aliasse, Makros, Ping- und Speedtest-Verläufe verbleiben im geschützten lokalen Speicher ohne iCloud-Backup. Zugangsdaten liegen im Schlüsselbund oder RAM; Exporte werden gelöscht.',
-        'Los alias, macros e historiales de ping y velocidad se guardan en el almacenamiento local protegido excluido de iCloud. Las credenciales están en el llavero o memoria, y los archivos exportados se borran.',
-        '장치 별칭, 매크로, Ping 및 속도 측정 기록은 iCloud 백업에서 제외된 로컬 저장소에 보관됩니다. 인증 정보는 키체인이나 메모리에만 유지되며 내보내기 파일은 즉시 삭제됩니다.',
-        '機器の別名、マクロ、Ping・速度履歴は iCloud バックアップ対象外の保護領域に保存されます。認証情報はキーチェーンまたはメモリ内のみに保持され、エクスポートファイルは共有後に破棄されます。',
-        '裝置別名、除錯巨集、測速與 Ping 歷史保存在裝置受保護沙盒中，並排除在 iCloud 雲端備份之外。憑證安全儲存於鑰匙圈或僅駐留記憶體，匯出暫存報表在分享後自動銷毀。'
+        '设备别名、外设档案、调试宏、MIB 字典、局域网清单与现场记录保存在受 iOS 文件保护的本机目录；RTSP 凭据存放在本机钥匙串；Pro 本地录像与 30 天事件历史排除在设备备份之外；SNMPv3 凭据与 Trap/邻居历史仅驻留内存；可选 Pro 机位同步仅向你个人 CloudKit 私有库写入净化后的地址；所有防注入 CSV/JSON 临时导出文件在分享后自动删除。',
+        'Aliases, peripheral profiles, macros, MIB maps, LAN inventories, and Field Reports stay in file-protected local storage; RTSP credentials stay in the iOS Keychain; Pro recordings and 30-day event history are backup-excluded; SNMPv3 secrets and Trap/neighbor histories stay in memory only; optional Pro iCloud sync sends sanitized URLs to your private CloudKit database; protected formula-safe exports are purged after sharing.',
+        'Alias, profils, macros, dictionnaires MIB, inventaires LAN et rapports restent dans le stockage local protégé ; les identifiants RTSP restent au trousseau ; les enregistrements Pro et l’historique d’événements 30 jours sont exclus des sauvegardes ; les secrets SNMPv3 et historiques Trap/voisins restent en RAM ; la sync iCloud Pro optionnelle n’envoie que des URL nettoyées vers votre base privée CloudKit ; les exports temporaires protégés sont supprimés après partage.',
+        'Aliasse, Profile, Makros, MIB-Wörterbücher, LAN-Listen und Berichte verbleiben im geschützten lokalen Speicher; RTSP-Daten liegen im Schlüsselbund; Pro-Aufnahmen und 30-Tage-Ereignisverlauf sind vom Backup ausgeschlossen; SNMPv3-Daten und Trap-/Nachbarverläufe bleiben im RAM; optionaler Pro-iCloud-Sync sendet nur bereinigte URLs an deine private CloudKit-Datenbank; geschützte Exporte werden nach dem Teilen gelöscht.',
+        'Alias, perfiles, macros, diccionarios MIB, inventarios LAN e informes permanecen en almacenamiento local protegido; las credenciales RTSP en el llavero; grabaciones Pro e historial de eventos de 30 días excluidos de copias; credenciales SNMPv3 e historiales Trap/vecinos solo en RAM; la sincronización iCloud Pro opcional envía solo URLs limpias a tu CloudKit privado; las exportaciones protegidas se borran tras compartir.',
+        '별칭, 프로필, 매크로, MIB 사전, LAN 목록 및 현장 리포트는 파일 보호된 로컬 저장소에, RTSP 인증 정보는 키체인에 보관됩니다. Pro 녹화 및 30일 이벤트 기록은 백업에서 제외되며 SNMPv3 비밀 및 Trap/이웃 기록은 메모리에만 유지됩니다. 선택적 Pro iCloud 동기화는 정제된 URL만 개인 CloudKit DB로 전송하며, 임시 내보내기 파일은 공유 후 삭제됩니다.',
+        'エイリアス、プロファイル、マクロ、MIB 辞書、LAN インベントリ、現場レポートはファイル保護されたローカル領域に、RTSP 認証情報はキーチェーンに保存されます。Pro 録画と 30 日イベント履歴はバックアップ対象外で、SNMPv3 認証情報と Trap/隣接履歴はメモリ内のみに保持されます。任意の Pro iCloud 同期は浄化済み URL のみを個人の CloudKit に保存し、保護された一時出力は共有後に削除されます。',
+        '裝置別名、周邊檔案、除錯巨集、MIB 字典、區網清單與現場紀錄保存在受 iOS 檔案保護的本機目錄；RTSP 憑證存放於本機鑰匙圈；Pro 本機錄影與 30 天事件歷史排除於裝置備份之外；SNMPv3 憑證與 Trap/鄰居歷史僅駐留記憶體；可選 Pro 機位同步僅向個人 CloudKit 私有庫寫入淨化後的位址；所有防注入暫存匯出檔於分享後自動刪除。'
       ]
     },
     'pastepipe': {

@@ -740,24 +740,24 @@
         es: 'El kit de herramientas móvil para ingenieros de hardware y redes.'
       },
       descriptions: {
-        'zh-Hans': '集成 BLE/GATT 调试、局域网设备扫描、ONVIF 摄像头管理、RTSP 极速预览及网络链路诊断。全本地运行，零云端依赖。',
-        'zh-Hant': '整合 BLE/GATT 除錯、區域網路裝置掃描、ONVIF 攝影機管理、RTSP 極速預覽及網路鏈路診斷。全本機執行，零雲端依賴。',
-        en: 'An on-device field toolkit for iPhone & iPad, combining BLE/GATT debugging, LAN discovery, ONVIF camera management, RTSP live preview, and network link diagnostics.',
-        ja: 'iPhone & iPad 向けポータブル診断ツール。BLE/GATT デバッグ、LAN 機器検出、ONVIF カメラ管理、RTSP プレビュー、ネットワーク診断を完全ローカルで提供。',
-        ko: 'iPhone 및 iPad를 위한 모바일 툴킷으로 BLE/GATT 디버깅, 로컬 네트워크 장치 검색, ONVIF 카메라 관리, RTSP 실시간 프리뷰 및 네트워크 진단을 로컬에서 지원합니다.',
-        de: 'Mobiles Toolkit für iPhone & iPad: BLE/GATT-Debugging, LAN-Erkennung, ONVIF-Kamerasteuerung, RTSP-Live-Vorschau und Netzwerkdiagnose ohne Cloud.',
-        fr: 'Boîte à outils mobile pour iPhone et iPad : débogage BLE/GATT, découverte réseau local, caméras ONVIF, aperçu RTSP et diagnostic réseau sans cloud.',
-        es: 'Kit de herramientas para iPhone y iPad: depuración BLE/GATT, escaneo de red local, cámaras ONVIF, vista previa RTSP y diagnóstico de red sin nube.'
+        'zh-Hans': '集成 BLE/GATT 调试与固件升级、局域网与 SNMPv1/v2c/v3 诊断、ONVIF/RTSP(S) 监控与对讲、链路测速及现场记录。本地优先运行，支持可选私有 iCloud 同步。',
+        'zh-Hant': '整合 BLE/GATT 除錯與韌體升級、區域網路與 SNMPv1/v2c/v3 診斷、ONVIF/RTSP(S) 監控與對講、鏈路測速及現場紀錄。本機優先執行，支援可選私有 iCloud 同步。',
+        en: 'A local-first toolkit for iPhone & iPad combining BLE/GATT & DFU, LAN & SNMPv1/v2c/v3 diagnostics, ONVIF/RTSP(S) cameras with talkback, speed checks, and Field Reports, plus optional private iCloud sync.',
+        ja: 'BLE/GATT・OTA 更新、LAN・SNMPv1/v2c/v3 診断、ONVIF/RTSP(S) カメラと通話、速度測定、現場レポートを統合したローカル優先ツール（任意のプライベート iCloud 同期対応）。',
+        ko: 'BLE/GATT·OTA, LAN·SNMPv1/v2c/v3 진단, ONVIF/RTSP(S) 카메라·통화, 속도 측정 및 현장 리포트를 제공하는 로컬 우선 툴킷(선택적 비공개 iCloud 동기화 지원).',
+        de: 'Lokales Toolkit für iPhone & iPad: BLE/GATT & DFU, LAN & SNMPv1/v2c/v3, ONVIF/RTSP(S)-Kameras mit Gegensprechen, Speedtest, Berichte und optionaler privater iCloud-Sync.',
+        fr: 'Boîte à outils locale pour iPhone & iPad : BLE/GATT & DFU, diagnostic LAN & SNMPv1/v2c/v3, caméras ONVIF/RTSP(S), débit, rapports de terrain et sync iCloud privée optionnelle.',
+        es: 'Kit local para iPhone y iPad con BLE/GATT y DFU, diagnóstico LAN y SNMPv1/v2c/v3, cámaras ONVIF/RTSP(S), velocidad, informes de campo y sincronización iCloud privada opcional.'
       },
       chips: {
-        'zh-Hans': ['BLE & GATT 调试', 'ONVIF 监控与 RTSP', '局域网发现与测速'],
-        'zh-Hant': ['BLE & GATT 除錯', 'ONVIF 監控與 RTSP', '區域網路搜尋與測速'],
-        en: ['BLE & GATT Console', 'ONVIF & RTSP Live', 'LAN Discovery & Speed'],
-        ja: ['BLE & GATT デバッグ', 'ONVIF & RTSP プレビュー', 'LAN 検索 & 速度測定'],
-        ko: ['BLE & GATT 디버깅', 'ONVIF & RTSP 스트리밍', 'LAN 검색 및 속도 측정'],
-        de: ['BLE & GATT-Debugging', 'ONVIF & RTSP-Live', 'LAN-Erkennung & Speedtest'],
-        fr: ['Débogage BLE & GATT', 'ONVIF & RTSP en direct', 'Découverte LAN & Débit'],
-        es: ['Depuración BLE y GATT', 'ONVIF y RTSP directo', 'Detección LAN y Velocidad']
+        'zh-Hans': ['BLE & GATT 调试', 'SNMP 与局域网运维', 'ONVIF & RTSP 监控'],
+        'zh-Hant': ['BLE & GATT 除錯', 'SNMP 與區網維運', 'ONVIF & RTSP 監控'],
+        en: ['BLE & GATT Console', 'LAN & SNMPv3 Ops', 'ONVIF & RTSP(S)'],
+        ja: ['BLE & GATT デバッグ', 'SNMP・LAN 診断', 'ONVIF & RTSP(S)'],
+        ko: ['BLE & GATT 디버깅', 'SNMP & LAN 진단', 'ONVIF & RTSP(S)'],
+        de: ['BLE & GATT-Konsole', 'LAN & SNMPv3', 'ONVIF & RTSP(S)'],
+        fr: ['Console BLE & GATT', 'LAN & SNMPv3', 'ONVIF & RTSP(S)'],
+        es: ['Consola BLE y GATT', 'LAN y SNMPv3', 'ONVIF y RTSP(S)']
       }
     },
     {

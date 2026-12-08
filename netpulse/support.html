@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d14"><meta name="description" content="NetPulse 专为 iPhone 与 iPad 设计，集成 BLE/GATT 调试、局域网设备扫描、ONVIF 摄像头管理、RTSP 极速预览及网络链路诊断。全本地运行，零云端依赖。"><meta property="og:title" content="NetPulse · 技术支持"><meta property="og:description" content="NetPulse 专为 iPhone 与 iPad 设计，集成 BLE/GATT 调试、局域网设备扫描、ONVIF 摄像头管理、RTSP 极速预览及网络链路诊断。全本地运行，零云端依赖。"><title>NetPulse · 技术支持</title><link rel="stylesheet" href="../shared/site.css?v=20261107"></head><body data-app="netpulse" data-page="support">
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d14"><meta name="description" content="NetPulse 专为 iPhone 与 iPad 设计，集成 BLE/GATT 调试与固件升级、局域网与 SNMPv1/v2c/v3 运维诊断、ONVIF/RTSP(S) 监控云台与对讲、链路测速及现场记录。端侧本地优先运行，支持可选私有 iCloud 机位同步，无开发者自建云服务器。"><meta property="og:title" content="NetPulse · 技术支持"><meta property="og:description" content="NetPulse 专为 iPhone 与 iPad 设计，集成 BLE/GATT 调试与固件升级、局域网与 SNMPv1/v2c/v3 运维诊断、ONVIF/RTSP(S) 监控云台与对讲、链路测速及现场记录。端侧本地优先运行，支持可选私有 iCloud 机位同步，无开发者自建云服务器。"><title>NetPulse · 技术支持</title><link rel="stylesheet" href="../shared/site.css?v=20261107"></head><body data-app="netpulse" data-page="support">
     <a class="skip" href="#main">跳到主要内容</a>
     <header class="header wrap">
       <div class="brand-group">
@@ -49,19 +49,23 @@
           <div class="faq-list">
             <details class="reveal">
                 <summary>NetPulse 会把扫描到的内网或蓝牙设备上传吗？</summary>
-                <p>绝对不会。所有的 BLE 广播、GATT 数据、局域网设备列表、端口扫描结果及 RTSP 视频流均在设备端本地实时处理，绝不上传任何服务器。</p>
+                <p>不会。BLE 广播、GATT 数据、局域网设备清单、SNMP 查询与 RTSP 视频流均在设备本地实时处理，无开发者自建服务器。仅当 Pro 用户主动点击 iCloud 机位同步时，会将机位名称和剥离用户名、密码、查询参数与片段后的地址写入你个人的 Apple CloudKit 私有数据库。</p>
               </details>
             <details class="reveal">
-                <summary>为什么需要本地网络和蓝牙权限？</summary>
-                <p>iOS 强制要求获取本地网络权限以扫描局域网 Bonjour/mDNS、SSDP 与 ONVIF 摄像头，以及探测主机端口；蓝牙权限用于扫描 BLE 外设并调试 GATT 特征值。NetPulse 不会利用这些权限采集你的位置。</p>
+                <summary>为什么需要蓝牙、本地网络、麦克风和通知权限？</summary>
+                <p>蓝牙权限用于扫描 BLE 外设、GATT 调试及用户主动开启的外设模拟；本地网络权限用于 Bonjour/mDNS、SSDP、ONVIF 发现、端口探测、RTSP 播放与前台 SNMP；麦克风仅在主动点击摄像头对讲时采集实时语音；通知权限可选用于多目标 Ping 或 ONVIF 前台告警（不含设备地址）。所有扫描和监测均仅在前台运行，不用于定位追踪。</p>
               </details>
             <details class="reveal">
-                <summary>对讲麦克风音频会被录音或保存吗？</summary>
-                <p>不会。仅在你在 ONVIF 摄像头控制页主动开启对讲时，麦克风音频才会被采集并直接通过 RTSP 协议推流至摄像头；应用不会录制、不会持久化、更不会上传云端。</p>
+                <summary>摄像头凭据、本地录像、事件历史和对讲音频如何保护？</summary>
+                <p>RTSP 账号密码保存在本机钥匙串；Pro 本地录像（每段上限 20 分钟 / 1 GB、最多 50 段 / 5 GB）与 ONVIF PullPoint 事件历史（最多保留 30 天）保存在启用 iOS 文件保护且排除在设备备份之外的应用目录中；对讲音频仅在内存实时编码并通过 RTSP/TCP 或经系统证书验证的 RTSPS/TLS/TCP 发送，不录制也不上传。</p>
               </details>
             <details class="reveal">
-                <summary>测速功能是如何工作的？</summary>
-                <p>测速模块直接连接 Cloudflare 官方测速节点测量下载/上传带宽与延迟，仅在用户主动触发测速时产生测试流量，不会附带任何本地网络设备隐私数据。</p>
+                <summary>哪些功能会主动访问外部网络服务？</summary>
+                <p>仅在你明确触发以下功能时才会直连对应第三方服务，不经过 NetPulse 服务器：Cloudflare 测速节点、Google Public DNS (DoH)、IANA 引导的 RDAP / WHOIS（TCP 43）、standards-oui.ieee.org（下载公共 OUI CSV，请求不含任何 MAC 地址），以及 Apple CloudKit（可选同步）与 Apple StoreKit 2（内购与恢复购买）。</p>
+              </details>
+            <details class="reveal">
+                <summary>免费版与 Pro 的边界是什么？无硬件怎么体验？</summary>
+                <p>无首屏强制付费墙。基础 BLE 扫描、GATT 读写、CSV 导出、局域网扫描、Ping、DNS、测速、只读 SNMP、1 个摄像头及 60 秒 RTSP 预览均可免费使用；内置 BLE 虚拟演示传感器方便在无实体硬件时体验调试流程。Pro 解锁条件宏、三端代码生成、无限 RTSP 预览与本地录像、四路看板、画中画及 iCloud 机位同步。</p>
               </details>
             
           </div>

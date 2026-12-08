@@ -2429,135 +2429,201 @@
       },
       {
         "type": "p",
-        "text": "生效日期：2026 年 11 月 7 日"
+        "text": "更新日期：2026 年 12 月 8 日"
+      },
+      {
+        "type": "p",
+        "text": "NetPulse 是用于 BLE/GATT 调试和局域网设备检查的工具。本应用不要求创建账户，也不运营 NetPulse 自有云端服务。"
       },
       {
         "type": "h2",
-        "text": "1. 适用范围与基本原则"
+        "text": "本机处理的数据"
       },
       {
-        "type": "p",
-        "text": "本政策适用于 iOS 与 iPadOS 版本的 NetPulse（包括随附的小组件），由 NetPulse 开发者发布。我们深知网络与硬件工程师在现场调试时对数据隐私与内网拓扑安全的极高要求。我们坚持“本地优先、零云端依赖、数据最小化”的原则。"
+        "type": "li",
+        "text": "BLE：附近设备名称、广播服务、信号强度及 GATT 特征值和描述符用于当前扫描和调试。自动重连开关默认关闭并保存在本机偏好设置；开启后，应用前台会对由你选择的真实设备意外断线最多重试五次，并在重新打开应用时尝试恢复上次设备。为此，本机偏好设置会保存该设备的系统标识；恢复扫描每次应用前台时最多持续一分钟。关闭开关或手动断开会立即删除标识，应用不会在后台扫描或重连。外设模式会广播你设置的名称和 Service UUID，并向已连接的中心设备提供你配置的 GATT 特征值。收藏标识、设备别名、命令预设、自定义解析规则和最多 20 个外设 GATT 档案（包括特征值）保存在本机偏好设置中；档案可通过你主动选择的系统文件面板导出或从 JSON 导入。导出文件包含档案名称、UUID、特征属性和初始值；分享前请确认初始值不含密码、密钥或个人数据。导入文件限制为 8 MB，NetPulse 会先完整校验再写入；文件由你选择保存或分享的位置，NetPulse 不会上传该文件。启动外设后，附近的中心设备可读取或写入档案开放的特征。请勿将密码、密钥或个人数据用于广播测试值。扫描结果、连接状态和通信日志在应用运行期间保存在内存中；创建现场记录时，应用会按你的选择将设备名称、GATT 特征摘要、网络发现结果、端口和 Ping 结果保存到本机。GATT 通信明细默认不纳入现场记录。你可在 GATT 控制台主动导出数据库 JSON 快照；导出前会再次提示确认，文件可能包含设备标识、主服务及递归发现的包含服务、服务/特征/描述符 UUID 和设备当前返回的特征值/描述符值，使用启用 iOS 文件保护的临时文件并限制为 2 MB，分享面板关闭后删除。快照不会发送到 NetPulse 服务器。你也可选择 2 MB 内的 NetPulse GATT 快照文件与当前连接设备比较；导入文件经过版本、字段和数量校验，只在本次比较期间保存在内存，差异列表只显示 UUID 和变化类别；摘要显示设备名称、快照时间和发现状态，不显示特征值，不持久保存比较结果或上传。"
       },
       {
-        "type": "p",
-        "text": "应用不提供独立的云端账户注册体系，不运营用于收集、存储或分析用户调试数据的自建服务器，未接入任何广告联盟、跨应用追踪（IDFA）或第三方统计 SDK。隐私与技术支持咨询请通过邮件联系：zipmaster_support@126.com。"
+        "type": "li",
+        "text": "BLE RSSI 导出：你可主动分享真实设备 RSSI 历史 CSV，内容包含系统设备标识、设备别名及每台设备最近最多 60 条采样。CSV 使用 UTF-8 BOM/CRLF、公式注入防护和控制字符转义，最多 16 MB；文件仅在分享期间写入受文件保护的临时目录，关闭分享面板后删除。"
       },
       {
-        "type": "h2",
-        "text": "2. 处理的数据与具体功能说明"
+        "type": "li",
+        "text": "BLE 固件升级：只有你主动选择固件并开始升级时，应用才会将 Nordic Legacy/Secure DFU ZIP、MCUboot/MCUmgr BIN/manifest ZIP、独立 SUIT envelope 或 SUIT manifest ZIP 临时复制到受文件保护的本机临时目录，并通过 BLE 直接发送给兼容设备。SUIT ZIP 请求的资源只会从你选择的离线包中读取；应用不会为此访问网络或其他本地文件。固件文件不会发送至 NetPulse 或其他网络服务器；关闭升级页面后会删除临时副本。NetPulse 不负责提供固件，也无法保证第三方设备、固件包或引导程序兼容。"
       },
       {
-        "type": "p",
-        "text": "低功耗蓝牙（BLE & GATT）调试：应用扫描周边的低功耗蓝牙广播信号，解析广播名称、服务 UUID、厂商自定义数据（Manufacturer Data）、实时 RSSI 信号强度及发射功率。连接设备后，应用可按你的指令读取、写入或订阅 GATT 特征值与描述符。所有外设标识符均为 iOS CoreBluetooth 生成的本地随机 UUID，不暴露硬件原始 MAC 地址。蓝牙调试数据与交互历史仅保存在设备内存与受保护的本地存储中。"
+        "type": "li",
+        "text": "现场记录：记录文件保存在应用沙盒的 Application Support 目录，并启用 iOS 文件保护。现场记录可能包含 BLE 设备名称、局域网设备名称和地址、开放端口、Ping 目标、DNS 查询目标与结果、DNS 记录查询名称和答案、HTTP 检查主机/状态/耗时/错误、主动测速的下载/上传速度/延迟/抖动、现场备注、摄像头主机和测试状态。HTTP 响应头和 TLS 证书详情不会写入现场记录。记录不会上传到 NetPulse 服务器。分享时默认隐藏 IP、DNS 查询目标和常见本地域名，也默认隐藏 DNS 记录答案和 HTTP 主机，并排除 GATT 通信明细；你可以选择包含地址、DNS 明细或通信明细。备注和主动包含的通信内容可能含有你输入或设备返回的敏感信息。"
       },
       {
-        "type": "p",
-        "text": "固件更新与 DFU：在执行 Nordic OTA DFU 或 MCUboot/MCUmgr 升级时，应用仅在用户主动从系统文件选择器选取本地固件包（.bin, .zip, .suit）并在确认后，通过蓝牙直接推流到所选外设。固件文件在升级流程关闭后从受保护临时沙盒中自动销毁。"
+        "type": "li",
+        "text": "局域网：Bonjour 浏览你当前网络中已声明支持的服务类型，包括网页、RTSP、打印、文件共享、投屏、家庭自动化和开发服务；SSDP、ONVIF、TCP 端口和 ICMP 探测会向你选择或当前 Wi-Fi 网段中的设备发送网络请求。你主动读取 UPnP 设备资料时，应用会对 SSDP 响应中的 LOCATION 发起 GET，只接受本地或私有 IP 地址，最多读取 64 KB XML，禁用重定向，不发送凭据或 Cookie；只提取友好名称、厂商、型号和设备类型，不读取 UDN 或序列号。结果只在当前页面内存显示；若你主动保存局域网清单，友好名称可能作为服务名写入受保护的本机清单。你主动进行 SNMP 设备识别时，应用仅向解析到的本地或私有 IPv4/IPv6 地址的 UDP 161 端口发送只读 GET 请求，读取 sysDescr、sysObjectID、sysUpTime 和 sysName；你主动使用 MIB 浏览时，应用会从你输入的数字 OID 开始，仅读取该 OID 子树内最多 100 条结果或运行 20 秒，并显示在当前页面；你可添加或导入最多 4,000 条企业私有 OID 名称映射，NetPulse JSON 字典文件上限为 8 MB；你也可选择最多 16 个、合计不超过 4 MB 的 .mib/.my 文本模块在本机解析，解析器只识别常见 SMIv1/v2 对象和 OID 注册声明，不执行模块内容，只导入已解析的企业私有 OID 映射；原始 MIB 文件不会保存在应用目录；映射保存在启用 iOS 文件保护的本机应用支持目录；你可主动导出字典，文件包含厂商或模块名、OID、符号、说明及可选 DISPLAY-HINT，由你选择系统文件保存或分享位置，NetPulse 不会上传或同步该文件；映射本身不会发送给 SNMP 设备。未解析的依赖会在导入结果中显示，缺少必要依赖时不会导入无法解析的项目；该功能不提供完整 ASN.1 编译器或运行时 MIB 执行。SNMP v1/v2c 会以明文发送 community string。SNMPv3 支持无认证无加密、仅认证不加密、认证并加密三种 USM 安全级别；SHA-256/SHA-1 用于消息认证，authPriv 使用 AES-128-CFB 加密查询内容和响应。无认证无加密级别不保护用户名、内容或响应；仅认证级别不隐藏 MIB 内容。SNMPv3 用户名、认证密码和隐私密码只在本次请求期间保存在内存，并在提交请求后从界面清空；密钥和设备响应只留在当前应用运行状态的内存中，离开页面或关闭应用后不保留，也不保存到设备、现场记录或 NetPulse 服务器。你主动查询 NetBIOS 设备名称时，应用仅向你输入并解析到的本地或私有 IPv4 地址的 UDP 137 端口发送单播 Node Status 请求，不进行网段广播；返回的 NetBIOS 名称和唯一单元 ID 只在当前页面内存显示，离开页面或关闭应用后清除，不保存到本机清单或现场记录，也不发送到 NetPulse 服务器。输入主机名时，iOS 系统解析器会按系统配置解析该名称。你主动运行路由追踪时，应用会向目标发送递增 IP 跳数的 UDP 探测包，并读取路由器返回的 ICMP 消息；目标地址及每跳响应地址仅在运行期间保存在内存，不写入现场记录或发送到 NetPulse 服务器。你可主动开始单目标连续 Ping，或输入最多 32 个本地/私有数字 IPv4/IPv6 地址进行多设备前台监测；多设备监测每 15、30 或 60 秒发送一次单播 ICMP 探测，最多 8 个并发，并按每台设备连续 3 次无响应或 2 次收到响应确认状态变化。可选择开启本地通知；通知不含地址，多目标变化会合并且间隔至少 30 秒。探测状态只保存在内存，离开 LAN 页面、应用进入后台或网络变化时停止；无响应不证明设备离线。路由器或防火墙可能不返回消息；iOS 的 POSIX 网络连接也不会自动唤起蜂窝网络或按需 VPN。HTTP 检查会把你输入的完整 URL（包括路径和查询参数）作为 HEAD 请求直接发送到目标服务；请求不经过 NetPulse 服务器，HTTP 明文请求可能在网络中被旁观。HTTPS 检查会在运行期间显示 iOS 系统处理的 TLS 协议/密码套件、服务器叶证书指纹和有限的安全响应头；应用保留 URLSession 的系统证书验证，不接受用户自定义的无效证书，并阻止同主机 HTTPS 降级重定向到 HTTP。证书详情和响应头只保存在内存，不写入现场记录。普通 A/AAAA DNS 查询通过 iOS 当前网络的系统解析器发出。你主动使用指定记录类型查询时，查询名称和记录类型会经 HTTPS 发送至 Google Public DNS；DNS-over-HTTPS 答案仅在你创建现场记录时保存在本机。你主动查询公开注册信息时，域名先经 HTTPS 查询 IANA 引导的 RDAP 服务；若域名无可用 RDAP 服务，应用会将该域名通过明文 TCP 43 发送至 IANA WHOIS，并按 IANA 提供的转介查询注册局。RDAP 和 WHOIS 服务可能记录查询；查询不经过 NetPulse 服务器。你主动运行网络测速时，应用会通过 HTTPS 向 Cloudflare 测速节点发送延迟请求、下载请求和测试数据上传请求；Cloudflare 官方测速模块说明测速结果会用于汇总网络连接质量；本应用的请求直接发往 Cloudflare，Cloudflare 会按其隐私政策处理这些请求。测试不经过 NetPulse 服务器；结果仅在运行期间保存在内存中，只有你创建现场记录时才会保存到本机。发现结果、DNS、RDAP/WHOIS、HTTP、Ping 和路由追踪结果在运行期间保存在内存中；注册信息结果不会自动写入现场记录。你主动保存局域网扫描清单时，发现的服务名称、设备主机名或 IP、服务类型和开放 TCP 端口会写入启用 iOS 文件保护的本机应用支持目录，最多保存 20 个网段；清单不会自动并入现场记录、导出或同步，可在清单管理中逐个删除或清除全部。你可在后续扫描后主动比较变化；“本次未发现”只表示探测没有响应，不证明设备已断开。你主动发送 Wake-on-LAN 时，应用向本地网络广播地址 255.255.255.255 的 UDP 指定端口发送包含目标 MAC 的 Magic Packet；快捷操作将 MAC 与端口保存在本机 App Group 偏好设置。在 Wake-on-LAN 面板中，你可主动下载或更新 IEEE MA-L、MA-M、MA-S 公共登记。应用通过 HTTPS 直接连接 standards-oui.ieee.org 下载 UTF-8 CSV；这些请求不包含 MAC 地址、局域网地址或设备标识。应用仅在本机解析并以最长前缀方式匹配全局单播地址；本地管理/随机化地址不做归属判断。解析后只将登记类别、前缀、登记组织名称和更新时间保存在启用 iOS 文件保护的本机 Application Support 目录，不保存组织地址，也不上传、同步或纳入现场记录。登记组织不一定是成品设备品牌。更新失败或文件校验失败时会保留旧索引。你主动复制完整 MAC 或 IEEE 登记前缀时，内容写入 iOS 系统剪贴板；打开 IEEE 官方公共目录本身不会携带 MAC，只有你手动粘贴时 IEEE 才会收到该前缀。剪贴板由 iOS 管理，跨设备共享行为取决于你的系统设置。"
       },
       {
-        "type": "p",
-        "text": "局域网设备发现与网络诊断：应用利用 mDNS/Bonjour、SSDP (UPnP) 及局域网广播发现本地活跃的物联网设备、NAS、打印机及摄像头；提供 ICMP Ping 延迟监测、UDP 路由追踪（Traceroute）及针对用户指定目标的常用端口开放性探测（如 80、443、554 等）。所有网络扫描仅在当前连入的本地 Wi-Fi 或有线网络子网中进行，绝不向任何外部服务器上传局域网资产清单或网络拓扑。"
+        "type": "li",
+        "text": "SNMP Trap/Inform：只有你在 LAN 页面主动开始监听时，应用才会在 Wi‑Fi 前台通过你选择的 UDP 端口（1024 以上，默认 1162）接收本地/私有设备发来的 SNMPv1/v2c 通知，并按你输入的 community 过滤；匹配的 Inform 会收到协议确认。community 在 v1/v2c 中以明文出现在报文内，NetPulse 仅在监听期间将筛选值保存在内存并在停止、切到后台或离开页面时清除。最近最多 500 条通知（来源地址、Trap OID、时间、设备运行时间及设备返回变量）只保存在当前页面内存，可搜索或清除；不会持久化、纳入现场记录或上传。你可经隐私确认将当前搜索命中的固定快照导出为受文件保护、公式安全且不含 community 的 CSV，限制为 2 MB，系统分享面板关闭后删除。分享前请检查设备返回值是否包含网络敏感信息。"
       },
       {
-        "type": "p",
-        "text": "路由器邻居表（IP-MAC 映射）：仅当你手动输入最多 4 台本地/私有数字 IP 地址的路由器时，应用通过只读 SNMP 查询路由器的标准接口邻居表。路由器登录凭据（Community 或 SNMPv3 凭据）仅临时保存在设备内存中，停止监测或离开页面时立即清空，不进行磁盘持久化。"
+        "type": "li",
+        "text": "IPv6 清单：你主动完成与当前 Wi‑Fi 接口匹配的 /120–/128 IPv6 探测后，可手动保存该 CIDR 的局域网清单。清单只包含该范围内由 ICMPv6、Bonjour/UPnP/ONVIF 服务发现或 TCP 端口探测观察到的地址；仅收到 ICMPv6 响应的设备会标记为有响应，其他来源不表示 ICMPv6 可达。CIDR 以规范化地址保存，其他范围的结果不会混入；无响应不代表设备离线。该功能不枚举 /64，不在后台扫描；快照启用 iOS 文件保护，只有你主动保存后才保留。"
       },
       {
-        "type": "p",
-        "text": "ONVIF 摄像头与 RTSP 视频流：应用通过 WS-Discovery 协议自动发现局域网摄像头。在用户输入凭据后，通过标准 ONVIF 接口拉取媒体配置与 RTSP 流地址。实时音视频流通过设备内置播放器直接与局域网摄像头建立 RTSP/RTSPS 点对点传输解码播放，视频流绝不经过任何第三方云端服务器中转。摄像头访问凭据保存在本地钥匙串或受保护沙盒中。"
+        "type": "li",
+        "text": "局域网清单分享：你可在已保存的清单详情主动导出快照 CSV，或从本次比较结果主动导出变化 CSV。文件可能包含网段、捕获/比较时间、设备地址和名称、服务类型、开放 TCP 端口、IPv6 探测状态及变化详情；这些信息可能识别你的网络。CSV 仅在分享时生成，限制为 2 MB，并采用公式注入防护和 iOS 文件保护；分享面板关闭后删除。文件交由 iOS 分享面板和你选择的接收方，不会自动上传到 NetPulse 或 CloudKit。"
       },
       {
-        "type": "p",
-        "text": "摄像头双向对讲（Talkback）：仅在你主动开启双向音频对讲时，应用才会请求麦克风权限采集实时人声，并以标准音频流格式推流至本地摄像头扬声器。音频数据实时推流，不录音、不保存、不上传云端，对讲停止后即刻释放麦克风。"
+        "type": "li",
+        "text": "摄像头：你主动保存的 RTSP 地址（可能包含用户名和密码）保存在本机钥匙串中。机位分组名称和分配关系保存在启用 iOS 文件保护的本机应用支持目录，仅用于本机分类与筛选，不上传到 CloudKit。播放时，应用会使用当前地址直接连接摄像头或流媒体服务器；单路播放可控制收到的音轨静音，多画面默认静音。单路实时播放时，你可展开流诊断面板查看播放器提供的画面尺寸、估算码率和解码统计；数据每秒更新，只保存在当前播放会话内存中，不写入现场记录、导出或上传。播放器暂时没有提供码率时会显示“暂不可用”。你主动开始 ONVIF 对讲并授权麦克风后，应用仅向你选择的本地或私有网络摄像头发送 PCMU/8000、PCMA/8000、G.726-32 / AAL2-G.726-32、AAC-LC 或 Opus 实时音频；音频只在内存处理，不录制、不写入现场记录，也不上传到 NetPulse 或 CloudKit。对讲支持摄像头通过 RTSP SDP 声明的 PCMU/8000、PCMA/8000、G726-32/8000、AAL2-G726-32/8000、AAC-LC 或 Opus/48000 音频回传，以及 RTSP/TCP 或 RTSPS/TLS/TCP。RTSPS 仅在 TLS 1.2 或更高版本、iOS 信任服务器证书且证书主机名/IP 与摄像头地址匹配时连接；证书校验失败会中止连接。普通 RTSP 不加密凭据或音频，可信网络中的其他设备可能观察流量。对讲会在停止、切换到后台或离开摄像头页面时关闭。NetPulse 不采集或回传摄像头麦克风音轨。Pro 用户主动开始的 RTSP 录像保存在启用 iOS 文件保护且排除在设备备份之外的应用目录中；每段最多 20 分钟或 1 GB、最多保存 50 段，录像库最多 5 GB，至少保留 512 MB 可用设备空间。录像不会上传到 NetPulse 或 CloudKit；你主动分享时，所选视频会交给 iOS 系统分享面板和你选择的接收方。你主动截取的视频画面会暂存在启用 iOS 文件保护的应用临时目录中；系统分享面板关闭后，应用会删除临时截图。普通 RTSP 不会加密传输凭据；若设备支持可信 RTSPS，请优先用 RTSPS 播放和对讲。ONVIF 配置通过本地 HTTP(S) 服务向摄像头发送请求，登录信息用于本次操作，不会写入现场报告。你主动开始 ONVIF 事件监控时，应用会在前台通过 PullPoint 订阅向摄像头读取事件，并将摄像头名称、事件主题、摘要和时间写入受 iOS 文件保护且排除在设备备份之外的本机历史；历史最多保留 30 天、总计 5,000 条且每台摄像头最多 500 条，你可在摄像头页面查看或清除。事件内容不会发送到 NetPulse 或 CloudKit；切到后台或离开页面时订阅会停止。设备实际提供的事件类型因型号而异。"
       },
       {
-        "type": "p",
-        "text": "网络带宽与延迟测速：应用内置官方测速模块，直接向 Cloudflare 全球公用测速节点发送标准测试流量，计算下行/上行带宽、空闲延迟及抖动。测速仅在用户主动点击“开始测速”时进行，应用不向测速服务器附带任何 Wi-Fi 密码、内网 IP、设备唯一标识等隐私信息。"
+        "type": "li",
+        "text": "iCloud 机位同步：Pro 用户主动点击“同步”后，机位名称和净化后的 RTSP 地址会写入你 Apple 账户的 CloudKit 私有数据库，以便在使用同一 iCloud 账户的设备间同步。同步会移除 URL 用户名、密码、查询参数和片段；URL 路径会同步，因此不要把口令或令牌写在路径中。新设备导入机位后，需要在本机重新输入未同步的登录信息。CloudKit 按 Apple 的条款处理这些记录。"
       },
       {
-        "type": "p",
-        "text": "DNS 查询与局域网唤醒：系统 DNS 与 DNS-over-HTTPS (DoH) 查询仅在用户发起时向相应解析服务器发送域名查询；Wake-on-LAN 仅向本地广播域发送 Magic Packet。"
+        "type": "li",
+        "text": "调试日志：GATT 日志默认仅保存在运行期间的内存中。你可主动将日志纳入本机现场记录或导出 TXT/CSV。导出包含设备返回的日志内容；CSV 使用 UTF-8 BOM、CRLF、公式注入防护和控制字符转义，TXT/CSV 均限制为 2 MB。导出文件写入启用 iOS 文件保护的应用临时目录；分享界面关闭后，应用会删除本次临时文件。主动导出的 GATT 数据库 JSON 快照同样包含设备标识、UUID 和当时缓存的特征/描述符值，分享前请检查是否含密钥、令牌或个人数据；该快照限 2 MB，分享面板关闭后删除。"
       },
       {
-        "type": "h2",
-        "text": "3. 系统权限申请与使用目的"
+        "type": "li",
+        "text": "SNMP 结果导出：你可在读取结果页主动分享 CSV。文件包含目标主机和地址、OID、设备返回值及可用的 MIB 解释，可能识别你的设备或网络配置；分享前请确认接收方。文件仅在你主动发起分享时生成，写入启用 iOS 文件保护的临时目录，分享面板关闭后删除；不会发送到 NetPulse 服务器，也不包含 SNMP 凭据。"
       },
       {
-        "type": "p",
-        "text": "蓝牙权限（NSBluetoothAlwaysUsageDescription）：用于扫描低功耗蓝牙外设、读取广播数据、连接外设调试 GATT 特征值以及在前台模拟外设广播。不用于推测地理位置。"
+        "type": "li",
+        "text": "跨路由器邻居采集：你可手动指定最多 4 个本地或私有 IPv4/IPv6 数字地址（不解析主机名），用同一组临时 SNMP 凭据并行只读查询其 IP-MIB 邻居表（必要时回退旧版 IPv4 表）；每轮总时长限制为 30 秒。你也可选择在应用前台每 1 或 5 分钟重复读取。查询地址和临时凭据会直接用于连接你指定的设备；监测在离开页面、应用进入后台或网络变化时停止，凭据在监测停止后释放。每台路由器仅在完整读表后参与变化比较，首个完整结果建立基线，部分或失败结果保留旧基线。新增映射立即记录，停止报告需连续两次完整读取才会记入最近 500 条 IP/MAC 映射变化历史；历史仅保存在内存，可搜索并按需分享 CSV；离开 LAN 页面或开始新监测会话时清除。结果默认只在内存中显示，并按 IP 和 MAC 同时匹配后合并；你可主动分享包含路由器地址、邻居 IP/MAC、接口和逐台状态的 CSV，不包含 SNMP 凭据。CSV 仅在分享时生成，限制为 2 MB，采用公式注入防护和 iOS 文件保护；系统分享面板关闭后删除。应用不会自动保存或上传结果，也不会扫描网段。"
       },
       {
-        "type": "p",
-        "text": "本地网络权限（NSLocalNetworkUsageDescription）：iOS 系统要求访问本地局域网（Bonjour、SSDP、ONVIF 多播、端口探测、RTSP 视频取流、前台 SNMP 接收）必须获得该权限。NetPulse 不会滥用该权限扫描与应用功能无关的内网隐私。"
-      },
-      {
-        "type": "p",
-        "text": "麦克风权限（NSMicrophoneUsageDescription）：仅在主动触发摄像头双向对讲功能时实时采集语音，直接推流给局域网摄像头，不进行录制或上传。"
-      },
-      {
-        "type": "p",
-        "text": "本地通知权限：可选开启。仅在前台运行时针对用户设置的阈值（如连续 Ping 超时、ONVIF 移动侦测事件）弹出本地通知。应用不注册 APNs 远程推送服务。"
+        "type": "li",
+        "text": "购买：订阅和买断通过 Apple StoreKit 处理。付款资料由 Apple 管理；NetPulse 不接收信用卡号。应用从 Apple 获取经验证的购买权益状态。"
       },
       {
         "type": "h2",
-        "text": "4. 数据存储、安全保护与导出边界"
+        "text": "共享、追踪与保留"
       },
       {
         "type": "p",
-        "text": "本地安全存储：收藏的设备别名、调试宏、测速历史、Ping 历史等保存在应用专属的沙盒容器中，并设置排除在系统 iCloud 云端常规备份之外（isExcludedFromBackup），确保内网敏感数据不被自动上传到云端备份。"
+        "text": "NetPulse 不设置账户、广告或分析服务，也不将本机数据发送到 NetPulse 服务器。除你主动使用的 iCloud 机位同步外，网络扫描、ONVIF 请求和摄像头播放只会按你的操作与本地设备或流媒体服务器通信；Apple 会按其服务条款处理 iCloud 同步和 App Store 购买。应用不用于跨应用或跨网站跟踪。"
       },
       {
         "type": "p",
-        "text": "安全导出机制：当用户主动分享或导出 CSV 报表或 JSON 快照时，应用在受系统高保护等级（NSFileProtectionComplete）的临时目录生成文件，并在分享面板关闭后自动彻底删除。所有 CSV 均实施严格的公式注入防护，对可能被电子表格软件执行的特殊前缀字符进行转义。"
-      },
-      {
-        "type": "p",
-        "text": "凭据安全：敏感凭据（如摄像头密码、SNMP 访问凭据）均安全存储于设备本地钥匙串或仅保存在运行时内存中；在导出任何报表或日志时，所有凭据字段均会被自动剥离，防止意外泄露。"
+        "text": "现场记录和摄像头录像会保留在本机，直到你删除记录或卸载应用；摄像头事件历史最多保留 30 天，并可在应用内清除。你可以在应用内取消 BLE 收藏、删除现场记录或已保存机位，或清除 GATT 日志、事件历史和录像。摄像头地址保存在本机钥匙串；同步后的机位也会保存在你的 CloudKit 私有数据库。同步删除操作会留下仅含机位标识和修改时间的删除标记，用于避免其他设备恢复旧机位。钥匙串资料在重新安装后是否保留取决于 iOS 的管理行为。你分享或另行保存的导出文件、录像和截图由你通过系统文件和分享功能管理。"
       },
       {
         "type": "h2",
-        "text": "5. 网络通信与第三方服务边界"
+        "text": "权限与选择"
       },
       {
         "type": "p",
-        "text": "除了用户主动发起的“Cloudflare 网络测速”、公共 DoH 域名解析以及 Apple App Store 应用内购买校验外，NetPulse 不会向任何外部公网服务器发起静默网络请求。"
-      },
-      {
-        "type": "p",
-        "text": "应用不含任何第三方广告联盟 SDK、行为统计分析 SDK 或社交分享组件。"
+        "text": "你可以在 iOS 设置中撤销蓝牙或本地网络权限。撤销后，相应扫描或连接功能将无法使用。应用仅在你使用相关功能时请求权限。"
       },
       {
         "type": "h2",
-        "text": "6. 数据的保留、清除与用户权利"
+        "text": "第三方组件"
       },
       {
         "type": "p",
-        "text": "历史记录清理：你可以在应用内的各个功能页面（测速历史、Ping 历史、BLE 扫描记录、SNMP 记录、摄像头列表）随时主动清除单条或全部记录与缓存。"
-      },
-      {
-        "type": "p",
-        "text": "完全清除：删除（卸载）NetPulse 应用将立即彻底清除设备沙盒与钥匙串中由本应用存储的所有配置文件、历史记录及凭据。"
+        "text": "RTSP/RTSPS 播放使用 VideoLAN VLCKit。播放时，流地址和网络请求会发送给该地址对应的设备或服务器。第三方开源组件及许可证信息可在摄像头页面的“开源许可”中查看。"
       },
       {
         "type": "h2",
-        "text": "7. 儿童隐私与政策更新"
+        "text": "联系开发者"
       },
       {
         "type": "p",
-        "text": "本应用面向硬件与网络专业技术人员，不针对 13 岁（或你所在司法辖区规定的儿童年龄）以下儿童。我们不会故意收集儿童的任何个人信息。"
+        "text": "如需咨询或技术支持，请发送邮件至 zipmaster_support@126.com，或使用 App Store 产品页提供的开发者支持联系方式。来信时请提供 iOS 系统版本、应用版本及问题描述，切勿附带密码、私钥或内网敏感凭据。"
+      }
+    ],
+    "zh-Hant": [
+      {
+        "type": "h1",
+        "text": "NetPulse 隱私權政策"
       },
       {
         "type": "p",
-        "text": "随着应用功能的迭代或相关法律法规的变化，我们可能会适时更新本隐私政策。更新后的政策将发布于本网页，并在政策开头注明最新生效日期。"
+        "text": "更新日期：2026 年 12 月 8 日"
+      },
+      {
+        "type": "p",
+        "text": "NetPulse 是用於 BLE/GATT 除錯與區域網路裝置檢查的工具。本應用程式不要求建立帳號，也不營運 NetPulse 自有雲端伺服器。"
       },
       {
         "type": "h2",
-        "text": "8. 联系支持团队"
+        "text": "本機處理的資料"
+      },
+      {
+        "type": "li",
+        "text": "BLE：附近裝置名稱、廣播服務、訊號強度及 GATT 特徵值與描述符僅用於目前掃描與除錯。自動重連開關預設關閉並儲存於本機偏好設定；開啟後，應用程式於前景會針對您選擇的實體裝置意外斷線最多重試五次，並在重新開啟 App 時嘗試恢復上次裝置（前景恢復掃描每次最多持續一分鐘）。關閉開關或手動中斷連線會立即刪除識別碼，不會於背景掃描或重連。周邊實驗室僅廣播您設定的名稱與 Service UUID，並向已連線的中心裝置提供您設定的 GATT 特徵值。收藏識別、裝置別名、指令預設、自訂解析規則與最多 20 個周邊 GATT 檔案皆儲存於本機；可透過系統檔案面板匯出或匯入 JSON（匯入上限 8 MB，寫入前完整校驗）。請勿將密碼、金鑰或個人資料用於廣播測試值。掃描結果、連線狀態與通訊日誌於執行期間保留於記憶體；建立現場紀錄時，您可選擇是否將裝置名稱、GATT 摘要、網路發現結果、連接埠與 Ping 結果儲存於本機（預設排除 GATT 通訊明細）。您可主動匯出 GATT 資料庫 JSON 快照（上限 2 MB，受檔案保護之暫存檔於分享關閉後刪除），或在記憶體內比對 2 MB 內的基準線 JSON，而不顯示或持久保留原始特徵值。"
+      },
+      {
+        "type": "li",
+        "text": "BLE RSSI 匯出：您可主動分享實體裝置 RSSI 歷史 CSV（UTF-8 BOM/CRLF、公式注入防護與控制字元跳脫，上限 16 MB），寫入受檔案保護之暫存目錄並於分享面板關閉後刪除。"
+      },
+      {
+        "type": "li",
+        "text": "BLE 韌體升級：僅在您主動選擇韌體並開始升級時，App 才會將 Nordic Legacy/Secure DFU ZIP、MCUboot/MCUmgr BIN/manifest ZIP、獨立 SUIT envelope 或 SUIT manifest ZIP 複製到受保護之本機暫存目錄並透過 BLE 直接傳送至相容裝置。SUIT ZIP 資源僅從所選離線封裝讀取，不存取網路。離開升級頁面後會刪除暫存檔。"
+      },
+      {
+        "type": "li",
+        "text": "現場紀錄：儲存於應用程式沙盒 Application Support 目錄並啟用 iOS 檔案保護。現場紀錄可能包含 BLE 裝置名稱、區域網路名稱與位址、開放連接埠、Ping 目標、DNS 查詢與答案、HTTP 狀態/耗時/錯誤、測速結果、現場備註、攝影機主機與測試狀態。HTTP 回應標頭與 TLS 憑證詳情不會寫入紀錄。分享時預設隱藏 IP、DNS 查詢目標/答案、HTTP 主機並排除 GATT 明細，除非您主動勾選包含。"
+      },
+      {
+        "type": "li",
+        "text": "區域網路：Bonjour 瀏覽所支援的服務類型；SSDP、ONVIF、TCP 連接埠與 ICMP 探測會向您選擇或目前 Wi-Fi 網段發送請求。UPnP 裝置資料僅針對本機或私有 IP 按需讀取（XML 上限 64 KB、封鎖重新導向、不傳送憑證或 Cookie，不讀取序號或 UDN）。SNMP 僅向本機或私有 IPv4/IPv6 的 UDP 161 發送唯讀請求；自訂 JSON 字典（最多 4,000 筆、8 MB）與本機 `.mib`/`.my`/ZIP 編譯結果（最多 16 個模組、展開上限 4 MB）以檔案保護儲存於本機。SNMPv1/v2c community 以明文傳送；SNMPv3 支援 noAuthNoPriv、authNoPriv 與 authPriv（HMAC-SHA-256-192 / SHA-1-96 與 AES-128-CFB），憑證僅於該次請求或前景監測期間留存記憶體，停止或離開即釋放。NetBIOS（UDP 137 單播）、UDP 路由追蹤與前景多目標 Ping（最多 32 個私有/本機位址、20 個群組）僅於前景執行，可選通知不含裝置位址。HTTP(S) HEAD 檢查保留系統憑證驗證並封鎖 HTTPS 降級重新導向。一般 A/AAAA 查詢使用系統解析器；指定紀錄查詢可選經 HTTPS 傳送至 Google Public DNS；RDAP/WHOIS 直接聯繫 IANA RDAP 或 WHOIS TCP 43。網路測速直連 Cloudflare 節點並受 Cloudflare 隱私權政策規範。已儲存的區域網路清單（最多 20 個網段）與 Wake-on-LAN IEEE MA-L/MA-M/MA-S 登記索引（自 standards-oui.ieee.org 下載，請求不含任何 MAC 位址）皆受本機檔案保護。"
+      },
+      {
+        "type": "li",
+        "text": "SNMP Trap/Inform：僅於 LAN 頁面前景透過自訂 UDP 連接埠（1024 以上，預設 1162）接收本機/私有來源通知，記憶體保留最近 500 筆，停止、切至背景或離頁即清除。經確認匯出的 CSV（上限 2 MB、公式安全、不含 community）於分享關閉後刪除。"
+      },
+      {
+        "type": "li",
+        "text": "IPv6 與區域網路清單分享：有界 /120–/128 IPv6 探測與已儲存清單快照/比較結果可按需匯出為 2 MB 內公式安全之保護 CSV，分享面板關閉後刪除暫存檔。"
+      },
+      {
+        "type": "li",
+        "text": "攝影機（ONVIF 與 RTSP/RTSPS）：已儲存的 RTSP 帳號密碼僅存於本機鑰匙圈。攝影機群組儲存於受檔案保護之本機目錄，不納入 CloudKit 同步。串流診斷數據僅留存記憶體。攝影機對講僅在您主動觸發並授權麥克風後，透過本機 RTSP/TCP 或經憑證驗證的 RTSPS/TLS/TCP 即時傳送音訊，不錄製不上傳。Pro 本機 RTSP 錄影（單段上限 20 分鐘或 1 GB、最多 50 段、總量 5 GB）與 ONVIF PullPoint 事件歷史（保留 30 天、總計 5,000 筆/每機 500 筆）皆受檔案保護且排除於裝置備份之外。即時截圖暫存於受保護暫存目錄並於分享關閉後刪除。"
+      },
+      {
+        "type": "li",
+        "text": "iCloud 攝影機同步：Pro 使用者主動點擊「同步」後，機位名稱與淨化後位址（已移除帳號、密碼、查詢參數與片段）將寫入您個人 Apple 帳號的 CloudKit 私有資料庫；請勿將機密寫入 URL 路徑。"
+      },
+      {
+        "type": "li",
+        "text": "除錯日誌、SNMP 與跨路由器匯出：使用者主動匯出的 TXT/CSV 或 GATT 資料庫快照（均限 2 MB、公式安全、受檔案保護）皆於分享面板關閉後刪除且不含 SNMP 憑證。跨路由器 IP-MIB 鄰居表採樣（最多 4 台私有路由器）僅於前景執行，停止或離頁即清除憑證與 500 筆記憶體歷史。"
+      },
+      {
+        "type": "li",
+        "text": "購買：訂閱與終身買斷透過 Apple StoreKit 處理，NetPulse 不會取得信用卡資料。"
+      },
+      {
+        "type": "h2",
+        "text": "共享、追蹤與保留"
       },
       {
         "type": "p",
-        "text": "如果你对 NetPulse 的隐私实践、权限使用或技术支持有任何疑问，请联系我们：zipmaster_support@126.com。来信时请提供 iOS 系统版本、应用版本及问题描述，切勿在邮件中附带你的密码、私钥或内网敏感凭据。"
+        "text": "NetPulse 不設帳號、廣告或第三方分析 SDK，也不進行跨 App 或跨網站追蹤。現場紀錄、錄影與鑰匙圈項目將保留於您的裝置直至刪除或解除安裝（攝影機事件歷史最多保留 30 天）。CloudKit 私有資料庫中的刪除標記僅保留機位識別碼與修改時間，以防止其他裝置復原已刪除的機位。"
+      },
+      {
+        "type": "h2",
+        "text": "權限與選擇"
+      },
+      {
+        "type": "p",
+        "text": "您可隨時於 iOS 系統設定中撤銷藍牙、區域網路、麥克風或通知權限。"
+      },
+      {
+        "type": "h2",
+        "text": "第三方元件"
+      },
+      {
+        "type": "p",
+        "text": "RTSP/RTSPS 播放使用 VideoLAN VLCKit。第三方開源元件授權（VLCKit LGPL-2.1、NordicDFU、iOSMcuManager、ZIPFoundation、SwiftCBOR）及 Bluetooth SIG 資料聲明可於 App 內查看。"
+      },
+      {
+        "type": "h2",
+        "text": "聯絡開發者"
+      },
+      {
+        "type": "p",
+        "text": "如需諮詢或技術支援，請寄信至 zipmaster_support@126.com，或使用 App Store 商品頁提供的開發者支援聯絡方式。來信時請提供 iOS 系統版本、App 版本及問題描述，切勿附帶密碼、私鑰或內網敏感憑證。"
       }
     ],
     "en": [
@@ -2567,135 +2633,185 @@
       },
       {
         "type": "p",
-        "text": "Effective Date: November 7, 2026"
+        "text": "Last Updated: December 8, 2026"
+      },
+      {
+        "type": "p",
+        "text": "NetPulse is a field toolkit for BLE/GATT debugging and local network inspection. The app does not require an account and does not operate any NetPulse-owned cloud backend."
       },
       {
         "type": "h2",
-        "text": "1. Scope and Core Principles"
+        "text": "Data Processed On Device"
       },
       {
-        "type": "p",
-        "text": "This Privacy Policy applies to the iOS and iPadOS versions of NetPulse (including accompanying widgets), published by the NetPulse developer. We understand the paramount importance of data confidentiality and network topology safety for field engineers, IoT developers, and network administrators. We strictly adhere to an On-Device First, Zero Cloud Dependency, and Data Minimization architecture."
+        "type": "li",
+        "text": "BLE: Nearby peripheral names, advertised services, RSSI values, and GATT characteristics/descriptors are processed for live scanning and debugging. Auto-reconnect is disabled by default and stored in local preferences; when enabled, NetPulse attempts up to five bounded foreground reconnects after unexpected disconnects for your selected real peripheral and tries to restore that device on app relaunch (with foreground discovery capped at one minute). Disabling the switch or disconnecting manually clears the saved identifier immediately. Background scanning and background reconnection are not used. Peripheral Lab advertises only the local name and Service UUIDs you configure and serves your configured GATT characteristics to connected centrals. Favorites, device aliases, command presets, custom decoder rules, and up to 20 peripheral GATT profiles are stored locally; profiles can be exported or imported as JSON via the system file picker (imports capped at 8 MB and validated before saving). Do not store passwords, keys, or personal data in broadcast test values. Scan results, connection states, and communication logs stay in memory during runtime; when saving a field report, you choose whether to save device names, GATT summary, network findings, ports, and Ping results locally (GATT logs are excluded unless opted in). You can export GATT database JSON snapshots (2 MB cap, file-protected temporary file deleted after sharing) or compare a 2 MB baseline JSON in memory without displaying or persisting raw characteristic values."
       },
       {
-        "type": "p",
-        "text": "NetPulse does not require account registration, does not operate proprietary backend servers to capture diagnostic data, and contains no advertising, cross-app tracking (IDFA), or commercial analytics SDKs. For privacy inquiries or support, contact zipmaster_support@126.com."
+        "type": "li",
+        "text": "BLE RSSI Export: You can explicitly share real-device RSSI history as formula-safe CSV (UTF-8 BOM/CRLF, control-character escaping, 16 MB cap) written to a file-protected temporary directory and deleted after the share sheet closes."
       },
       {
-        "type": "h2",
-        "text": "2. Handled Data and Functionality Details"
+        "type": "li",
+        "text": "BLE Firmware Updates: Only when you explicitly choose a firmware file and start an update does NetPulse copy Nordic Legacy/Secure DFU ZIPs, MCUboot/MCUmgr BIN/manifest ZIPs, standalone SUIT envelopes, or SUIT manifest ZIPs to a file-protected temporary directory for direct BLE transfer. SUIT ZIP resources are served strictly offline from the selected archive without network access. Temporary files are deleted when leaving the update view."
       },
       {
-        "type": "p",
-        "text": "Bluetooth Low Energy (BLE & GATT) Debugging: NetPulse scans nearby BLE advertisements, parsing advertised names, Service UUIDs, Manufacturer Data, live RSSI signal curves, and Tx Power. Upon connecting to a peripheral, the app reads, writes, and subscribes to GATT characteristics and descriptors according to your instructions. Peripheral identifiers are device-local random UUIDs generated by iOS CoreBluetooth, avoiding exposure of raw hardware MAC addresses. Debug logs and signal samples reside solely in memory and protected local storage."
+        "type": "li",
+        "text": "Field Reports: Saved inside the app sandbox Application Support directory with iOS file protection. Reports may include BLE device names, LAN names/addresses, open ports, Ping targets, DNS queries/answers, HTTP status/timings/errors, speed-test results, notes, camera hosts, and test statuses. HTTP headers and TLS certificate details are excluded. When sharing, IP addresses, DNS targets/answers, HTTP hosts, and GATT logs are hidden by default unless explicitly opted in."
       },
       {
-        "type": "p",
-        "text": "Firmware Updates and DFU: During Nordic Legacy/Secure DFU or MCUboot/MCUmgr SMP updates, firmware packages (.bin, .zip, .suit) are accessed strictly through explicit system document selection and user confirmation. Package data is transmitted directly to the peripheral over BLE, and temporary staging files are purged upon closing the update interface."
+        "type": "li",
+        "text": "Local Area Network (LAN): Bonjour browses declared service types; SSDP, ONVIF, TCP port scans, and ICMP probes target devices on your selected or current Wi-Fi network. UPnP device descriptions are fetched on demand from private/local IP addresses only (64 KB XML cap, redirects blocked, no credentials/cookies; serial numbers and UDNs are not read). SNMP queries target private/local IPv4/IPv6 UDP 161 only; custom JSON dictionaries (up to 4,000 mappings, 8 MB cap) and on-device `.mib`/`.my` or ZIP compilations (up to 16 modules, 4 MB expanded text) are stored locally with iOS file protection and never uploaded. SNMPv1/v2c community strings are sent unencrypted; SNMPv3 supports noAuthNoPriv, authNoPriv, and authPriv (HMAC-SHA-256-192 / SHA-1-96 and AES-128-CFB) with credentials kept strictly in memory for the active request and cleared on submission/stop. NetBIOS Node Status (UDP 137 unicast), UDP traceroute, and foreground multi-target Ping (up to 32 private/local addresses, 20 saved groups) run only while active in the foreground; optional notifications omit device addresses. HTTP(S) HEAD probes enforce system TLS certificate validation and block HTTPS-to-HTTP downgrades. Standard A/AAAA lookups use the system resolver; optional DNS record queries use Google Public DNS over HTTPS; RDAP/WHOIS queries contact IANA-bootstrapped RDAP or WHOIS TCP 43 directly without going through any NetPulse server. Speed tests send requests directly to Cloudflare, governed by Cloudflare's privacy policy. Saved LAN inventories (up to 20 prefixes) and Wake-on-LAN IEEE MA-L/MA-M/MA-S registries (downloaded directly from standards-oui.ieee.org without sending any MAC address) stay in file-protected local storage."
       },
       {
-        "type": "p",
-        "text": "LAN Discovery and Network Diagnostics: The app utilizes mDNS/Bonjour, SSDP (UPnP), and local subnet sweeps to discover active IoT devices, printers, NAS, and cameras. It provides ICMP Ping latency monitoring, UDP traceroute, and targeted TCP port checks (such as 80, 443, 554, 8080). All discovery takes place strictly within your connected local Wi-Fi or wired network; device inventories and network topologies are never transmitted to external servers."
+        "type": "li",
+        "text": "SNMP Trap/Inform: Foreground-only Wi-Fi UDP listener (port >= 1024, default 1162) accepting local/private sources only, retaining up to 500 in-memory events and clearing community/history when stopped or backgrounded. Optional CSV exports (2 MB cap, formula-safe, excluding community) are file-protected and deleted after sharing."
       },
       {
-        "type": "p",
-        "text": "Router Neighbor Discovery (SNMP): When you explicitly specify up to 4 local/private router IP addresses, the app queries standard IP-MIB and legacy interface neighbor tables via read-only SNMP. Router credentials (SNMP Community or v3 credentials) remain exclusively in volatile memory and are cleared immediately upon exiting the tool or terminating monitoring."
+        "type": "li",
+        "text": "IPv6 & LAN Inventory Sharing: Bounded /120–/128 IPv6 sweeps and saved inventory snapshots/comparisons can be explicitly exported as formula-safe 2 MB CSVs stored in protected temporary files and deleted after sharing closes."
       },
       {
-        "type": "p",
-        "text": "ONVIF Cameras and RTSP Live Feeds: NetPulse auto-discovers network cameras via WS-Discovery. Upon credential entry, it retrieves media profiles and RTSP stream URIs via standard ONVIF APIs. Live video streams directly from the camera to the on-device player over point-to-point RTSP/RTSPS. Camera streams are never proxied or forwarded through third-party servers. Credentials are stored securely in local Keychain or protected app storage."
+        "type": "li",
+        "text": "Cameras (ONVIF & RTSP/RTSPS): Saved RTSP credentials stay in the local iOS Keychain. Camera groups stay in file-protected local storage and are excluded from CloudKit. Live stream diagnostics remain in memory only. Camera talkback sends microphone audio only when explicitly started over local RTSP/TCP or certificate-validated RTSPS/TLS/TCP without recording or uploading audio. Pro local RTSP recordings (up to 20 min / 1 GB per clip, 50 clips, 5 GB cap) and ONVIF PullPoint event history (30-day retention, 5,000 total / 500 per camera) are stored locally with file protection and excluded from device backups. Frame snapshots use protected temporary files deleted after sharing closes."
       },
       {
-        "type": "p",
-        "text": "Two-Way Talkback Audio: Microphone access is requested only when you actively trigger camera talkback. Audio is captured in real time and pushed directly to the local camera over RTSP using standard codecs. Audio is never recorded, never stored on disk, and never routed to cloud infrastructure."
+        "type": "li",
+        "text": "iCloud Camera Sync: When Pro users explicitly tap Sync, camera names and sanitized RTSP/RTSPS URLs (usernames, passwords, queries, and fragments stripped) sync via your personal Apple iCloud private CloudKit database. Never embed secrets inside URL paths."
       },
       {
-        "type": "p",
-        "text": "Speed Tests and Latency Checks: The app integrates the official Cloudflare speed-test module to measure download/upload bandwidth, idle latency, and jitter. Network test traffic is sent directly to Cloudflare edge nodes only when you tap Start Test. NetPulse never includes local network names, internal IP addresses, or device identifiers in test requests."
+        "type": "li",
+        "text": "Logs, SNMP & Cross-Router Exports: Optional user-triggered exports (2 MB cap, formula-safe CSV/TXT, file-protected temporary storage) are deleted immediately after sharing closes and never contain SNMP credentials. Cross-router IP-MIB neighbor polling (up to 4 local/private routers) runs only in the foreground and clears credentials and 500-entry history on stop/exit."
       },
       {
-        "type": "p",
-        "text": "DNS Queries and Wake-on-LAN: System DNS and DNS-over-HTTPS (DoH) lookups query specified public resolvers only on request. Wake-on-LAN transmits standard Magic Packets only across the local broadcast domain."
-      },
-      {
-        "type": "h2",
-        "text": "3. System Permissions and Usage Justifications"
-      },
-      {
-        "type": "p",
-        "text": "Bluetooth Permission (NSBluetoothAlwaysUsageDescription): Required to scan for BLE peripherals, read advertising data, connect to GATT services, and optionally broadcast simulated peripheral profiles in the foreground. Never used for geographic location tracking."
-      },
-      {
-        "type": "p",
-        "text": "Local Network Permission (NSLocalNetworkUsageDescription): Required by iOS to discover local Bonjour/mDNS, SSDP, and ONVIF devices, perform port probes and Ping checks, stream RTSP video, and listen for foreground SNMP notifications. NetPulse never abuses this permission to harvest private network metadata."
-      },
-      {
-        "type": "p",
-        "text": "Microphone Permission (NSMicrophoneUsageDescription): Used strictly during active camera talkback sessions to transmit live voice to the local camera. Audio is never stored or recorded."
-      },
-      {
-        "type": "p",
-        "text": "Local Notifications: Optional. Used solely in the foreground to notify you of user-configured thresholds (such as consecutive Ping packet loss or camera motion alerts). No remote APNs tokens are registered or collected."
+        "type": "li",
+        "text": "Purchases: Subscriptions and lifetime unlocks are processed by Apple StoreKit. NetPulse never receives payment card details."
       },
       {
         "type": "h2",
-        "text": "4. Data Storage, Security and Safe Export"
+        "text": "Sharing, Tracking, and Retention"
       },
       {
         "type": "p",
-        "text": "Protected Local Storage: Saved device aliases, macros, speed-test logs, and Ping histories reside in the app sandboxed container and are explicitly marked as excluded from iCloud backup (isExcludedFromBackup), ensuring local network data is never pushed to cloud backups."
-      },
-      {
-        "type": "p",
-        "text": "Secure Export Mechanisms: User-initiated CSV or JSON report exports are generated inside complete file protection (NSFileProtectionComplete) temporary directories and permanently wiped once the system share sheet is dismissed. Exported CSV files include strict spreadsheet formula injection mitigation."
-      },
-      {
-        "type": "p",
-        "text": "Credential Separation: Camera passwords and SNMP community strings are stored in the device Keychain or volatile memory only, and are stripped from all exported diagnostic files to prevent accidental disclosure."
+        "text": "NetPulse uses no accounts, ads, analytics SDKs, or cross-app/cross-site tracking. Local reports, recordings, and Keychain entries remain on your device until deleted or uninstalled (camera event history rolls off after 30 days). Deletion tombstones in your private CloudKit database retain only the camera ID and modification timestamp to prevent stale restores across devices."
       },
       {
         "type": "h2",
-        "text": "5. Network Communication and Third-Party Services"
+        "text": "Permissions & Choices"
       },
       {
         "type": "p",
-        "text": "Except for user-initiated Cloudflare speed tests, public DoH queries, and standard Apple App Store receipt validation, NetPulse makes no network requests outside your local network."
-      },
-      {
-        "type": "p",
-        "text": "The application contains no commercial ad networks, third-party user analytics SDKs, or social sharing components."
+        "text": "You can revoke Bluetooth, Local Network, Microphone, or Notification permissions at any time in iOS Settings."
       },
       {
         "type": "h2",
-        "text": "6. Data Retention, Deletion and User Rights"
+        "text": "Third-Party Components"
       },
       {
         "type": "p",
-        "text": "Selective Deletion: You can clear individual or all history entries, logs, and saved camera profiles at any time directly within the respective tool screens."
-      },
-      {
-        "type": "p",
-        "text": "Complete Removal: Deleting NetPulse from your device immediately and permanently deletes all sandboxed databases, Keychain credentials, and local cache."
+        "text": "RTSP/RTSPS playback uses VideoLAN VLCKit. Open-source licenses (VLCKit LGPL-2.1, NordicDFU, iOSMcuManager, ZIPFoundation, SwiftCBOR) and Bluetooth SIG data notices can be viewed inside the app."
       },
       {
         "type": "h2",
-        "text": "7. Children's Privacy and Policy Updates"
+        "text": "Contact Developer"
       },
       {
         "type": "p",
-        "text": "NetPulse is designed for engineering and network professionals and is not directed at children under 13. We do not knowingly collect personal data from children."
+        "text": "For support inquiries, please email zipmaster_support@126.com or use the developer support contact link on the App Store product page. Please include your iOS version, app version, and issue description, and never attach passwords, private keys, or internal network credentials."
+      }
+    ],
+    "ja": [
+      {
+        "type": "h1",
+        "text": "NetPulse プライバシーポリシー"
       },
       {
         "type": "p",
-        "text": "We may update this Privacy Policy periodically to reflect app enhancements or legal requirements. Updated policies will be posted on this page with a revised effective date."
+        "text": "最終更新日：2026 年 12 月 8 日"
+      },
+      {
+        "type": "p",
+        "text": "NetPulse は BLE/GATT デバッグおよびローカルネットワーク点検のためのエンジニア向けツールキットです。本アプリはアカウント登録を必要とせず、NetPulse 独自のクラウドバックエンドも運用していません。"
       },
       {
         "type": "h2",
-        "text": "8. Contact Us"
+        "text": "端末内で処理されるデータ"
+      },
+      {
+        "type": "li",
+        "text": "BLE：周辺のペリフェラル名、アドバタイズサービス、RSSI、GATT キャラクタリスティックおよびディスクリプタは、ライブスキャンとデバッグのために端末内で処理されます。自動再接続は初期状態でオフであり、ローカル設定に保存されます。オンにした場合、選択した実機ペリフェラルの予期せぬ切断に対してフォアグラウンドで最大 5 回の再接続を試行し、アプリ再起動時にも直近デバイスの復元を試みます（フォアグラウンド探索は最大 1 分間）。スイッチをオフにするか手動切断すると保存された識別子は即座に削除されます。バックグラウンドでのスキャンや再接続は行いません。ペリフェラルラボは設定されたローカル名と Service UUID のみをアドバタイズし、接続されたセントラルへ設定済み特性値を提供します。お気に入り、エイリアス、コマンドプリセット、カスタム解析ルール、および最大 20 件のペリフェラルプロファイルはローカルに保存され、システムファイルピッカー経由で JSON 書き出し／読み込みが可能です（読み込み上限 8 MB、保存前に全体検証）。ブロードキャストテスト値にパスワードや鍵、個人情報を入れないでください。スキャン結果・接続状態・通信ログは実行中メモリに保持され、現場レポート作成時にデバイス名や GATT 概要・ネットワーク結果をローカル保存するか選択できます（GATT 通信ログは明示選択時のみ保存）。GATT データベース JSON スナップショット（上限 2 MB、共有終了後に一時ファイル削除）の書き出しや、2 MB 以内のベースライン JSON 比較（生データを表示・永続化せず比較）にも対応します。"
+      },
+      {
+        "type": "li",
+        "text": "BLE RSSI 書き出し：実機デバイスの RSSI 履歴を、数式インジェクション対策済みの CSV（UTF-8 BOM/CRLF、制御文字エスケープ、上限 16 MB）として保護された一時ディレクトリに出力し、共有シートを閉じた後に削除します。"
+      },
+      {
+        "type": "li",
+        "text": "BLE ファームウェア更新：ユーザーがファイルを選択して更新を開始した場合にのみ、Nordic Legacy/Secure DFU ZIP、MCUboot/MCUmgr BIN/マニフェスト ZIP、スタンドアロン SUIT エンベロープ、または SUIT マニフェスト ZIP を保護された一時ディレクトリへコピーし、BLE 経由で直接送信します。SUIT ZIP 内のリソースは選択したオフラインパッケージからのみ読み込まれ、ネットワーク通信は行いません。更新画面を閉じると一時ファイルは削除されます。"
+      },
+      {
+        "type": "li",
+        "text": "現場レポート：iOS ファイル保護が有効なアプリサンドボックス内の Application Support ディレクトリに保存されます。BLE デバイス名、LAN 名/アドレス、開放ポート、Ping 対象、DNS 結果、HTTP 応答ステータス/時間/エラー、速度測定結果、メモ、カメラホストおよびテスト結果を含みます（HTTP ヘッダおよび TLS 証明書詳細は保存しません）。共有時は既定で IP、DNS 対象/応答、HTTP ホスト、GATT ログを非表示とします。"
+      },
+      {
+        "type": "li",
+        "text": "ローカルネットワーク（LAN）：Bonjour は宣言済みサービス種別を参照し、SSDP、ONVIF、TCP ポートスキャン、ICMP 探索は選択または接続中の Wi-Fi ネットワークへリクエストを送信します。UPnP デバイス情報はプライベート/ローカル IP のみからオンデマンド取得します（XML 上限 64 KB、リダイレクト遮断、認証情報・Cookie 不使用、シリアル番号・UDN 非取得）。SNMP クエリはプライベート/ローカル IPv4/IPv6 の UDP 161 のみへ読み取り専用リクエストを送信し、カスタム JSON 辞書（最大 4,000 件・8 MB）や端末内 `.mib`/`.my`/ZIP コンパイル結果（最大 16 モジュール・展開後 4 MB）はファイル保護付きでローカル保存されます。SNMPv1/v2c の community 文字列は平文で送信されます。SNMPv3 は noAuthNoPriv、authNoPriv、authPriv（HMAC-SHA-256-192 / SHA-1-96 および AES-128-CFB）に対応し、認証情報はリクエスト実行中のみメモリに保持され、終了または停止時に消去されます。NetBIOS（UDP 137 ユニキャスト）、UDP ルート追跡、フォアグラウンド複数ホスト Ping（最大 32 件のローカルアドレス・20 グループ）はフォアグラウンド動作中のみ実行され、通知にデバイスアドレスは含まれません。HTTP(S) HEAD 検査はシステム TLS 証明書検証を維持し HTTPS から HTTP へのダウングレードを遮断します。通常の A/AAAA 名前解決はシステムリゾルバを使用し、任意のレコード指定検索は Google Public DNS over HTTPS を使用し、RDAP/WHOIS は IANA RDAP または WHOIS TCP 43 へ直接問い合わせます。回線速度テストは Cloudflare へ直接通信し、Cloudflare のプライバシーポリシーが適用されます。保存済み LAN インベントリ（最大 20 プレフィックス）および Wake-on-LAN 用 IEEE MA-L/MA-M/MA-S データベース（standards-oui.ieee.org から MAC アドレスを一切送信せず直接取得）はファイル保護付きでローカル保存されます。"
+      },
+      {
+        "type": "li",
+        "text": "SNMP Trap/Inform：LAN 画面フォアグラウンド時のみ指定 UDP ポート（1024 以上、既定 1162）でローカル/プライベート送信元からの通知を受信し、メモリ上に最大 500 件保持します。停止・バックグラウンド移行・画面離脱時に community と履歴を消去します。確認後に書き出す CSV（上限 2 MB、数式安全、community 除外）は共有終了後に削除されます。"
+      },
+      {
+        "type": "li",
+        "text": "IPv6 および LAN インベントリ共有：/120〜/128 範囲の IPv6 探索および保存済みスナップショット／比較結果は、保護された一時ファイル（上限 2 MB の数式安全 CSV）として書き出し、共有完了後に削除します。"
+      },
+      {
+        "type": "li",
+        "text": "カメラ（ONVIF および RTSP/RTSPS）：保存した RTSP 認証情報はローカルの iOS キーチェーンに保存されます。カメラグループ情報はファイル保護付きローカル領域に保存され、CloudKit には同期されません。ストリーム診断数値はメモリ上のみに保持されます。カメラ通話（トークバック）は明示的に開始した場合のみ、ローカル RTSP/TCP または証明書検証済み RTSPS/TLS/TCP 経由でマイク音声を直接送信し、録音や外部アップロードは行いません。Pro のローカル RTSP 録画（1 本最大 20 分 / 1 GB、最大 50 本、合計 5 GB 上限）および ONVIF PullPoint イベント履歴（30 日保持、合計 5,000 件 / カメラ毎 500 件）はファイル保護付きで端末バックアップ対象外に保存されます。フレームスナップショットは共有終了後に自動削除されます。"
+      },
+      {
+        "type": "li",
+        "text": "iCloud カメラ同期：Pro ユーザーが「同期」を実行すると、カメラ名とサニタイズ済み RTSP/RTSPS URL（ユーザー名・パスワード・クエリ・フラグメントを除去）が個人の Apple iCloud プライベート CloudKit データベースへ同期されます。URL パスに秘密情報を含めないでください。"
+      },
+      {
+        "type": "li",
+        "text": "ログ・SNMP・複数ルーター結果の書き出し：ユーザー操作による書き出し（上限 2 MB、数式安全 CSV/TXT、保護一時ファイル）は共有終了後に削除され、SNMP 認証情報は含まれません。複数ルーター IP-MIB 隣接テーブル取得（最大 4 台のローカルルーター）はフォアグラウンドでのみ動作し、停止・画面離脱時に認証情報と 500 件の履歴を消去します。"
+      },
+      {
+        "type": "li",
+        "text": "購入処理：サブスクリプションおよび買い切り購入は Apple StoreKit により処理され、NetPulse がクレジットカード番号を受け取ることはありません。"
+      },
+      {
+        "type": "h2",
+        "text": "共有・トラッキング・保持期間"
       },
       {
         "type": "p",
-        "text": "If you have questions regarding this Privacy Policy or NetPulse technical support, contact us at zipmaster_support@126.com. Please include your iOS version, app version, and question details; do not include passwords or confidential network credentials in your correspondence."
+        "text": "NetPulse はアカウント、広告、アナリティクス SDK、またはアプリ間／サイト間トラッキングを使用しません。現場レポート、録画、キーチェーン項目はユーザーが削除するかアプリをアンインストールするまで端末内に保持されます（カメライベント履歴は最大 30 日）。CloudKit プライベートデータベースの削除マーカーはカメラ ID と更新日時のみを保持します。"
+      },
+      {
+        "type": "h2",
+        "text": "権限と設定"
+      },
+      {
+        "type": "p",
+        "text": "Bluetooth、ローカルネットワーク、マイク、通知の各権限は iOS の「設定」からいつでも取り消すことができます。"
+      },
+      {
+        "type": "h2",
+        "text": "サードパーティコンポーネント"
+      },
+      {
+        "type": "p",
+        "text": "RTSP/RTSPS 再生には VideoLAN VLCKit を使用しています。サードパーティ製オープンソースライセンス（VLCKit LGPL-2.1、NordicDFU、iOSMcuManager、ZIPFoundation、SwiftCBOR）および Bluetooth SIG データ表示はアプリ内で確認できます。"
+      },
+      {
+        "type": "h2",
+        "text": "お問い合わせ"
+      },
+      {
+        "type": "p",
+        "text": "サポートに関するお問い合わせは zipmaster_support@126.com までご連絡いただくか、App Store の製品ページに記載されているデベロッパーサポート連絡先をご利用ください。お問い合わせの際は iOS バージョン、アプリバージョン、問題の詳細をご記載いただき、パスワードや秘密鍵、機密認証情報は添付しないでください。"
       }
     ]
   },
