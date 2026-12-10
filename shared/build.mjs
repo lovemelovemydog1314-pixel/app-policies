@@ -171,14 +171,12 @@ const html = (app, page) => {
     `;
   } else if (page === 'privacy') {
     const t = productText[app], idx = 0;
-    const netDisclosure = app === 'localdrop'
+    const netDisclosure = t.network?.[idx] ?? (app === 'localdrop'
       ? 'LocalDrop 会按你的设置向局域网客户端提供共享内容。HTTP 和 FTP 不加密；仅在证书配置后使用 HTTPS。不要向公网开放服务。'
       : app === 'couple'
       ? '小家通过 Apple CloudKit 共享空间在两台设备间私密同步。无自建服务器、无第三方统计或广告追踪 SDK。位置共享默认关闭，仅在主动开启后向伴侣展示最近位置。'
       : app === 'shelflife'
       ? 'ShelfLife 纯离线优先运行。开启个人 iCloud 同步或 Pro 家庭共享时，通过 Apple CloudKit 在私有数据库或受邀家庭成员的共享数据库（上限 40 MB）中传输；开启语音在线识别或所选语言不支持本机识别时，音频经 Apple 语音服务处理；Pro 购买通过 Apple StoreKit 2 通信。无自建数据服务器，无第三方统计或广告追踪 SDK。'
-      : app === 'luxframe'
-      ? 'LuxFrame 不设自建服务器与用户体系，无第三方统计或广告追踪 SDK。云备份与配置通过 Apple CloudKit 私密同步；位置与相机仅在测光、场记或日照计算时于端侧调用。'
       : app === 'droidbridge'
       ? 'DroidBridge 通过 USB（MTP/ADB）或本地局域网（FTP/WebDAV/网页快传）直接在 Mac 与安卓设备间传输。无开发者中转服务器，不经第三方云端。'
       : app === 'dropsqueeze'
@@ -189,12 +187,12 @@ const html = (app, page) => {
       ? 'NetPulse 仅在你的本地网络与蓝牙范围内直接与目标设备通信，无自建数据服务器，不含第三方统计或广告追踪 SDK。按你主动触发：测速直连 Cloudflare、可选 DoH 查询直连 Google Public DNS、公开注册查询直连 IANA RDAP / WHOIS、OUI 字典直连 standards-oui.ieee.org（请求不含任何 MAC 地址）。可选 Pro 机位同步仅通过你的 Apple CloudKit 私有数据库传输已剥离账号密码与参数的地址，内购由 Apple StoreKit 2 处理。'
       : app === 'vertiplay'
       ? 'VertiPlay 仅在你添加服务器后直接连接你配置的 Jellyfin、Emby、Plex 或 WebDAV / OpenList 服务器。无自建中转云端、无开发者账号体系，不含任何第三方统计或广告追踪 SDK。'
-      : '应用不提供开发者运营的云同步或广告跟踪服务。系统功能及第三方服务仅在你主动使用时参与。';
+      : '应用不提供开发者运营的云同步或广告跟踪服务。系统功能及第三方服务仅在你主动使用时参与。');
     const sections = [
       ['应用处理的信息', t.body[idx]],
       ['本机保存与权限', t.local[idx]],
       ['网络与第三方服务', netDisclosure],
-      ['保留、删除与联系', '你可以在应用提供的设置中清除相关历史或缓存；本机数据也可随卸载应用或移除其数据而删除。邮件支持内容仅在你主动发送后由支持团队收到。']
+      ['保留、删除与联系', t.retention?.[idx] ?? '你可以在应用提供的设置中清除相关历史或缓存；本机数据也可随卸载应用或移除其数据而删除。邮件支持内容仅在你主动发送后由支持团队收到。']
     ];
     const archived = privacySource[app] || {}, archiveLang = archived['zh-Hans'] ? 'zh-Hans' : archived.en ? 'en' : Object.keys(archived)[0];
     const sourceTitle = archiveLang === 'zh-Hans' ? '展开详细条款 · 简体中文' : archiveLang === 'zh-Hant' ? '展开详细条款 · 繁體中文' : '展开详细条款 · English';
@@ -206,7 +204,7 @@ const html = (app, page) => {
         <section class="legal-head reveal">
           <h1>${esc(p.name)} · 隐私政策</h1>
           <p class="intro">本政策说明应用处理的信息、保存位置和你的选择。实际处理取决于你启用的功能。</p>
-          <p class="date">网站更新日期：2026 年 10 月 20 日</p>
+          <p class="date">${esc(p.privacyUpdated?.['zh-Hans'] ?? '网站更新日期：2026 年 10 月 20 日')}</p>
         </section>
         
         <section class="policy-summary reveal">
@@ -303,7 +301,8 @@ const html = (app, page) => {
   }
 
   const assets = '<link rel="stylesheet" href="../shared/site.css?v=20261107">';
-  const scripts = '<script defer src="../shared/privacy-source.js?v=20261107"></script><script defer src="../shared/content.js?v=20261107"></script><script defer src="../shared/site.js?v=20261107"></script>';
+  const scriptVersion = app === 'luxframe' ? '20261210' : '20261107';
+  const scripts = `<script defer src="../shared/privacy-source.js?v=${scriptVersion}"></script><script defer src="../shared/content.js?v=${scriptVersion}"></script><script defer src="../shared/site.js?v=${scriptVersion}"></script>`;
   return `<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d14"><meta name="description" content="${esc(description)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><title>${esc(title)}</title>${assets}</head><body data-app="${app}" data-page="${page}">${header}${main}${footer}${scripts}</body></html>\n`;
 };
 

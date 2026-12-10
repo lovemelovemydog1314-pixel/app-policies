@@ -659,6 +659,26 @@
     },
     'luxframe': {
       name: 'LuxFrame', platform: 'iOS',
+      platformTag: {
+        "zh-Hans": "iPhone & iPad · iOS / iPadOS 17+",
+        "zh-Hant": "iPhone & iPad · iOS / iPadOS 17+",
+        "en": "iPhone & iPad · iOS / iPadOS 17+",
+        "ja": "iPhone & iPad · iOS / iPadOS 17+",
+        "ko": "iPhone & iPad · iOS / iPadOS 17+",
+        "de": "iPhone & iPad · iOS / iPadOS 17+",
+        "fr": "iPhone & iPad · iOS / iPadOS 17+",
+        "es": "iPhone & iPad · iOS / iPadOS 17+"
+      },
+      privacyUpdated: {
+        "zh-Hans": "更新日期：2026 年 12 月 10 日",
+        "zh-Hant": "更新日期：2026 年 12 月 10 日",
+        "en": "Updated December 10, 2026",
+        "ja": "更新日：2026年12月10日",
+        "ko": "업데이트: 2026년 12월 10일",
+        "de": "Aktualisiert am 10. Dezember 2026",
+        "fr": "Mis à jour le 10 décembre 2026",
+        "es": "Actualizado el 10 de diciembre de 2026"
+      },
       tagline: {
         'zh-Hans': '测光、场记与冲扫，认真记录每一格胶片。',
         'zh-Hant': '測光、場記與沖掃，認真記錄每一格底片。',
@@ -670,14 +690,14 @@
         es: 'Fotómetro de precisión, registro de carretes e inyección EXIF.'
       },
       description: {
-        'zh-Hans': 'LuxFrame 为胶片与大画幅摄影师打造，集点测光、倒易律长曝、胶卷暗盒场记本与扫描件 EXIF 写回于一体。',
-        'zh-Hant': 'LuxFrame 為底片與大畫幅攝影師打造，集點測光、倒易律長曝、底片暗盒場記本與掃描件 EXIF 寫回於一體。',
-        en: 'A native film photography toolkit for iPhone and Apple Watch: spot metering, reciprocity timer, roll journal, and scan EXIF injection.',
-        ja: 'iPhone・Apple Watch のための本格フィルム撮影ツール：スポット測光・相反則不軌タイマー・撮影ノート・EXIF 一括書き込み。',
-        ko: 'iPhone 및 Apple Watch를 위한 필름 사진 툴킷: 스팟 측광, 상반칙 불궤 타이머, 롤 일지 및 스캔 EXIF 주입.',
-        de: 'Mobiles Filmfotografie-Toolkit: Spotmessung, Schwarzschildeffekt-Timer, Filmtagebuch und EXIF-Scan-Injektor.',
-        fr: 'Boîte à outils argentique native : mesure spot, réciprocité, carnet de bobines et injection EXIF.',
-        es: 'Herramienta integral de fotografía química: medición puntual, temporizador de reciprocidad, diario e inyección EXIF.'
+        "zh-Hans": "光影暗盒为胶片摄影师打造。出门测光、按帧记录曝光，回家做负片反转，冲扫后用 Pro 给扫描件副本补写 EXIF。",
+        "zh-Hant": "光影暗盒為底片攝影師打造。外出測光、逐格記錄曝光，回家反轉負片，沖掃後用 Pro 為掃描檔副本補寫 EXIF。",
+        "en": "Meter light, log settings frame by frame, and invert negatives on iPhone or iPad. With Pro, match lab scans to your frames and export copies with EXIF.",
+        "ja": "iPhone や iPad で測光し、コマごとに露出を記録してネガを反転。Pro ではスキャン画像と撮影記録を照合し、EXIF 付きのコピーを書き出せます。",
+        "ko": "iPhone과 iPad에서 측광하고 프레임마다 노출을 기록하고 네거티브를 반전하세요. Pro에서는 스캔과 프레임을 연결해 EXIF가 포함된 사본을 내보낼 수 있습니다.",
+        "de": "Miss das Licht, protokolliere jede Aufnahme und invertiere Negative auf dem iPhone oder iPad. Mit Pro kannst du Scans den Aufnahmen zuordnen und Kopien mit EXIF exportieren.",
+        "fr": "Mesurez la lumière, notez l’exposition de chaque vue et inversez vos négatifs sur iPhone ou iPad. Avec Pro, associez les scans à vos vues et exportez des copies avec EXIF.",
+        "es": "Mide la luz, registra la exposición de cada fotograma e invierte negativos en iPhone o iPad. Con Pro, vincula los escaneos a tus fotogramas y exporta copias con EXIF."
       },
       features: [
         ['专业测光与区域曝光', 'Precision Metering & Zone System', 'Mesure spot & zones', 'Spotmessung & Zonensystem', 'Medición puntual y zonas', '스팟 측광 & 존 시스템', 'スポット測光 & ゾーン', '專業測光與區域曝光'],
@@ -695,8 +715,8 @@
           desc: { 'zh-Hans': '内置主流胶卷倒易律失效曲线，自动计算曝光补偿；支持暗房红光界面与灵动岛锁屏实时计时。', 'zh-Hant': '內建主流底片倒易律失效曲線，自動計算曝光補償；支援暗房紅光介面與動態島鎖定畫面即時計時。', en: 'Built-in reciprocity curves for major film stocks with darkroom red-light UI and Live Activities on the Lock Screen.', ja: '主要フィルムの相反則不軌曲線を内蔵。暗室用セーフライト表示とライブアクティビティに対応。', ko: '주요 필름의 상반칙 불궤 곡선 탑재, 암실용 적색광 모드와 다이내믹 아일랜드 실시간 타이머.', de: 'Integrierte Schwarzschildeffekt-Kurven, Dunkelkammer-Rotlichtanzeige und Live-Aktivitäten.', fr: 'Courbes de réciprocité intégrées pour films courants, interface inactinique rouge et Activités en direct.', es: 'Curvas de reciprocidad para películas clásicas, interfaz de luz roja y Live Activities.' }
         },
         {
-          title: { 'zh-Hans': '胶卷暗盒记录与 EXIF 注入', 'zh-Hant': '底片暗盒記錄與 EXIF 注入', en: 'Film Roll Journal & EXIF Injector', ja: 'フィルム記録 & EXIF 一括書き込み', ko: '필름 롤 일지 & EXIF 일괄 주입', de: 'Filmtagebuch & EXIF-Stapelinjektor', fr: 'Carnet de pellicules & Injection EXIF', es: 'Diario de película e inyección EXIF' },
-          desc: { 'zh-Hans': '按帧记录机镜、光圈快门、地点与参考图；冲扫后一键将拍摄参数批量写回扫描件 EXIF。', 'zh-Hant': '按幀記錄機鏡、光圈快門、地點與參考圖；沖掃後一鍵將拍攝參數批次寫回掃描件 EXIF。', en: 'Log gear, aperture, shutter, GPS, and reference shots per frame; batch inject metadata into digital lab scans.', ja: 'コマごとに露出・機材・位置情報を記録。スキャン画像へ撮影データをワンタップで一括書き込み。', ko: '프레임별 장비, 조리개, 셔터, GPS, 참고 사진을 기록하고 스캔 파일에 EXIF를 한 번에 주입.', de: 'Kamera, Objektiv, Belichtung und GPS je Bild festhalten; EXIF-Metadaten direkt in Scans schreiben.', fr: 'Consignez réglages, optique, GPS et aperçu par vue ; injectez les données dans vos scans en un clic.', es: 'Guarda ajustes, objetivo y GPS por fotograma; inyecta los datos de disparo en los escaneos del laboratorio.' }
+          title: {"zh-Hans": "胶卷场记与扫描件 EXIF", "zh-Hant": "底片場記與掃描檔 EXIF", "en": "Film Journal & Scan EXIF", "ja": "フィルム記録とスキャン EXIF", "ko": "필름 기록과 스캔 EXIF", "de": "Filmtagebuch und Scan-EXIF", "fr": "Carnet de pellicules et EXIF", "es": "Diario de película y EXIF"},
+          desc: {"zh-Hans": "逐帧记录光圈、快门和参考图。冲扫后用 Pro 匹配扫描件，导出带 EXIF 的副本或 XMP 文件。", "zh-Hant": "逐格記錄光圈、快門及參考照片。沖掃後用 Pro 配對掃描檔，輸出含 EXIF 的副本或 XMP 檔案。", "en": "Log aperture, shutter speed, and a reference photo per frame. Use Pro to match lab scans and export EXIF copies or XMP sidecars.", "ja": "コマごとに絞り、シャッター速度、参考写真を記録。現像後は Pro でスキャンを照合し、EXIF 付きコピーまたは XMP を書き出せます。", "ko": "프레임마다 조리개, 셔터 속도와 참고 사진을 기록하세요. 현상 후 Pro로 스캔을 연결해 EXIF 사본이나 XMP 파일을 내보내세요.", "de": "Halte Blende, Verschlusszeit und ein Referenzfoto pro Aufnahme fest. Ordne mit Pro die Scans zu und exportiere EXIF-Kopien oder XMP-Dateien.", "fr": "Notez ouverture, vitesse et photo de référence pour chaque vue. Avec Pro, associez les scans et exportez des copies avec EXIF ou des fichiers XMP.", "es": "Registra la apertura, la velocidad y una foto de referencia por fotograma. Con Pro, vincula los escaneos y exporta copias con EXIF o archivos XMP."}
         },
         {
           title: { 'zh-Hans': '外拍全套光学与天文工具', 'zh-Hant': '外拍全套光學與天文工具', en: 'Field Optics & Celestial Planning', ja: '野外光学 & 天文プランナー', ko: '야외 광학 & 천문 플래너', de: 'Feldoptik & Himmelsplanung', fr: 'Optique de terrain & Planification', es: 'Óptica de campo y efemérides' },
@@ -714,71 +734,65 @@
         es: ['Procesamiento y guardado local', 'Sin cuentas ni rastreo', 'Copia privada en iCloud']
       },
       privacySummary: {
-        'zh-Hans': 'LuxFrame 不设独立账户系统，不运营收集数据的自建服务器。测光、快门测试与照片元数据全部在端侧处理；备份与预设通过你的 Apple 私有 iCloud 同步。',
-        'zh-Hant': 'LuxFrame 不設獨立帳號系統，不營運收集資料的自建伺服器。測光、快門測試與照片元資料全部在端側處理；備份與預設透過你的 Apple 私有 iCloud 同步。',
-        en: 'LuxFrame operates no custom account system or telemetry backend. Light metering, shutter testing, and EXIF processing run strictly on-device; backups sync privately via your personal Apple iCloud.',
-        ja: 'LuxFrame は独自のアカウントシステムやデータ収集サーバーを持っていません。露出測定、シャッター速度テスト、EXIF 書き込みはすべて端末内で処理され、バックアップは個人の Apple iCloud で安全に保護されます。',
-        ko: 'LuxFrame은 별도의 계정 시스템이나 자체 데이터 수집 서버를 운영하지 않습니다. 측광, 셔터 측정 및 EXIF 처리는 기기 내에서만 이루어지며, 백업은 사용자의 개인 Apple iCloud를 통해 안전하게 보관됩니다.',
-        de: 'LuxFrame betreibt keine eigenen Benutzerkonten oder Server zur Datenerfassung. Belichtungsmessung, Verschlussprüfung und EXIF-Verarbeitung erfolgen strikt lokal; Backups synchronisieren sich privat über dein persönliches Apple iCloud.',
-        fr: 'LuxFrame n’exploite aucun système de compte ni serveur de collecte de données. La mesure de lumière, le test d’obturateur et le traitement EXIF s’exécutent en local ; les sauvegardes restent privées dans votre propre iCloud Apple.',
-        es: 'LuxFrame no cuenta con cuentas externas ni servidores de recolección de datos. La medición de luz, pruebas de obturador y metadatos EXIF se procesan en el dispositivo; las copias de seguridad se sincronizan en tu iCloud personal de Apple.'
+        "zh-Hans": "测光、胶卷场记与图像处理默认在本机进行。iCloud 同步可单独开启，地图与天气功能按需使用 Apple 服务。",
+        "zh-Hant": "測光、底片場記與影像處理預設在裝置上進行。可個別啟用 iCloud 同步，地圖與天氣功能依需要使用 Apple 服務。",
+        "en": "Metering, roll logs, and image processing stay on your device by default. iCloud sync is optional. Maps and weather use Apple services when needed.",
+        "ja": "測光、フィルム記録、画像処理は既定で端末内にとどまります。iCloud 同期は任意で、地図と天気は必要に応じて Apple のサービスを利用します。",
+        "ko": "측광, 필름 기록, 이미지 처리는 기본적으로 기기에서 이루어집니다. iCloud 동기화는 선택 사항이며 지도와 날씨는 필요할 때 Apple 서비스를 사용합니다.",
+        "de": "Messwerte, Filmtagebücher und Bildverarbeitung bleiben standardmäßig auf dem Gerät. Die iCloud-Synchronisierung ist optional. Karten und Wetter verwenden bei Bedarf Apple-Dienste.",
+        "fr": "La mesure, les carnets et le traitement d’images restent sur l’appareil par défaut. La synchronisation iCloud est facultative. Les cartes et la météo utilisent les services Apple selon vos actions.",
+        "es": "La medición, los diarios y el procesamiento de imágenes permanecen en el dispositivo de forma predeterminada. La sincronización con iCloud es opcional. Los mapas y el tiempo usan servicios de Apple cuando se necesitan."
       },
       customFaq: {
-        'zh-Hans': [
-          { q: 'LuxFrame 会上传我记录的胶卷数据、参考照片或扫描件吗？', a: '不会。胶卷记录、相机预设、参考照片和扫描件均保存在设备本地；只有你主动开启 iCloud 备份时，数据才会存储在你受保护的私有 iCloud 空间中，开发者无法查看。' },
-          { q: '相机、麦克风与位置权限是如何使用的？', a: '相机仅用于实时测光、日照路径实景与手动拍摄参考图；麦克风仅在录制语音备忘或运行机械快门声音测试时启用（快门音频仅在内存分析，不保存到磁盘）；位置仅用于查询附近冲洗店、日出日落天文计算及可选的胶卷 GPS 标记。' },
-          { q: 'EXIF 批量注入功能如何保护我的原始照片？', a: '写入 EXIF 时只在你的本地设备上直接处理图像元数据，处理后的照片或负片校正正片按你选择导出到系统相册中的专用相册（如“LuxFrame EXIF”），不经过任何第三方服务器。' },
-          { q: '如何备份或迁移我的胶卷暗盒历史？', a: '你可以通过设置导出完整的未加密或 AES 加密备份文件（.luxframebackup），也可以直接将胶卷导出为 CSV 表格或 GPX 轨迹。随时可以通过“删除数据”彻底清空本机与 iCloud 记录。' }
+        "zh-Hans": [
+          { q: "如何备份胶卷并迁移到另一台设备？", a: "打开「暗盒 → 备份与恢复」，可导出普通 JSON 或口令加密的 .luxframebackup，然后在另一台设备导入。也可以按需创建 iCloud 恢复点，或分别开启日志和器材同步。" },
+          { q: "怎样给扫描件补写 EXIF？", a: "在 Pro 的 EXIF 工作流中导入 JPEG、TIFF 或 HEIC，核对扫描件与胶卷帧的对应关系，再导出带 EXIF 的副本或独立 XMP 文件。原始扫描件会保留。" },
+          { q: "如何恢复 LuxFrame Pro？", a: "使用购买时的 Apple 账户，在 Pro 页面选择「恢复已有购买」。年度订阅可在 Apple 账户的订阅设置中管理。" },
+          { q: "关闭同步后，如何管理 iCloud 恢复点？", a: "可在应用内删除胶卷、单帧和指定 iCloud 恢复点。关闭同步或卸载应用后，已有 iCloud 副本仍会保留。已导出的文件由你在保存位置管理。" }
         ],
-        'zh-Hant': [
-          { q: 'LuxFrame 會上傳我記錄的底片資料、參考照片或掃描件嗎？', a: '不會。底片記錄、相機預設、參考照片和掃描件均儲存在裝置本機；只有你主動開啟 iCloud 備份時，資料才會儲存在你受保護的私有 iCloud 空間中，開發者無法查看。' },
-          { q: '相機、麥克風與位置權限是如何使用的？', a: '相機僅用於即時測光、日照路徑實景與手動拍攝參考圖；麥克風僅在錄製語音備忘或執行機械快門聲音測試時啟用（快門音訊僅於記憶體分析，不儲存至磁碟）；位置僅用於查詢附近沖洗店、日出日落天文計算及可選的底片 GPS 標記。' },
-          { q: 'EXIF 批次注入功能如何保護我的原始照片？', a: '寫入 EXIF 時僅於你的本機裝置上直接處理影像元資料，處理後的照片或負片校正正片依你選擇匯出至系統相簿中的專用相簿，不經過任何第三方伺服器。' },
-          { q: '如何備份或遷移我的底片暗盒歷史？', a: '你可透過設定匯出完整的未加密或 AES 加密備份檔案（.luxframebackup），亦可直接將底片匯出為 CSV 表格或 GPX 軌跡。隨時可透過「刪除資料」徹底清空本機與 iCloud 記錄。' }
+        "zh-Hant": [
+          { q: "如何備份底片紀錄並移轉到其他裝置？", a: "在暗盒的備份選單中匯出 JSON 或密碼加密的 .luxframebackup，再於其他裝置匯入。你也可以手動建立 iCloud 回復點，或分別啟用日誌和器材同步。" },
+          { q: "如何為掃描檔補寫 EXIF？", a: "在 Pro 的 EXIF 功能中匯入 JPEG、TIFF 或 HEIC，確認掃描檔對應的影格，再匯出含 EXIF 的副本或獨立 XMP 檔案。原始掃描檔會保留。" },
+          { q: "如何回復 LuxFrame Pro？", a: "使用購買時的 Apple 帳號，在 Pro 頁面選擇「恢復已有購買」。年度訂閱可在 Apple 帳號的訂閱設定中管理。" },
+          { q: "關閉同步後，如何管理 iCloud 回復點？", a: "可在 App 內刪除底片卷、單格及指定的 iCloud 回復點。關閉同步或移除 App 後，既有的 iCloud 副本仍會保留。已輸出的檔案由你在儲存位置管理。" }
         ],
-        en: [
-          { q: 'Does LuxFrame upload my roll logs, reference photos, or lab scans?', a: 'No. All roll journals, gear profiles, reference photos, and scans are stored locally on your device. When iCloud backup is enabled, data syncs privately to your personal Apple iCloud container where the developer cannot access it.' },
-          { q: 'How are camera, microphone, and location permissions used?', a: 'The camera is used for live metering, AR sun-path previews, and manual reference shots. The microphone is used solely for optional voice memos and the audio shutter tester (shutter audio is analyzed strictly in memory and never written to disk). Location is used only for nearby lab lookups, solar/lunar ephemeris, and optional frame geotags.' },
-          { q: 'How does the batch EXIF injector handle my scans safely?', a: 'EXIF writing takes place entirely on-device using system image frameworks. Tagged scans or inverted negatives are saved to designated albums in your Photos library upon your confirmation, without passing through any external servers.' },
-          { q: 'How can I back up, export, or erase my film records?', a: 'You can export complete unencrypted or encrypted (.luxframebackup) files, or export rolls as CSV spreadsheets and GPX tracks anytime. You can also completely delete all local and iCloud data from Settings.' }
+        "en": [
+          { q: "How do I move my film journal to another device?", a: "Open Backup & Restore in the roll library. Export a plain JSON backup or a password-encrypted .luxframebackup and import it on the other device. You can also create an iCloud restore point or enable journal and gear sync separately." },
+          { q: "How do I add EXIF to a lab scan?", a: "In Pro, import JPEG, TIFF, or HEIC scans and confirm each frame match. Export copies with EXIF or separate XMP sidecars. Your original scans stay intact." },
+          { q: "How do I restore LuxFrame Pro?", a: "On the Pro screen, choose Restore purchase using the Apple Account you used to buy Pro. Manage the annual subscription in your Apple Account settings." },
+          { q: "How do I manage iCloud restore points after turning off sync?", a: "Delete individual rolls, frames, or iCloud restore points in LuxFrame. Turning off sync or uninstalling leaves existing iCloud copies in place. Manage exports where you saved them." }
         ],
-        ja: [
-          { q: 'フィルム記録、参考写真、スキャン画像がサーバーに送信されることはありますか？', a: 'いいえ。すべての記録や機材設定、写真は端末内に保存されます。iCloud バックアップを有効にした場合でも、お客様個人の Apple iCloud 領域に安全に保存され、開発者が閲覧することはできません。' },
-          { q: 'カメラ、マイク、位置情報の権限はどのように使われますか？', a: 'カメラは露出測定、AR 太陽軌道、参考写真撮影に使用します。マイクは音声メモおよびシャッター音テスト時のみ起動し、音声データはメモリ内で即時解析されディスクには保存されません。位置情報は現像所検索や天文計算、任意の GPS 記録にのみ使用されます。' },
-          { q: 'EXIF 一括書き込み機能は安全ですか？', a: 'EXIF 処理は端末内のシステムフレームワークで直接実行されます。書き込み後のスキャン画像や反転正片は写真ライブラリの専用アルバムに保存され、外部サーバーを経由することはありません。' },
-          { q: 'データのバックアップや削除はどのように行えますか？', a: '暗号化バックアップファイル（.luxframebackup）や CSV/GPX ファイルとして自由に書き出せます。設定画面の「データ削除」から端末内および iCloud 上のすべてのデータをいつでも完全に消去できます。' }
+        "ja": [
+          { q: "フィルム記録を別の端末に移すには？", a: "フィルム一覧のバックアップと復元から、JSON またはパスワード付き .luxframebackup を書き出し、移行先で読み込みます。iCloud 復元ポイントの作成や、記録と機材の個別同期も選べます。" },
+          { q: "スキャン画像に EXIF を追加するには？", a: "Pro で JPEG、TIFF、HEIC を読み込み、コマとの対応を確認します。EXIF 付きコピーまたは別個の XMP を書き出せます。元のスキャン画像はそのまま残ります。" },
+          { q: "LuxFrame Pro の購入を復元するには？", a: "購入時の Apple Account を使い、Pro 画面で購入の復元を選択します。年間契約は Apple Account のサブスクリプション設定で管理できます。" },
+          { q: "同期をオフにした後、iCloud 復元ポイントを管理するには？", a: "フィルム、コマ、指定した iCloud 復元ポイントはアプリで削除できます。同期をオフにしたりアプリを削除したりしても、既存の iCloud コピーは残ります。書き出したファイルは保存先で管理してください。" }
         ],
-        ko: [
-          { q: '필름 기록, 참고 사진 또는 스캔본이 개발자 서버로 전송되나요?', a: '아니요. 모든 필름 일지, 장비 프로필, 참고 사진 및 스캔본은 기기 로컬에 저장됩니다. iCloud 백업을 켤 경우에도 사용자의 개인 Apple iCloud에 비공개 보관되며 개발자는 접근할 수 없습니다.' },
-          { q: '카메라, 마이크, 위치 권한은 어떻게 사용되나요?', a: '카메라는 실시간 측광, AR 일조 궤적 및 수동 참고 사진에 쓰입니다. 마이크는 음성 메모와 셔터 소리 측정 시에만 사용되며, 셔터 오디오는 메모리에서만 분석되고 저장되지 않습니다. 위치 정보는 현상소 검색, 천문 계산 및 선택적 GPS 태그에만 사용됩니다.' },
-          { q: 'EXIF 일괄 주입 기능은 안전하게 동작하나요?', a: 'EXIF 주입은 기기 내부의 시스템 이미지 프레임워크를 통해 로컬에서 직접 처리됩니다. 처리된 스캔본과 반전 필름은 사용자의 확인을 거쳐 사진 보관함의 전용 앨범에 저장되며 외부 서버를 거치지 않습니다.' },
-          { q: '필름 데이터를 어떻게 백업하거나 삭제할 수 있나요?', a: '설정에서 완전한 암호화 백업 파일(.luxframebackup)이나 CSV/GPX 형식으로 언제든 내보낼 수 있습니다. 또한 설정의 데이터 삭제 메뉴를 통해 기기 및 iCloud의 모든 기록을 완전히 제거할 수 있습니다.' }
+        "ko": [
+          { q: "필름 기록을 다른 기기로 옮기려면 어떻게 하나요?", a: "필름 목록의 백업 및 복원에서 JSON 또는 암호로 보호된 .luxframebackup을 내보내고 다른 기기에서 가져오세요. iCloud 복원 지점을 만들거나 기록 및 장비 동기화를 각각 켤 수도 있습니다." },
+          { q: "스캔에 EXIF를 추가하려면 어떻게 하나요?", a: "Pro에서 JPEG, TIFF 또는 HEIC 스캔을 가져와 연결할 프레임을 확인하세요. EXIF가 있는 사본 또는 별도 XMP 파일을 내보낼 수 있습니다. 원본은 그대로 유지됩니다." },
+          { q: "LuxFrame Pro 구매를 복원하려면 어떻게 하나요?", a: "구매에 사용한 Apple 계정으로 Pro 화면에서 구매 복원을 선택하세요. 연간 구독은 Apple 계정의 구독 설정에서 관리할 수 있습니다." },
+          { q: "동기화를 끈 뒤 iCloud 복원 지점은 어떻게 관리하나요?", a: "앱에서 필름 롤, 프레임, 개별 iCloud 복원 지점을 삭제할 수 있습니다. 동기화를 끄거나 앱을 삭제해도 기존 iCloud 사본은 남습니다. 내보낸 파일은 저장한 위치에서 관리하세요." }
         ],
-        de: [
-          { q: 'Werden Filmprotokolle, Referenzfotos oder Scans hochgeladen?', a: 'Nein. Alle Filmtagebücher, Ausrüstungsprofile, Fotos und Scans verbleiben lokal auf deinem Gerät. Bei aktiviertem iCloud-Backup erfolgt die Synchronisierung ausschließlich über dein persönliches Apple iCloud, ohne Zugriff durch den Entwickler.' },
-          { q: 'Wie werden Kamera-, Mikrofon- und Standortberechtigungen genutzt?', a: 'Die Kamera dient der Belichtungsmessung, AR-Sonnenbahn und Referenzfotos. Das Mikrofon wird nur für Sprachnotizen und den Verschlussprüfer genutzt (Audiodaten werden ausschließlich im Arbeitsspeicher analysiert und niemals gespeichert). Der Standort dient der Laborsuche, Himmelsberechnung und optionalem GPS-Geotagging.' },
-          { q: 'Wie sicher arbeitet der EXIF-Stapelinjektor?', a: 'Das Schreiben von EXIF-Metadaten erfolgt vollständig lokal auf dem Gerät über System-Frameworks. Verarbeitete Scans werden nach deiner Bestätigung in speziellen Alben der Fotos-Mediathek abgelegt, ohne externe Server zu durchlaufen.' },
-          { q: 'Wie kann ich meine Filmdaten sichern oder löschen?', a: 'Du kannst vollständige verschlüsselte Backups (.luxframebackup) sowie CSV- oder GPX-Dateien exportieren. In den Einstellungen kannst du alle lokalen und iCloud-Daten jederzeit vollständig löschen.' }
+        "de": [
+          { q: "Wie übertrage ich mein Filmtagebuch auf ein anderes Gerät?", a: "Öffne Backup und Wiederherstellung in der Filmübersicht. Exportiere eine JSON- oder passwortverschlüsselte .luxframebackup-Datei und importiere sie auf dem anderen Gerät. Alternativ kannst du einen iCloud-Wiederherstellungspunkt anlegen oder Tagebuch und Ausrüstung separat synchronisieren." },
+          { q: "Wie füge ich meinen Scans EXIF hinzu?", a: "Importiere JPEG-, TIFF- oder HEIC-Scans in Pro und prüfe die Bildzuordnung. Exportiere Kopien mit EXIF oder separate XMP-Dateien. Die Originale bleiben erhalten." },
+          { q: "Wie stelle ich LuxFrame Pro wieder her?", a: "Wähle im Pro-Fenster mit dem Apple Account des Kaufs die Option zum Wiederherstellen von Käufen. Das Jahresabo verwaltest du in den Abonnementeinstellungen deines Apple Accounts." },
+          { q: "Wie verwalte ich iCloud-Wiederherstellungspunkte nach dem Abschalten der Synchronisierung?", a: "Filme, Bilder und einzelne iCloud-Wiederherstellungspunkte lassen sich in LuxFrame löschen. Vorhandene iCloud-Kopien bleiben nach Abschalten der Synchronisierung oder Deinstallation bestehen. Verwalte Exporte am gewählten Speicherort." }
         ],
-        fr: [
-          { q: 'LuxFrame téléverse-t-il mes carnets, photos ou scans ?', a: 'Non. Tous les journaux de bobines, profils d’appareils, photos de référence et scans sont stockés localement sur votre appareil. Avec la sauvegarde iCloud, les données sont synchronisées dans votre conteneur privé Apple iCloud, sans accès possible pour le développeur.' },
-          { q: 'Comment sont utilisées les autorisations de caméra, micro et position ?', a: 'La caméra sert à la mesure de lumière, au tracé solaire en RA et aux photos de référence. Le micro n’est activé que pour les mémos vocaux et le test d’obturateur (le signal audio est analysé uniquement en mémoire vive et jamais enregistré). La position sert à localiser les laboratoires, aux calculs célestes et au géomarquage facultatif.' },
-          { q: 'L’injection EXIF est-elle sécurisée pour mes scans ?', a: 'L’écriture EXIF s’effectue entièrement en local via les composants système d’iOS. Les scans modifiés ou négatifs inversés sont enregistrés dans des albums dédiés de votre photothèque après confirmation, sans transiter par des serveurs tiers.' },
-          { q: 'Comment sauvegarder ou effacer mes données ?', a: 'Vous pouvez exporter des sauvegardes chiffrées complètes (.luxframebackup) ou exporter vos bobines en CSV/GPX à tout moment. Toutes les données locales et iCloud peuvent être définitivement effacées depuis les réglages.' }
+        "fr": [
+          { q: "Comment transférer mon carnet sur un autre appareil ?", a: "Dans le carnet, ouvrez Sauvegarde et restauration. Exportez un fichier JSON ou .luxframebackup chiffré par mot de passe, puis importez-le sur l’autre appareil. Vous pouvez aussi créer un point de restauration iCloud ou activer séparément la synchronisation du carnet et du matériel." },
+          { q: "Comment ajouter des données EXIF à mes scans ?", a: "Dans Pro, importez des fichiers JPEG, TIFF ou HEIC et confirmez leur correspondance avec vos vues. Exportez des copies avec EXIF ou des fichiers XMP séparés. Les originaux sont conservés." },
+          { q: "Comment restaurer LuxFrame Pro ?", a: "Sur l’écran Pro, restaurez les achats avec le compte Apple qui a servi à l’achat. Gérez l’abonnement annuel dans les réglages de votre compte Apple." },
+          { q: "Comment gérer les points de restauration iCloud après avoir désactivé la synchronisation ?", a: "Vous pouvez supprimer des pellicules, des vues ou des points de restauration iCloud dans LuxFrame. Les copies iCloud restent après désactivation de la synchronisation ou désinstallation. Gérez les exports dans leur dossier." }
         ],
-        es: [
-          { q: '¿LuxFrame sube mis registros de película, fotos de referencia o escaneos?', a: 'No. Todos los diarios de carretes, perfiles de equipo, fotos y escaneos se guardan localmente en el dispositivo. Con la copia en iCloud, los datos se sincronizan de forma privada en tu cuenta personal de Apple iCloud sin acceso del desarrollador.' },
-          { q: '¿Cómo se usan los permisos de cámara, micrófono y ubicación?', a: 'La cámara se utiliza para la medición de luz, la trayectoria solar en RA y fotos de referencia. El micrófono solo se activa para notas de voz y la prueba sonora de obturador (el audio se analiza en memoria y nunca se guarda). La ubicación se usa solo para buscar laboratorios, efemérides y geoetiquetado opcional.' },
-          { q: '¿Es seguro el inyector por lotes de EXIF para mis fotos?', a: 'La escritura de metadatos EXIF se realiza íntegramente en el dispositivo con las librerías nativas del sistema. Los escaneos etiquetados se guardan en álbumes específicos de Fotos tras tu confirmación, sin pasar por servidores externos.' },
-          { q: '¿Cómo puedo respaldar o eliminar mis datos de película?', a: 'Puedes exportar copias de seguridad cifradas (.luxframebackup) o archivos CSV y GPX en cualquier momento. En ajustes puedes borrar por completo todos los registros locales y de iCloud.' }
+        "es": [
+          { q: "¿Cómo traslado mi diario de película a otro dispositivo?", a: "Abre Copia de seguridad y restauración en la biblioteca de carretes. Exporta un JSON o un .luxframebackup cifrado con contraseña e impórtalo en el otro dispositivo. También puedes crear un punto de restauración de iCloud o activar por separado la sincronización del diario y del equipo." },
+          { q: "¿Cómo añado datos EXIF a mis escaneos?", a: "En Pro, importa archivos JPEG, TIFF o HEIC y confirma qué fotograma corresponde a cada uno. Exporta copias con EXIF o archivos XMP separados. Los originales se conservan." },
+          { q: "¿Cómo restauro LuxFrame Pro?", a: "En la pantalla de Pro, elige restaurar las compras con la cuenta de Apple que usaste al comprar. Gestiona la suscripción anual en los ajustes de tu cuenta de Apple." },
+          { q: "¿Cómo gestiono los puntos de restauración de iCloud al desactivar la sincronización?", a: "Puedes borrar carretes, fotogramas y puntos de restauración de iCloud en LuxFrame. Las copias de iCloud se conservan al desactivar la sincronización o desinstalar. Gestiona las exportaciones donde las guardaste." }
         ]
-      },
-      faq: [
-        ['LuxFrame 会上传我记录的胶卷数据、参考照片或扫描件吗？', '不会。胶卷记录、相机预设、参考照片和扫描件均保存在设备本地；只有你主动开启 iCloud 备份时，数据才会存储在你受保护的私有 iCloud 空间中，开发者无法查看。'],
-        ['相机、麦克风与位置权限是如何使用的？', '相机仅用于实时测光、日照路径实景与手动拍摄参考图；麦克风仅在录制语音备忘或运行机械快门声音测试时启用（快门音频仅在内存分析，不保存到磁盘）；位置仅用于查询附近冲洗店、日出日落天文计算及可选的胶卷 GPS 标记。'],
-        ['EXIF 批量注入功能如何保护我的原始照片？', '写入 EXIF 时只在你的本地设备上直接处理图像元数据，处理后的照片或负片校正正片按你选择导出到系统相册中的专用相册（如“LuxFrame EXIF”），不经过任何第三方服务器。'],
-        ['如何备份或迁移我的胶卷暗盒历史？', '你可以通过设置导出完整的未加密或 AES 加密备份文件（.luxframebackup），也可以直接将胶卷导出为 CSV 表格或 GPX 轨迹。随时可以通过“删除数据”彻底清空本机与 iCloud 记录。']
-      ]
+      }
     },
       'netpulse': {
       name:'NetPulse', platform:'iOS',
@@ -1268,21 +1282,41 @@
         '测光读数、曝光组合、胶卷暗盒场记、相机镜头档案、扫描件 EXIF 参数及快门声音测试均在设备端直接处理。应用不设用户账户系统，不向自建服务器传输个人数据。',
         'Light metering values, exposure settings, film roll logs, camera profiles, scan EXIF metadata, and shutter audio tests are processed entirely on-device. The app operates no user accounts and transmits no personal data to custom servers.',
         'Les mesures de lumière, réglages d’exposition, carnets de bobines, profils d’appareils, métadonnées EXIF et tests d’obturateur sont traités sur l’appareil. Aucun compte tiers ni serveur développeur n’est exploité.',
-        'Belichtungsmesswerte, Kameraeinstellungen, Filmtagebücher, Ausrüstungsprofile, EXIF-Metadaten und Verschlussprüfungen werden vollständig lokal verarbeitet. Es gibt keine Entwickler-Konten oder externe Server.',
-        'Los valores de medición, ajustes de exposición, diarios de carretes, perfiles de equipo, metadatos EXIF y pruebas de obturador se procesan en el dispositivo. No hay cuentas de usuario ni servidores externos.',
+        'Belichtungsmesswerte, Kameraeinstellungen, Filmtagebücher, Ausrüstungsprofile, EXIF-Metadaten und Verschlussprüfungen werden vollständig lokal verarbeitet. Es gibt keine Entwickler-Konten oder vom Entwickler betriebene Server.',
+        'Los valores de medición, ajustes de exposición, diarios de carretes, perfiles de equipo, metadatos EXIF y pruebas de obturador se procesan en el dispositivo. No hay cuentas de usuario ni servidores propios del desarrollador.',
         '측광 수치, 노출 설정, 필름 롤 일지, 카메라 프로필, 스캔 EXIF 메타데이터 및 셔터 오디오 테스트는 기기 내에서 직접 처리됩니다. 별도의 사용자 계정이나 자체 서버 전송이 없습니다.',
         '露出測定値、設定、フィルム記録、機材プロファイル、スキャン EXIF、シャッター音測定はすべて端末内で処理されます。独自アカウントやサーバーへの送信はありません。',
         '測光讀數、曝光組合、底片暗盒場記、相機鏡頭檔案、掃描件 EXIF 參數及快門聲音測試均在裝置端直接處理。App 不設使用者帳號系統，不向自建伺服器傳輸個人資料。'
       ],
       local: [
-        '胶卷与配置保存在本机及私有 iCloud。相机与位置按需用于测光和天文计算；快门检测音频仅在内存分析，不保存到磁盘；扫描件导出经你确认写入指定系统相册。',
-        'Records and profiles are stored on-device and in private iCloud. Camera and location are used on-demand for metering and celestial tools; shutter audio is analyzed in memory only; scans export to Photos upon confirmation.',
-        'Les données restent sur l’appareil et dans votre iCloud privé. Caméra et localisation sont appelées à la demande ; l’audio du testeur reste en mémoire vive ; les scans vont dans Photos après confirmation.',
-        'Daten werden lokal und im privaten iCloud gespeichert. Kamera und Ortung werden bedarfsgerecht genutzt; Verschluss-Audiodaten verbleiben im RAM; Scans werden nach Bestätigung in Fotos gespeichert.',
-        'Los datos se guardan localmente y en iCloud privado. Cámara y ubicación se usan bajo demanda; el audio del obturador permanece solo en RAM; los escaneos se exportan a Fotos con tu confirmación.',
-        '기록과 프로필은 기기 및 개인 iCloud에 저장됩니다. 카메라와 위치는 필요 시 측광과 천문 계산에 사용되며, 셔터 오디오는 메모리에서만 분석되고 스캔 파일은 확인 후 사진 앨범에 저장됩니다.',
-        'データは端末内およびプライベート iCloud に保管されます。カメラと位置情報は測光や天文計算時にのみ使用され、シャッター音はメモリ内でのみ解析され、スキャン画像は確認後に写真へ保存されます。',
-        '底片與設定保存在本機及私有 iCloud。相機與位置依需要用於測光和天文計算；快門檢測音訊僅於記憶體分析，不儲存至磁碟；掃描件匯出經你確認寫入指定系統相簿。'
+        "参考照片与语音备忘可随帧保存。快门测试的原始音频只在内存分析。照片或文件通过系统选择器导入，选择保存至专用相册时才请求照片图库权限。",
+        "Reference photos and voice memos can be saved with frames. Shutter test audio is analyzed in memory. Import photos or files through the system picker. Photos access is requested when you choose to save to LuxFrame’s albums.",
+        "Les photos de référence et mémos vocaux peuvent être associés aux vues. L’audio du test d’obturateur est analysé en mémoire. L’import passe par le sélecteur système. L’accès à Photos est demandé à l’enregistrement dans un album LuxFrame.",
+        "Referenzfotos und Sprachnotizen können mit der Aufnahme gespeichert werden. Der Verschlusstest analysiert Audio im Arbeitsspeicher. Fotos und Dateien werden über die Systemauswahl importiert. Zugriff auf Fotos wird beim Speichern in LuxFrame-Alben angefragt.",
+        "Las fotos de referencia y las notas de voz pueden guardarse con cada fotograma. El audio de la prueba de obturador se analiza en memoria. Las fotos y los archivos se importan con el selector del sistema. Se pide acceso a Fotos al guardar en un álbum de LuxFrame.",
+        "참고 사진과 음성 메모는 프레임과 함께 저장할 수 있습니다. 셔터 테스트 원본 소리는 메모리에서 분석합니다. 시스템 선택기로 사진과 파일을 가져오고 전용 앨범에 저장할 때 사진 접근을 요청합니다.",
+        "参考写真と音声メモはコマに保存できます。シャッターテストの元音声はメモリ内で解析します。写真やファイルはシステムの選択画面で読み込み、専用アルバムへの保存時に写真ライブラリの権限を求めます。",
+        "參考照片與語音備忘可隨影格儲存。快門測試的原始音訊只在記憶體分析。透過系統選擇器輸入照片或檔案，選擇儲存至專用相簿時才會要求照片圖庫權限。"
+      ],
+      network: [
+        "日志同步、器材同步和手动恢复点使用 Apple CloudKit 私有数据库。查地点、冲洗店或查看地图会使用 Apple 地图。主动获取天气时，所选坐标会发送给 Apple WeatherKit。Pro 购买由 App Store 处理。",
+        "Journal sync, gear sync, and manual restore points use private Apple CloudKit storage. Place and lab searches and map views use Apple Maps. Weather requests send the selected coordinates to Apple WeatherKit. The App Store handles Pro purchases.",
+        "La synchronisation des carnets et du matériel et les points de restauration utilisent l’espace privé Apple CloudKit. Les cartes et les recherches de lieux utilisent Apple Plans. Les requêtes météo envoient les coordonnées choisies à Apple WeatherKit. L’App Store gère les achats Pro.",
+        "Tagebuch- und Ausrüstungssynchronisierung sowie manuelle Wiederherstellungspunkte nutzen den privaten Apple-CloudKit-Speicher. Karten und Ortssuche verwenden Apple Karten. Wetterabfragen senden die gewählten Koordinaten an Apple WeatherKit. Der App Store wickelt Pro-Käufe ab.",
+        "La sincronización del diario y del equipo y los puntos de restauración usan el espacio privado de Apple CloudKit. Los mapas y las búsquedas de lugares usan Apple Mapas. Las consultas meteorológicas envían las coordenadas seleccionadas a Apple WeatherKit. La App Store gestiona las compras de Pro.",
+        "필름 기록과 장비 동기화, 수동 복원 지점은 Apple CloudKit 비공개 저장소를 사용합니다. 장소와 현상소 검색 및 지도 표시는 Apple 지도, 날씨 요청은 선택 좌표를 받는 Apple WeatherKit이 처리합니다. Pro 구매는 App Store에서 처리합니다.",
+        "記録・機材の同期と手動復元ポイントには Apple CloudKit のプライベート領域を使います。場所や現像所の検索と地図表示は Apple マップを使い、天気を取得すると選択地点の座標が Apple WeatherKit に送られます。Pro の購入は App Store が処理します。",
+        "日誌同步、器材同步和手動回復點使用 Apple CloudKit 私有資料庫。搜尋地點、沖洗店或查看地圖會使用 Apple 地圖。主動取得天氣時，所選座標會傳給 Apple WeatherKit。Pro 購買由 App Store 處理。"
+      ],
+      retention: [
+        "可在应用内删除胶卷、单帧和指定 iCloud 恢复点。关闭同步或卸载应用后，已有 iCloud 副本仍会保留。已导出的文件由你在保存位置管理。",
+        "Delete individual rolls, frames, or iCloud restore points in LuxFrame. Turning off sync or uninstalling leaves existing iCloud copies in place. Manage exports where you saved them.",
+        "Vous pouvez supprimer des pellicules, des vues ou des points de restauration iCloud dans LuxFrame. Les copies iCloud restent après désactivation de la synchronisation ou désinstallation. Gérez les exports dans leur dossier.",
+        "Filme, Bilder und einzelne iCloud-Wiederherstellungspunkte lassen sich in LuxFrame löschen. Vorhandene iCloud-Kopien bleiben nach Abschalten der Synchronisierung oder Deinstallation bestehen. Verwalte Exporte am gewählten Speicherort.",
+        "Puedes borrar carretes, fotogramas y puntos de restauración de iCloud en LuxFrame. Las copias de iCloud se conservan al desactivar la sincronización o desinstalar. Gestiona las exportaciones donde las guardaste.",
+        "앱에서 필름 롤, 프레임, 개별 iCloud 복원 지점을 삭제할 수 있습니다. 동기화를 끄거나 앱을 삭제해도 기존 iCloud 사본은 남습니다. 내보낸 파일은 저장한 위치에서 관리하세요.",
+        "フィルム、コマ、指定した iCloud 復元ポイントはアプリで削除できます。同期をオフにしたりアプリを削除したりしても、既存の iCloud コピーは残ります。書き出したファイルは保存先で管理してください。",
+        "可在 App 內刪除底片卷、單格及指定的 iCloud 回復點。關閉同步或移除 App 後，既有的 iCloud 副本仍會保留。已輸出的檔案由你在儲存位置管理。"
       ]
     },
       'netpulse': {
