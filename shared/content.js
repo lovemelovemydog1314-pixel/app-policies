@@ -660,14 +660,14 @@
     'luxframe': {
       name: 'LuxFrame', platform: 'iOS',
       platformTag: {
-        "zh-Hans": "iPhone & iPad · iOS / iPadOS 17+",
-        "zh-Hant": "iPhone & iPad · iOS / iPadOS 17+",
-        "en": "iPhone & iPad · iOS / iPadOS 17+",
-        "ja": "iPhone & iPad · iOS / iPadOS 17+",
-        "ko": "iPhone & iPad · iOS / iPadOS 17+",
-        "de": "iPhone & iPad · iOS / iPadOS 17+",
-        "fr": "iPhone & iPad · iOS / iPadOS 17+",
-        "es": "iPhone & iPad · iOS / iPadOS 17+"
+        "zh-Hans": "for iPhone & Apple Watch · iOS 17+",
+        "zh-Hant": "for iPhone & Apple Watch · iOS 17+",
+        "en": "for iPhone & Apple Watch · iOS 17+",
+        "ja": "for iPhone & Apple Watch · iOS 17+",
+        "ko": "for iPhone & Apple Watch · iOS 17+",
+        "de": "for iPhone & Apple Watch · iOS 17+",
+        "fr": "for iPhone & Apple Watch · iOS 17+",
+        "es": "for iPhone & Apple Watch · iOS 17+"
       },
       privacyUpdated: {
         "zh-Hans": "更新日期：2026 年 12 月 10 日",
@@ -692,12 +692,12 @@
       description: {
         "zh-Hans": "光影暗盒为胶片摄影师打造。出门测光、按帧记录曝光，回家做负片反转，冲扫后用 Pro 给扫描件副本补写 EXIF。",
         "zh-Hant": "光影暗盒為底片攝影師打造。外出測光、逐格記錄曝光，回家反轉負片，沖掃後用 Pro 為掃描檔副本補寫 EXIF。",
-        "en": "Meter light, log settings frame by frame, and invert negatives on iPhone or iPad. With Pro, match lab scans to your frames and export copies with EXIF.",
-        "ja": "iPhone や iPad で測光し、コマごとに露出を記録してネガを反転。Pro ではスキャン画像と撮影記録を照合し、EXIF 付きのコピーを書き出せます。",
-        "ko": "iPhone과 iPad에서 측광하고 프레임마다 노출을 기록하고 네거티브를 반전하세요. Pro에서는 스캔과 프레임을 연결해 EXIF가 포함된 사본을 내보낼 수 있습니다.",
-        "de": "Miss das Licht, protokolliere jede Aufnahme und invertiere Negative auf dem iPhone oder iPad. Mit Pro kannst du Scans den Aufnahmen zuordnen und Kopien mit EXIF exportieren.",
-        "fr": "Mesurez la lumière, notez l’exposition de chaque vue et inversez vos négatifs sur iPhone ou iPad. Avec Pro, associez les scans à vos vues et exportez des copies avec EXIF.",
-        "es": "Mide la luz, registra la exposición de cada fotograma e invierte negativos en iPhone o iPad. Con Pro, vincula los escaneos a tus fotogramas y exporta copias con EXIF."
+        "en": "Meter light and log each frame on iPhone, with an Apple Watch companion for readings and quick frame logging. Invert negatives and use Pro to match lab scans and export copies with EXIF.",
+        "ja": "iPhoneで測光し、コマごとに露出を記録。Apple Watchから測光値を確認して撮影記録を残せます。ネガ反転や、Proでのスキャン照合とEXIF書き出しにも対応。",
+        "ko": "iPhone에서 측광하고 프레임별 노출을 기록하세요. Apple Watch 앱에서 측광값을 확인하고 빠르게 촬영을 기록할 수 있습니다. 네거티브 반전과 Pro 스캔 매칭, EXIF 내보내기도 지원합니다.",
+        "de": "Miss das Licht und protokolliere jede Aufnahme auf dem iPhone. Die Apple Watch zeigt Messwerte und ermöglicht schnelle Aufnahmenotizen. Invertiere Negative und ordne mit Pro Scans zu, um Kopien mit EXIF zu exportieren.",
+        "fr": "Mesurez la lumière et notez chaque vue sur iPhone. L’Apple Watch affiche les mesures et permet d’enregistrer rapidement une vue. Inversez les négatifs et associez les scans avec Pro pour exporter des copies avec EXIF.",
+        "es": "Mide la luz y registra cada fotograma en el iPhone. Apple Watch muestra las mediciones y permite anotar rápidamente una toma. Invierte negativos y usa Pro para vincular escaneos y exportar copias con EXIF."
       },
       features: [
         ['专业测光与区域曝光', 'Precision Metering & Zone System', 'Mesure spot & zones', 'Spotmessung & Zonensystem', 'Medición puntual y zonas', '스팟 측광 & 존 시스템', 'スポット測光 & ゾーン', '專業測光與區域曝光'],

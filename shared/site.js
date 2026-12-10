@@ -152,7 +152,7 @@
           <div class="hero-art">
             <div class="art-caption">
               <span>${escape(product.name)}</span>
-              <span>${platformName}</span>
+              <span>${app === 'luxframe' ? 'Apple Watch' : platformName}</span>
             </div>
             <img src="assets/icon.png" width="220" height="220" alt="${escape(product.name)} ${escape(c.homeLabel)}" fetchpriority="high">
             <div class="art-caption art-bottom">
