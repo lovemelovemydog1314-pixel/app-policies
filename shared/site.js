@@ -341,20 +341,48 @@
   }
 
   /* Scroll Reveal & Spotlight Interactions */
-  function initInteractions() {
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  let revealObserver = null;
+  let revealFallbackBound = false;
 
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  function revealVisible() {
+    document.querySelectorAll('.reveal:not(.revealed)').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 40 && rect.bottom > -40) {
+        el.classList.add('revealed');
+        revealObserver?.unobserve(el);
+      }
+    });
+  }
+
+  function initInteractions() {
+    const elements = Array.from(document.querySelectorAll('.reveal'));
+    revealObserver?.disconnect();
+    revealObserver = null;
+
+    if (!revealFallbackBound) {
+      window.addEventListener('scroll', revealVisible, { passive: true });
+      window.addEventListener('resize', revealVisible, { passive: true });
+      revealFallbackBound = true;
+    }
+
+    if ('IntersectionObserver' in window) {
+      try {
+        revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              revealObserver?.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        elements.forEach(el => revealObserver.observe(el));
+        revealVisible();
+      } catch {
+        elements.forEach(el => el.classList.add('revealed'));
+      }
     } else {
-      document.querySelectorAll('.reveal').forEach(el => el.classList.add('revealed'));
+      elements.forEach(el => el.classList.add('revealed'));
     }
   }
 
