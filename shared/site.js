@@ -176,7 +176,7 @@
         <section class="privacy-callout reveal">
           <div class="callout-symbol" aria-hidden="true"></div>
           <div>
-            ${p.hidePrivacyCalloutLabel ? '' : `<p class="callout-label">${escape(c.privacy)}</p>`}
+            ${product.hidePrivacyCalloutLabel ? '' : `<p class="callout-label">${escape(c.privacy)}</p>`}
             <h2>${escape(privacySummary)}</h2>
             <a href="${route('privacy', lang)}">${escape(c.privacyLink)} <span aria-hidden="true">→</span></a>
           </div>
