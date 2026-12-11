@@ -661,53 +661,85 @@
       }
     },
     {
-      id: 'pastepipe',
-      path: 'pastepipe/',
-      icon: 'pastepipe/assets/icon.png',
-      color: '#06b6d4',
-      onColor: '#04242d',
-      colorLight: '#0e7490',
-      platform: 'macOS',
-      category: 'system',
-      names: {
-        'zh-Hans': 'PastePipe',
-        'zh-Hant': 'PastePipe',
-        en: 'PastePipe',
-        ja: 'PastePipe',
-        ko: 'PastePipe',
-        de: 'PastePipe',
-        fr: 'PastePipe',
-        es: 'PastePipe'
+      "id": "pastepipe",
+      "path": "pastepipe/",
+      "icon": "pastepipe/assets/icon.png",
+      "color": "#06b6d4",
+      "onColor": "#04242d",
+      "colorLight": "#0e7490",
+      "platform": "macOS",
+      "category": "system",
+      "names": {
+        "zh-Hans": "PastePipe",
+        "zh-Hant": "PastePipe",
+        "en": "PastePipe",
+        "ja": "PastePipe",
+        "ko": "PastePipe",
+        "de": "PastePipe",
+        "fr": "PastePipe",
+        "es": "PastePipe"
       },
-      taglines: {
-        'zh-Hans': '剪贴板历史、文本清洗与屏幕识字。',
-        'zh-Hant': '剪貼板歷史、文字清洗與螢幕辨識。',
-        en: 'Clipboard history, text pipe, and on-device OCR.',
-        ja: 'クリップボード履歴、テキスト整形、そして OCR。',
-        ko: '클립보드 기록, 텍스트 파이프라인 및 화면 OCR.',
-        de: 'Zwischenablage-Verlauf, Text-Pipes und On-Device-OCR.',
-        fr: 'Historique du presse-papiers, filtres de texte et OCR.',
-        es: 'Historial del portapapeles, filtros de texto y OCR.'
+      "taglines": {
+        "zh-Hans": "剪贴板历史、文本工作流与离线 OCR。",
+        "zh-Hant": "剪貼簿歷史、文字工作流程與離線 OCR。",
+        "en": "Clipboard history, text workflows, and offline OCR.",
+        "ja": "クリップボード履歴、テキストワークフロー、オフライン OCR。",
+        "ko": "클립보드 기록, 텍스트 워크플로 및 오프라인 OCR.",
+        "de": "Zwischenablage-Verlauf, Text-Workflows und Offline-OCR.",
+        "fr": "Historique du presse-papiers, flux de texte et OCR hors ligne.",
+        "es": "Historial del portapapeles, flujos de texto y OCR sin conexión."
       },
-      descriptions: {
-        'zh-Hans': '按 ⌘⇧V 随处调出剪贴板，按 Tab 清洗转换杂乱文本，框选屏幕直接识字。全程本地处理，保护隐私。',
-        'zh-Hant': '按 ⌘⇧V 隨處叫出剪貼板，按 Tab 清洗轉換雜亂文字，框選螢幕直接辨識。全程本機處理，保護隱私。',
-        en: 'Press ⌘⇧V for clipboard history, Tab to transform messy text, and ⌘⇧2 for on-device screen OCR. Local-first and private by design.',
-        ja: '⌘⇧V で履歴を呼び出し、Tab でテキストを整形、⌘⇧2 で画面上の文字を直接認識。安心のローカル処理。',
-        ko: '⌘⇧V로 클립보드 기록을 열고, Tab으로 텍스트를 정리하며, ⌘⇧2로 화면을 인식합니다. 안전한 로컬 처리.',
-        de: '⌘⇧V für die Zwischenablage, Tab zum Bereinigen von Text und ⌘⇧2 für Bildschirm-OCR. Vollständig lokal und sicher.',
-        fr: '⌘⇧V pour l’historique, Tab pour transformer le texte et ⌘⇧2 pour l’OCR d’écran. Traitement local et respect de la vie privée.',
-        es: '⌘⇧V para el historial, Tab para transformar texto y ⌘⇧2 para OCR en pantalla. Procesamiento local y privado.'
+      "descriptions": {
+        "zh-Hans": "⌘⇧V 找回剪贴内容，Tab 运行文本管道与工作流，⌘⇧2 框选屏幕识字。默认保存在 Mac，可选 iCloud 同步。",
+        "zh-Hant": "⌘⇧V 找回剪貼簿內容，Tab 執行文字管道與工作流程，⌘⇧2 框選螢幕辨識。預設保存在 Mac，可選 iCloud 同步。",
+        "en": "Find copied items with ⌘⇧V, run text pipes and workflows with Tab, and read a screen area with ⌘⇧2. Local by default, with optional iCloud sync.",
+        "ja": "⌘⇧V でコピー履歴、Tab でテキスト処理やワークフロー、⌘⇧2 で画面 OCR。データは Mac に保存され、iCloud 同期は任意です。",
+        "ko": "⌘⇧V로 복사 기록을 찾고, Tab으로 텍스트 파이프와 워크플로를 실행하며, ⌘⇧2로 화면을 읽습니다. 기본은 로컬 저장, iCloud 동기화는 선택 사항입니다.",
+        "de": "Finde Kopien mit ⌘⇧V, starte Text-Pipes und Workflows mit Tab und lies Bildschirmausschnitte mit ⌘⇧2. Lokal als Standard, iCloud-Sync optional.",
+        "fr": "Retrouvez vos copies avec ⌘⇧V, lancez des Pipes et flux avec Tab, et lisez une zone avec ⌘⇧2. Local par défaut, synchro iCloud facultative.",
+        "es": "Busca copias con ⌘⇧V, ejecuta Pipes y flujos con Tab y lee una zona con ⌘⇧2. Local por defecto, sincronización con iCloud opcional."
       },
-      chips: {
-        'zh-Hans': ['剪贴板历史', 'Tab 文本管道', '端侧屏幕 OCR'],
-        'zh-Hant': ['剪貼板歷史', 'Tab 文字管道', '端側螢幕 OCR'],
-        en: ['Clipboard History', 'Tab Text Pipes', 'On-Device OCR'],
-        ja: ['クリップボード履歴', 'Tab テキスト整形', '端末内画面 OCR'],
-        ko: ['클립보드 기록', 'Tab 텍스트 파이프', '기기 내 화면 OCR'],
-        de: ['Zwischenablage-Verlauf', 'Tab-Text-Pipes', 'Lokales Bildschirm-OCR'],
-        fr: ['Historique presse-papiers', 'Filtres de texte Tab', 'OCR d’écran local'],
-        es: ['Historial de portapapeles', 'Filtros de texto Tab', 'OCR local en pantalla']
+      "chips": {
+        "zh-Hans": [
+          "历史与队列",
+          "32 种文本管道",
+          "离线屏幕 OCR"
+        ],
+        "zh-Hant": [
+          "歷史與佇列",
+          "32 種文字管道",
+          "離線螢幕 OCR"
+        ],
+        "en": [
+          "History & Queue",
+          "32 Text Pipes",
+          "Offline Screen OCR"
+        ],
+        "ja": [
+          "履歴とキュー",
+          "32 種の Text Pipes",
+          "オフライン画面 OCR"
+        ],
+        "ko": [
+          "기록 및 대기열",
+          "32개 텍스트 파이프",
+          "오프라인 화면 OCR"
+        ],
+        "de": [
+          "Verlauf & Queue",
+          "32 Text-Pipes",
+          "Offline-Bildschirm-OCR"
+        ],
+        "fr": [
+          "Historique et file",
+          "32 Pipes de texte",
+          "OCR d’écran hors ligne"
+        ],
+        "es": [
+          "Historial y cola",
+          "32 Pipes de texto",
+          "OCR de pantalla sin conexión"
+        ]
       }
     },
     {

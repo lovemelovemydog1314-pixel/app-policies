@@ -909,97 +909,444 @@
         ['免费版与 Pro 的边界是什么？无硬件怎么体验？','无首屏强制付费墙。基础 BLE 扫描、GATT 读写、CSV 导出、局域网扫描、Ping、DNS、测速、只读 SNMP、1 个摄像头及 60 秒 RTSP 预览均可免费使用；内置 BLE 虚拟演示传感器方便在无实体硬件时体验调试流程。Pro 解锁条件宏、三端代码生成、无限 RTSP 预览与本地录像、四路看板、画中画及 iCloud 机位同步。']
       ]
     },
-    'pastepipe': {
-      name: 'PastePipe',
-      tagline: {
-        'zh-Hans': '剪贴板历史、文本清洗与屏幕识字。',
-        'zh-Hant': '剪貼板歷史、文字清洗與螢幕辨識。',
-        en: 'Clipboard history, text pipe, and on-device OCR.',
-        ja: 'クリップボード履歴、テキスト整形、そして OCR。',
-        ko: '클립보드 기록, 텍스트 파이프라인 및 화면 OCR.',
-        de: 'Zwischenablage-Verlauf, Text-Pipes und On-Device-OCR.',
-        fr: 'Historique du presse-papiers, filtres de texte et OCR.',
-        es: 'Historial del portapapeles, filtros de texto y OCR.'
+    "pastepipe": {
+      "name": "PastePipe",
+      "platform": "macOS",
+      "hidePrivacyCalloutLabel": true,
+      "platformTag": {
+        "zh-Hans": "macOS 13+",
+        "zh-Hant": "macOS 13+",
+        "en": "macOS 13+",
+        "ja": "macOS 13+",
+        "ko": "macOS 13+",
+        "de": "macOS 13+",
+        "fr": "macOS 13+",
+        "es": "macOS 13+"
       },
-      description: {
-        'zh-Hans': '按 ⌘⇧V 随处调出剪贴板，按 Tab 清洗转换杂乱文本，框选屏幕直接识字。全程本地处理，保护隐私。',
-        'zh-Hant': '按 ⌘⇧V 隨處叫出剪貼板，按 Tab 清洗轉換雜亂文字，框選螢幕直接辨識。全程本機處理，保護隱私。',
-        en: 'Press ⌘⇧V for clipboard history, Tab to transform messy text, and ⌘⇧2 for on-device screen OCR. Local-first and private by design.',
-        ja: '⌘⇧V で履歴を呼び出し、Tab でテキストを整形、⌘⇧2 で画面上の文字を直接認識。安心のローカル処理。',
-        ko: '⌘⇧V로 클립보드 기록을 열고, Tab으로 텍스트를 정리하며, ⌘⇧2로 화면을 인식합니다. 안전한 로컬 처리.',
-        de: '⌘⇧V für die Zwischenablage, Tab zum Bereinigen von Text und ⌘⇧2 für Bildschirm-OCR. Vollständig lokal und sicher.',
-        fr: '⌘⇧V pour l’historique, Tab pour transformer le texte et ⌘⇧2 pour l’OCR d’écran. Traitement local et respect de la vie privée.',
-        es: '⌘⇧V para el historial, Tab para transformar texto y ⌘⇧2 para OCR en pantalla. Procesamiento local y privado.'
+      "tagline": {
+        "zh-Hans": "剪贴板历史、文本工作流与离线 OCR。",
+        "zh-Hant": "剪貼簿歷史、文字工作流程與離線 OCR。",
+        "en": "Clipboard history, text workflows, and offline OCR.",
+        "ja": "クリップボード履歴、テキストワークフロー、オフライン OCR。",
+        "ko": "클립보드 기록, 텍스트 워크플로 및 오프라인 OCR.",
+        "de": "Zwischenablage-Verlauf, Text-Workflows und Offline-OCR.",
+        "fr": "Historique du presse-papiers, flux de texte et OCR hors ligne.",
+        "es": "Historial del portapapeles, flujos de texto y OCR sin conexión."
       },
-      features: [
-        ['剪贴板历史与搜索', 'Clipboard history & search', 'Historique et recherche', 'Verlauf & Suche', 'Historial y búsqueda', '클립보드 기록 및 검색', 'クリップボード履歴・検索', '剪貼板歷史與搜尋'],
-        ['32 种文本清洗管道', '32 Built-in text pipes', '32 filtres de texte', '32 Text-Pipes', '32 filtros de texto', '32가지 텍스트 파이프라인', '32種類のテキスト整形パイプ', '32 種文字清洗管道'],
-        ['端侧屏幕与图片 OCR', 'On-device screen & image OCR', 'OCR d’écran et d’images local', 'Lokales Bildschirm- & Bild-OCR', 'OCR local de pantalla e imágenes', '기기 내 화면 및 이미지 OCR', '端末内画面・画像 OCR', '端側螢幕與圖片 OCR'],
-        ['钥匙串加密与私密同步', 'Keychain encryption & private sync', 'Chiffrement Trousseau et sync privée', 'Keychain-Verschlüsselung & privater Sync', 'Cifrado Llavero y sincronización privada', '키체인 암호화 및 비공개 동기화', 'Keychain 暗号化・非公開同期', '鑰匙圈加密與私密同步']
+      "description": {
+        "zh-Hans": "按 ⌘⇧V 找回复制内容，用 Tab 清洗文本或运行工作流；按 ⌘⇧2 框选屏幕识字。数据默认保存在 Mac，可选开启 iCloud 同步。",
+        "zh-Hant": "按 ⌘⇧V 找回複製內容，用 Tab 清理文字或執行工作流程；按 ⌘⇧2 框選螢幕辨識文字。資料預設保存在 Mac，可選擇開啟 iCloud 同步。",
+        "en": "Press ⌘⇧V to find copied items, use Tab to clean text or run workflows, and ⌘⇧2 to read a selected screen area. Data stays on your Mac by default; iCloud sync is optional.",
+        "ja": "⌘⇧V でコピー履歴を呼び出し、Tab でテキストを整形またはワークフローを実行。⌘⇧2 で画面の選択範囲を読み取ります。データは初期設定で Mac に保存され、iCloud 同期は任意です。",
+        "ko": "⌘⇧V로 복사한 항목을 찾고, Tab으로 텍스트를 정리하거나 워크플로를 실행하며, ⌘⇧2로 화면 영역을 읽습니다. 데이터는 기본적으로 Mac에 저장되고 iCloud 동기화는 선택 사항입니다.",
+        "de": "Mit ⌘⇧V findest du kopierte Inhalte, mit Tab bereinigst du Text oder startest Workflows und mit ⌘⇧2 liest du einen ausgewählten Bildschirmausschnitt. Daten bleiben standardmäßig auf deinem Mac; iCloud-Sync ist optional.",
+        "fr": "Retrouvez vos copies avec ⌘⇧V, nettoyez le texte ou lancez un flux avec Tab, et lisez une zone d’écran avec ⌘⇧2. Les données restent sur votre Mac par défaut ; la synchro iCloud est facultative.",
+        "es": "Busca lo que copiaste con ⌘⇧V, limpia texto o ejecuta flujos con Tab y lee una zona de la pantalla con ⌘⇧2. Los datos se guardan en tu Mac por defecto; la sincronización con iCloud es opcional."
+      },
+      "features": [
+        [
+          "历史、搜索与顺序粘贴",
+          "History, search & paste queue",
+          "Historie, Suche & Einfügequeue",
+          "Historique, recherche et file de collage",
+          "Historial, búsqueda y cola de pegado",
+          "기록, 검색 및 순차 붙여넣기",
+          "履歴・検索・順番ペースト",
+          "歷史、搜尋與順序貼上"
+        ],
+        [
+          "片段、32 种管道与自定义工作流",
+          "Snippets, 32 pipes & workflows",
+          "Snippets, 32 Pipes & Workflows",
+          "Snippets, 32 filtres et flux",
+          "Fragmentos, 32 filtros y flujos",
+          "스니펫, 32개 파이프 및 워크플로",
+          "スニペット・32 種の Pipes・ワークフロー",
+          "片段、32 種管道與自訂工作流程"
+        ],
+        [
+          "本机屏幕与图片 OCR",
+          "On-device screen & image OCR",
+          "Lokales Bildschirm- & Bild-OCR",
+          "OCR local d’écran et d’images",
+          "OCR local de pantalla e imágenes",
+          "기기 내 화면 및 이미지 OCR",
+          "端末内画面・画像 OCR",
+          "本機螢幕與圖片 OCR"
+        ],
+        [
+          "本地加密与可选 iCloud 同步",
+          "Local encryption & optional iCloud sync",
+          "Lokale Verschlüsselung & optionaler iCloud-Sync",
+          "Chiffrement local et synchro iCloud facultative",
+          "Cifrado local y sincronización opcional con iCloud",
+          "로컬 암호화 및 선택적 iCloud 동기화",
+          "ローカル暗号化・任意の iCloud 同期",
+          "本機加密與可選 iCloud 同步"
+        ]
       ],
-      featuresDetail: [
+      "featuresDetail": [
         {
-          title: { 'zh-Hans': '剪贴板历史与极速搜索', 'zh-Hant': '剪貼板歷史與極速搜尋', en: 'Clipboard History & Instant Search', ja: 'クリップボード履歴と即時検索', ko: '클립보드 기록 및 즉시 검색', de: 'Zwischenablage-Verlauf & Sofortsuche', fr: 'Historique et recherche instantanée', es: 'Historial y búsqueda instantánea' },
-          desc: { 'zh-Hans': '按 ⌘⇧V 面板立即浮现于光标旁，支持按类型、来源筛选、标签分类与常用置顶。', 'zh-Hant': '按 ⌘⇧V 面板立即浮現於游標旁，支援按類型、來源篩選、標籤分類與常用置頂。', en: 'Press ⌘⇧V to pop up history at cursor. Filter by type or app, organize with tags, and pin essentials.', ja: '⌘⇧V でカーソル横に履歴を表示。種類やアプリ別フィルタ、タグ分類、固定表示に対応。', ko: '⌘⇧V로 커서 옆에 기록 패널을 표시합니다. 유형 및 앱별 필터링, 태그 분류, 고정 기능을 지원합니다.', de: '⌘⇧V öffnet den Verlauf am Zeiger. Filtere nach Typ/App, nutze Tags und hefte Wichtiges an.', fr: '⌘⇧V ouvre l’historique près du curseur. Filtrez par type/app, classez par tags et épinglez.', es: '⌘⇧V abre el historial junto al cursor. Filtra por tipo o app, organiza con etiquetas y fija elementos.' }
+          "title": {
+            "zh-Hans": "剪贴板历史与顺序粘贴",
+            "zh-Hant": "剪貼簿歷史與順序貼上",
+            "en": "Clipboard history & paste queue",
+            "ja": "クリップボード履歴と順番ペースト",
+            "ko": "클립보드 기록 및 순차 붙여넣기",
+            "de": "Zwischenablage-Verlauf & Einfügequeue",
+            "fr": "Historique et file de collage",
+            "es": "Historial y cola de pegado"
+          },
+          "desc": {
+            "zh-Hans": "按类型、来源应用或标签搜索和整理文本、富文本、图像、颜色与文件引用；将多项加入队列，按顺序逐个粘贴。",
+            "zh-Hant": "依類型、來源 App 或標籤搜尋與整理文字、格式化文字、影像、色彩及檔案參照；將多個項目加入佇列後依序貼上。",
+            "en": "Search and organize text, rich text, images, colors, and file references by type, source app, or tag. Queue several items and paste them in order.",
+            "ja": "種類、アプリ、タグでテキスト・リッチテキスト・画像・カラー・ファイル参照を検索・整理。複数の項目をキューに入れて順番にペーストできます。",
+            "ko": "유형, 앱, 태그별로 텍스트, 서식 있는 텍스트, 이미지, 색상, 파일 참조를 검색하고 정리합니다. 여러 항목을 대기열에 넣어 순서대로 붙여넣을 수 있습니다.",
+            "de": "Durchsuche und ordne Text, Rich Text, Bilder, Farben und Dateiverweise nach Typ, App oder Tag. Stelle mehrere Einträge in eine Queue und füge sie nacheinander ein.",
+            "fr": "Recherchez et classez textes, textes enrichis, images, couleurs et références de fichiers par type, app ou tag. Mettez plusieurs éléments en file pour les coller dans l’ordre.",
+            "es": "Busca y organiza texto, texto enriquecido, imágenes, colores y referencias de archivos por tipo, app o etiqueta. Pon varios elementos en cola y pégalos en orden."
+          }
         },
         {
-          title: { 'zh-Hans': '按 Tab 清洗与转换文本', 'zh-Hant': '按 Tab 清洗與轉換文字', en: 'Tab to Transform & Clean Text', ja: 'Tab でテキスト整形と変換', ko: 'Tab 키로 텍스트 정리 및 변환', de: 'Tab zum Bereinigen und Transformieren', fr: 'Tab pour nettoyer et transformer', es: 'Tab para limpiar y transformar texto' },
-          desc: { 'zh-Hans': '一键去除格式、格式化 JSON、Base64 / URL 编解码、命名风格互转与多步骤自定义工作流。', 'zh-Hant': '一鍵去除格式、格式化 JSON、Base64 / URL 編解碼、命名風格互轉與多步驟自訂工作流。', en: 'Strip formatting, format JSON, encode/decode Base64 & URLs, convert casing, or chain custom workflows.', ja: '書式なし化、JSON 整形、Base64/URL 変換、命名規則変更、複数ステップの自作ワークフローに対応。', ko: '서식 제거, JSON 정리, Base64/URL 인코딩, 대소문자 표기법 변환 및 다단계 맞춤 워크플로를 지원합니다.', de: 'Formatierung entfernen, JSON formatieren, Base64/URL konvertieren, Casing anpassen und Workflows anlegen.', fr: 'Texte brut, formatage JSON, encodage Base64/URL, casse variable et chaînage de flux personnalisés.', es: 'Quita formatos, limpia JSON, codifica Base64/URL, cambia estilos de texto y crea flujos de trabajo.' }
+          "title": {
+            "zh-Hans": "片段、文本管道与工作流",
+            "zh-Hant": "片段、文字管道與工作流程",
+            "en": "Snippets, text pipes & workflows",
+            "ja": "スニペット・テキスト Pipes・ワークフロー",
+            "ko": "스니펫, 텍스트 파이프 및 워크플로",
+            "de": "Snippets, Text-Pipes & Workflows",
+            "fr": "Snippets, Pipes et flux de texte",
+            "es": "Fragmentos, Pipes y flujos de texto"
+          },
+          "desc": {
+            "zh-Hans": "用 32 种内置管道清理和转换文本，保存带日期、时间、剪贴板或输入字段的片段，并把最多 20 个步骤串成自定义工作流。",
+            "zh-Hant": "用 32 種內建管道清理與轉換文字，儲存可插入日期、時間、剪貼簿內容或輸入欄位的片段，並將最多 20 個步驟串成自訂工作流程。",
+            "en": "Clean and transform text with 32 built-in pipes. Save snippets with date, time, clipboard, or input fields, and combine up to 20 steps in a custom workflow.",
+            "ja": "32 種類の内蔵 Pipes でテキストを整形・変換。日付・時刻・クリップボード・入力欄を使うスニペットを保存し、最大 20 ステップのワークフローを作成できます。",
+            "ko": "32가지 기본 파이프로 텍스트를 정리하고 변환합니다. 날짜, 시간, 클립보드 또는 입력 필드를 사용하는 스니펫을 저장하고 최대 20단계 맞춤 워크플로를 만들 수 있습니다.",
+            "de": "Bereinige und transformiere Text mit 32 integrierten Pipes. Speichere Snippets mit Datum, Uhrzeit, Zwischenablage oder Eingabefeldern und verbinde bis zu 20 Schritte in einem Workflow.",
+            "fr": "Nettoyez et transformez le texte avec 32 Pipes intégrés. Créez des snippets avec date, heure, presse-papiers ou champs de saisie, et assemblez jusqu’à 20 étapes.",
+            "es": "Limpia y transforma texto con 32 Pipes integrados. Guarda fragmentos con fecha, hora, portapapeles o campos de entrada y combina hasta 20 pasos en un flujo."
+          }
         },
         {
-          title: { 'zh-Hans': '端侧屏幕框选与图片 OCR', 'zh-Hant': '端側螢幕框選與圖片 OCR', en: 'On-Device Screen & Image OCR', ja: '完全ローカルの画面・画像 OCR', ko: '기기 내 화면 영역 및 이미지 OCR', de: 'Lokales Bildschirm- & Bild-OCR', fr: 'OCR local pour capture d’écran et images', es: 'OCR local de pantalla e imágenes' },
-          desc: { 'zh-Hans': '按 ⌘⇧2 框选屏幕任意区域，由 Apple Vision 在本机秒级识别文字与二维码，不经云端。', 'zh-Hant': '按 ⌘⇧2 框選螢幕任意區域，由 Apple Vision 在本機秒級辨識文字與二維碼，不經雲端。', en: 'Press ⌘⇧2 to capture any screen region. Apple Vision extracts text and QR codes locally in seconds.', ja: '⌘⇧2 で画面を範囲選択。Apple Vision が文字や QR コードを端末内で瞬時に読み取ります。', ko: '⌘⇧2로 화면을 선택하면 Apple Vision이 텍스트와 QR 코드를 기기 내에서 즉시 인식합니다.', de: '⌘⇧2 erfasst jeden Bildschirmbereich. Apple Vision erkennt Text und QR-Codes lokal in Sekunden.', fr: '⌘⇧2 pour capturer une zone. Apple Vision extrait textes et codes QR en local en quelques secondes.', es: '⌘⇧2 para capturar cualquier área. Apple Vision reconoce texto y códigos QR localmente al instante.' }
+          "title": {
+            "zh-Hans": "屏幕框选与图片 OCR",
+            "zh-Hant": "螢幕框選與圖片 OCR",
+            "en": "Screen selection & image OCR",
+            "ja": "画面選択と画像 OCR",
+            "ko": "화면 선택 및 이미지 OCR",
+            "de": "Bildschirmauswahl & Bild-OCR",
+            "fr": "Sélection d’écran et OCR d’image",
+            "es": "Selección de pantalla y OCR de imágenes"
+          },
+          "desc": {
+            "zh-Hans": "按 ⌘⇧2 框选屏幕区域，使用 Apple Vision 在本机识别文字和二维码。自动识别新复制图片的 OCR 默认关闭，可在设置中开启。",
+            "zh-Hant": "按 ⌘⇧2 框選螢幕區域，使用 Apple Vision 在本機辨識文字與 QR Code。自動辨識新複製影像的 OCR 預設關閉，可在設定中開啟。",
+            "en": "Select a screen area with ⌘⇧2 and recognize text and QR codes locally with Apple Vision. Automatic OCR for newly copied images is off by default and can be enabled in Settings.",
+            "ja": "⌘⇧2 で画面の範囲を選び、Apple Vision でテキストや QR コードをローカル認識します。新しくコピーした画像の自動 OCR は初期設定でオフです。",
+            "ko": "⌘⇧2로 화면 영역을 선택하고 Apple Vision으로 텍스트와 QR 코드를 로컬에서 인식합니다. 새로 복사한 이미지의 자동 OCR은 기본적으로 꺼져 있으며 설정에서 켤 수 있습니다.",
+            "de": "Wähle mit ⌘⇧2 einen Bildschirmausschnitt aus; Apple Vision erkennt Text und QR-Codes lokal. Die automatische OCR neuer kopierter Bilder ist standardmäßig ausgeschaltet.",
+            "fr": "Sélectionnez une zone avec ⌘⇧2 ; Apple Vision reconnaît localement le texte et les QR codes. L’OCR automatique des nouvelles images copiées est désactivé par défaut.",
+            "es": "Selecciona una zona con ⌘⇧2; Apple Vision reconoce texto y códigos QR localmente. El OCR automático de imágenes nuevas está desactivado por defecto."
+          }
         },
         {
-          title: { 'zh-Hans': '隐私默认：钥匙串加密与机密过滤', 'zh-Hant': '隱私預設：鑰匙圈加密與機密過濾', en: 'Private by Default: Keychain & Secrets Filter', ja: '安心のプライバシー：Keychain 暗号化・機密保護', ko: '기본적인 개인정보 보호: 키체인 암호화 및 비밀정보 필터', de: 'Privat per Standard: Keychain & Passwortfilter', fr: 'Confidentialité par défaut : Trousseau & filtre de secrets', es: 'Privacidad por defecto: Llavero y filtro de claves' },
-          desc: { 'zh-Hans': '本地 AES-GCM 加密，自动跳过密码管理器复制内容，可选私人 iCloud 同步由你全权掌控。', 'zh-Hant': '本機 AES-GCM 加密，自動略過密碼管理器複製內容，可選私人 iCloud 同步由你全權掌控。', en: 'Encrypted with AES-GCM via Keychain, auto-ignores password managers, and optional private iCloud sync.', ja: 'Keychain 鍵による AES-GCM 暗号化。パスワード管理アプリを自動除外、任意同期も完全管理可能。', ko: '키체인 키로 AES-GCM 암호화되며, 비밀번호 관리자를 자동 제외하고 비공개 iCloud 동기화를 제어합니다.', de: 'AES-GCM-Verschlüsselung im Keychain, automatisches Ignorieren von Passwort-Managern und optionaler Sync.', fr: 'Chiffrement AES-GCM via le Trousseau, exclusion des gestionnaires de mots de passe et sync iCloud optionnelle.', es: 'Cifrado AES-GCM con el Llavero, omite gestores de contraseñas y permite sincronización opcional con iCloud.' }
+          "title": {
+            "zh-Hans": "本地数据控制与可选同步",
+            "zh-Hant": "本機資料控制與可選同步",
+            "en": "Local data controls & optional sync",
+            "ja": "ローカルデータの管理と任意の同期",
+            "ko": "로컬 데이터 관리 및 선택적 동기화",
+            "de": "Lokale Datenkontrolle & optionaler Sync",
+            "fr": "Contrôle local des données et synchro facultative",
+            "es": "Control local de datos y sincronización opcional"
+          },
+          "desc": {
+            "zh-Hans": "本地内容使用 AES-GCM 加密，密钥由 macOS 钥匙串保管。Pro 用户可在 macOS 14+ 主动开启 iCloud 同步；它只同步符合条件的文本历史与片段。",
+            "zh-Hant": "本機內容使用 AES-GCM 加密，金鑰由 macOS 鑰匙圈保管。Pro 使用者可在 macOS 14+ 主動開啟 iCloud 同步；同步範圍僅限符合條件的文字歷史與片段。",
+            "en": "Local content is encrypted with AES-GCM using a key held in macOS Keychain. Pro users can enable iCloud sync on macOS 14 or later; it syncs only eligible text history and snippets.",
+            "ja": "ローカルデータは macOS Keychain の鍵で AES-GCM 暗号化されます。Pro ユーザーは macOS 14 以降で iCloud 同期を有効にできます。対象は条件を満たすテキスト履歴とスニペットのみです。",
+            "ko": "로컬 콘텐츠는 macOS 키체인에 보관된 키로 AES-GCM 암호화됩니다. Pro 사용자는 macOS 14 이상에서 iCloud 동기화를 켤 수 있으며, 조건에 맞는 텍스트 기록과 스니펫만 동기화됩니다.",
+            "de": "Lokale Inhalte werden mit AES-GCM und einem Schlüssel im macOS Keychain verschlüsselt. Pro-Nutzer können iCloud-Sync ab macOS 14 aktivieren; synchronisiert werden nur geeignete Textverläufe und Snippets.",
+            "fr": "Les données locales sont chiffrées en AES-GCM avec une clé du Trousseau macOS. Les utilisateurs Pro peuvent activer iCloud dès macOS 14 ; seuls les textes admissibles et les snippets sont synchronisés.",
+            "es": "El contenido local se cifra con AES-GCM mediante una clave del Llavero de macOS. Los usuarios Pro pueden activar iCloud en macOS 14 o posterior; solo se sincronizan el historial de texto y los fragmentos aptos."
+          }
         }
       ],
-      factStrip: {
-        'zh-Hans': ['100% 本地运算', '无分析与广告', '密码管理器自动过滤'],
-        'zh-Hant': ['100% 本地運算', '無分析與廣告', '密碼管理器自動過濾'],
-        en: ['100% On-Device', 'No Analytics or Ads', 'Password Managers Ignored'],
-        ja: ['100% ローカル処理', '分析・広告なし', 'パスワード管理アプリ自動除外'],
-        ko: ['100% 기기 내 처리', '분석 및 광고 없음', '비밀번호 관리자 자동 제외'],
-        de: ['100% lokal verarbeitet', 'Keine Analyse/Werbung', 'Passwort-Manager ignoriert'],
-        fr: ['100% traitement local', 'Sans analyse ni pub', 'Exclusion gestionnaires mdp'],
-        es: ['100% procesamiento local', 'Sin análisis ni anuncios', 'Gestores de claves ignorados']
-      },
-      privacySummary: {
-        'zh-Hans': 'PastePipe 默认纯本地离线运行。历史记录、工作流与文本均使用 macOS 钥匙串密钥在本地加密存储；不设云端账户，不收集任何使用分析。可选的 iCloud 同步仅在你主动开启后使用个人私有数据库。',
-        'zh-Hant': 'PastePipe 預設純本機離線執行。歷史紀錄、工作流與文字均使用 macOS 鑰匙圈金鑰在本機加密儲存；不設雲端帳戶，不收集任何使用分析。可選的 iCloud 同步僅在你主動開啟後使用個人私有資料庫。',
-        en: 'PastePipe runs strictly on-device by default. History, snippets, and workflows are encrypted locally with a key held in macOS Keychain. No account, no analytics. Optional iCloud sync uses your private database only when explicitly enabled.',
-        ja: 'PastePipe は初期状態で完全に端末内ローカルで動作します。履歴やワークフローは macOS Keychain の鍵で暗号化保存されます。アカウントや解析機能はありません。任意の iCloud 同期は明示的に有効にした場合のみ動作します。',
-        ko: 'PastePipe는 기본적으로 기기 로컬에서 안전하게 실행됩니다. 기록, 스니펫 및 워크플로는 macOS 키체인의 키로 로컬 암호화됩니다. 계정이나 분석이 없습니다. 선택적 iCloud 동기화는 켰을 때만 개인 데이터베이스를 사용합니다.',
-        de: 'PastePipe arbeitet standardmäßig vollständig lokal auf deinem Mac. Verlauf, Snippets und Workflows werden mit einem Schlüssel im macOS Keychain verschlüsselt. Kein Konto, keine Analyse. Optionaler iCloud-Sync nutzt nur deine private Datenbank.',
-        fr: 'PastePipe fonctionne entièrement en local par défaut. L’historique, les snippets et les flux sont chiffrés localement avec une clé stockée dans le Trousseau macOS. Aucun compte ni suivi. La synchronisation iCloud optionnelle reste privée.',
-        es: 'PastePipe opera estrictamente de manera local por defecto. El historial, fragmentos y flujos se cifran con una clave guardada en el Llavero de macOS. Sin cuentas ni análisis. La sincronización opcional con iCloud es completamente privada.'
-      },
-      customFaq: {
-        'zh-Hans': [
-          { q: 'PastePipe 会记录或上传我的密码吗？', a: '不会。PastePipe 开箱即默认忽略 1Password、Bitwarden、KeePassXC、Apple 钥匙串等常见密码管理器复制的内容，同时具备端侧机密探测器自动拦截疑似 API Key、Token 和密码。所有数据只在本地或你个人的私有 iCloud 中存在，绝不上传到开发者服务器。' },
-          { q: '屏幕识字（OCR）需要联网吗？', a: '完全不需要。PastePipe 使用 Apple Vision 框架完全在 Mac 本地芯片上执行图像识别，离线状态下同样毫秒级返回识别结果。' },
-          { q: '直接粘贴功能为什么需要辅助功能权限？', a: '在选定历史项后直接自动粘贴到前台应用是可选功能，需要 macOS 辅助功能（Accessibility）权限来模拟按键。如果未授予权限，PastePipe 依然可以完整工作（回车复制到剪贴板，由你手动 ⌘V 粘贴），核心功能不受任何限制。' },
-          { q: '如何彻底清除所有历史和数据？', a: '在设置中你可以一键清空全部历史记录、标签和工作流。直接删除应用及其容器目录也会彻底销毁所有本地加密数据。若开启了 iCloud 同步，在应用内清空本地项目也会同步删除个人私有 iCloud 中的对应副本。' }
+      "factStrip": {
+        "zh-Hans": [
+          "⌘⇧V 剪贴板历史",
+          "⌘⇧2 离线 OCR",
+          "默认本地，可选 iCloud"
         ],
-        'zh-Hant': [
-          { q: 'PastePipe 會記錄或上傳我的密碼嗎？', a: '不會。PastePipe 預設略過 1Password、Bitwarden、KeePassXC、Apple 鑰匙圈等常見密碼管理器複製的內容，並具備端側機密偵測器自動攔截疑似 API Key、Token 與密碼。所有資料僅在本機或你的個人私有 iCloud，絕不上傳至開發者伺服器。' },
-          { q: '螢幕辨識（OCR）需要連網嗎？', a: '完全不需要。PastePipe 使用 Apple Vision 框架完全在 Mac 本地晶片上執行圖像辨識，離線狀態下一樣毫秒級返回辨識結果。' },
-          { q: '直接貼上功能為什麼需要輔助使用權限？', a: '在選定歷史項目後直接自動貼上至前景 App 為可選功能，需要 macOS 輔助使用（Accessibility）權限來模擬按鍵。若未授予權限，PastePipe 依然能完整運作（按 Enter 複製至剪貼板，手動 ⌘V 貼上），核心功能不受限制。' },
-          { q: '如何徹底清除所有歷史與資料？', a: '在設定中你可一鍵清除全部歷史紀錄、標籤與工作流。直接移除 App 及其容器目錄也會徹底銷毀所有本機加密資料。若開啟了 iCloud 同步，在 App 內清空本機項目也會同步刪除個人私有 iCloud 中的對應副本。' }
+        "zh-Hant": [
+          "⌘⇧V 剪貼簿歷史",
+          "⌘⇧2 離線 OCR",
+          "預設本機，可選 iCloud"
         ],
-        en: [
-          { q: 'Does PastePipe record or upload passwords?', a: 'No. PastePipe ignores password managers such as 1Password, Bitwarden, KeePassXC, and Apple Keychain out of the box. It also includes an on-device secrets filter to skip likely API keys and tokens. Content never touches a developer server.' },
-          { q: 'Does Screen OCR require an internet connection?', a: 'Not at all. OCR uses Apple Vision to recognize text entirely on-device, functioning with instant speed even completely offline.' },
-          { q: 'Why does direct paste ask for Accessibility permission?', a: 'Directly pasting into the active app upon selecting a clip is an optional convenience that requires macOS Accessibility permission to simulate keystrokes. Without it, pressing Return copies the text to the clipboard so you can paste manually with ⌘V.' },
-          { q: 'How do I permanently delete my data?', a: 'You can clear all clipboard history, tags, and workflows in Settings. Deleting the app container removes all local encrypted data. If iCloud sync was enabled, deleting clips locally synchronizes the deletion to your private iCloud database.' }
+        "en": [
+          "⌘⇧V Clipboard History",
+          "⌘⇧2 Offline OCR",
+          "Local by default · iCloud optional"
+        ],
+        "ja": [
+          "⌘⇧V 履歴",
+          "⌘⇧2 オフライン OCR",
+          "初期設定はローカル · 同期は任意"
+        ],
+        "ko": [
+          "⌘⇧V 클립보드 기록",
+          "⌘⇧2 오프라인 OCR",
+          "기본 로컬 · iCloud 선택"
+        ],
+        "de": [
+          "⌘⇧V Verlauf",
+          "⌘⇧2 Offline-OCR",
+          "Lokal als Standard · iCloud optional"
+        ],
+        "fr": [
+          "Historique ⌘⇧V",
+          "OCR hors ligne ⌘⇧2",
+          "Local par défaut · iCloud facultatif"
+        ],
+        "es": [
+          "Historial ⌘⇧V",
+          "OCR sin conexión ⌘⇧2",
+          "Local por defecto · iCloud opcional"
         ]
       },
-      faq: [
-        ['PastePipe 会记录或上传密码吗？', '不会。默认自动忽略主流密码管理器，且内置端侧过滤器拦截疑似敏感密钥。无自建服务器。'],
-        ['屏幕识字（OCR）需要联网吗？', '不需要。基于 Apple Vision 纯端侧计算，离线亦可秒级识别。'],
-        ['直接粘贴为什么需要辅助功能权限？', '直接粘贴到上一个应用需要辅助功能权限来模拟按键。未授权时仍可正常使用回车复制到剪贴板。']
-      ]
+      "privacySummary": {
+        "zh-Hans": "剪贴板内容默认保存在 Mac，并使用 AES-GCM 加密；应用不设开发者账户、分析或广告 SDK。Pro 可选开启 iCloud 同步，仅同步符合条件的文本历史和片段。",
+        "zh-Hant": "剪貼簿內容預設保存在 Mac，並使用 AES-GCM 加密；App 不設開發者帳戶、分析或廣告 SDK。Pro 可選擇開啟 iCloud 同步，僅同步符合條件的文字歷史與片段。",
+        "en": "Clipboard data stays on your Mac by default and is encrypted with AES-GCM. PastePipe has no developer account system, analytics, or advertising SDKs. Pro iCloud sync is optional and covers only eligible text history and snippets.",
+        "ja": "クリップボードデータは初期設定で Mac に保存され、AES-GCM で暗号化されます。開発者アカウント、解析、広告 SDK はありません。Pro の iCloud 同期は任意で、対象は条件を満たすテキスト履歴とスニペットのみです。",
+        "ko": "클립보드 데이터는 기본적으로 Mac에 저장되며 AES-GCM으로 암호화됩니다. 개발자 계정 시스템, 분석 및 광고 SDK는 없습니다. Pro iCloud 동기화는 선택 사항이며 조건에 맞는 텍스트 기록과 스니펫만 포함합니다.",
+        "de": "Zwischenablagedaten bleiben standardmäßig auf deinem Mac und werden mit AES-GCM verschlüsselt. Es gibt kein Entwicklerkonto, keine Analyse und keine Werbe-SDKs. Der optionale Pro-iCloud-Sync umfasst nur geeignete Textverläufe und Snippets.",
+        "fr": "Les données du presse-papiers restent sur votre Mac par défaut et sont chiffrées en AES-GCM. Aucun compte développeur, outil d’analyse ou SDK publicitaire. La synchro iCloud Pro est facultative et limitée aux textes admissibles et aux snippets.",
+        "es": "Los datos del portapapeles se guardan en tu Mac por defecto y se cifran con AES-GCM. No hay cuentas de desarrollador, analítica ni SDK publicitarios. La sincronización Pro con iCloud es opcional y solo incluye texto e historial aptos."
+      },
+      "privacyUpdated": {
+        "zh-Hans": "政策更新：2026 年 12 月 11 日",
+        "zh-Hant": "政策更新：2026 年 12 月 11 日",
+        "en": "Policy updated: December 11, 2026",
+        "ja": "ポリシー更新日：2026年12月11日",
+        "ko": "정책 업데이트: 2026년 12월 11일",
+        "de": "Aktualisiert: 11. Dezember 2026",
+        "fr": "Mise à jour : 11 décembre 2026",
+        "es": "Actualizado: 11 de diciembre de 2026"
+      },
+      "customFaq": {
+        "zh-Hans": [
+          {
+            "q": "PastePipe 会保存哪些剪贴板内容？",
+            "a": "当你复制内容时，PastePipe 可在本机记录文本、HTML/RTF、图像、颜色和文件引用，并附上来源应用与时间。你可以暂停捕获、设置记录数量与自动过期时间，也可以逐条删除或清空历史。"
+          },
+          {
+            "q": "iCloud 同步会上传全部历史吗？",
+            "a": "不会。同步默认关闭，需 Pro 和 macOS 14+，并由你主动开启。开启后，符合条件且不超过 700,000 字节的文本历史（可含 HTML 与标签）及片段通过 Apple CloudKit 保存到你的私有数据库。图片、RTF、文件引用、图片 OCR 文本、队列、列表和工作流留在本机。关闭同步后，已存在 iCloud 的副本会保留；同步开启时删除的项目会同步删除。"
+          },
+          {
+            "q": "屏幕和图片 OCR 如何工作？",
+            "a": "屏幕 OCR 只在你按 ⌘⇧2 并框选区域时运行，使用 Apple Vision 在本机识别；macOS 会在此时要求屏幕录制权限。它不会持续录屏。新复制图片的自动 OCR 默认关闭；开启后仅处理不超过 6 MB 的新图片。"
+          },
+          {
+            "q": "敏感内容过滤能保证不记录密码吗？",
+            "a": "过滤默认开启，会用本机规则检查新捕获文本，并可忽略 1Password、Bitwarden、Keychain Access 和 KeePassXC 等来源。规则可能漏过敏感内容，也可能误判普通文本；请勿把它当作密码管理器或安全审计的替代品。"
+          },
+          {
+            "q": "MCP 或快捷指令会把剪贴板发给 AI 吗？",
+            "a": "PastePipe 的 MCP 接口只读本机文本和 OCR 历史，不负责捕获或修改剪贴板。快捷指令也按需读取或处理文本。你请求的内容会提供给所连接的 AI App；PastePipe 会在本机尝试遮盖常见机密模式，但检测并非万无一失。请先查看该 AI App 的数据处理设置。"
+          },
+          {
+            "q": "导出的备份会加密吗？",
+            "a": "完整 JSON 归档是可读的明文格式，可能包含剪贴板内容、图像和工作流等资料。工作流包也以 JSON 保存工作流与片段模板。请只保存到受信任的位置，并在不再需要时删除。"
+          }
+        ],
+        "zh-Hant": [
+          {
+            "q": "PastePipe 會保存哪些剪貼簿內容？",
+            "a": "複製內容時，PastePipe 可在本機記錄文字、HTML/RTF、影像、色彩與檔案參照，並附上來源 App 與時間。你可以暫停擷取、設定記錄數量與自動到期時間，也可以逐筆刪除或清空歷史。"
+          },
+          {
+            "q": "iCloud 同步會上傳全部歷史嗎？",
+            "a": "不會。同步預設關閉，需 Pro 與 macOS 14+，並由你主動開啟。開啟後，符合條件且不超過 700,000 位元組的文字歷史（可含 HTML 與標籤）及片段會透過 Apple CloudKit 儲存至你的私有資料庫。影像、RTF、檔案參照、圖片 OCR 文字、佇列、清單與工作流程留在本機。關閉同步後，已存在 iCloud 的副本會保留；同步開啟時刪除的項目會同步刪除。"
+          },
+          {
+            "q": "螢幕與圖片 OCR 如何運作？",
+            "a": "螢幕 OCR 只在你按下 ⌘⇧2 並框選區域時執行，使用 Apple Vision 在本機辨識；macOS 會在此時要求螢幕錄製權限，不會持續錄影。新複製影像的自動 OCR 預設關閉；開啟後只處理不超過 6 MB 的新影像。"
+          },
+          {
+            "q": "敏感內容過濾能保證不記錄密碼嗎？",
+            "a": "過濾預設開啟，會用本機規則檢查新擷取文字，並可略過 1Password、Bitwarden、Keychain Access 與 KeePassXC 等來源。規則可能漏掉敏感內容，也可能誤判一般文字；請勿將它視為密碼管理器或安全稽核的替代品。"
+          },
+          {
+            "q": "MCP 或捷徑會把剪貼簿傳給 AI 嗎？",
+            "a": "PastePipe 的 MCP 介面只讀取本機文字與 OCR 歷史，不負責擷取或修改剪貼簿。捷徑也會依需求讀取或處理文字。你要求的內容會提供給所連接的 AI App；PastePipe 會在本機嘗試遮蔽常見機密模式，但偵測並非萬無一失。請先查看該 AI App 的資料處理設定。"
+          },
+          {
+            "q": "匯出的備份會加密嗎？",
+            "a": "完整 JSON 封存檔是可讀的明文格式，可能包含剪貼簿內容、影像與工作流程等資料。工作流程包也以 JSON 保存工作流程與片段範本。請只保存於可信任的位置，並在不再需要時刪除。"
+          }
+        ],
+        "en": [
+          {
+            "q": "What clipboard data does PastePipe save?",
+            "a": "When you copy content, PastePipe can store text, HTML/RTF, images, colors, and file references locally, along with the source app and time. You can pause capture, set history limits and expiration, or delete individual items and clear history."
+          },
+          {
+            "q": "Does iCloud sync upload my entire history?",
+            "a": "No. Sync is off by default, requires Pro and macOS 14 or later, and must be enabled by you. It sends eligible text history (including HTML and tags) up to 700,000 bytes and snippets to your private Apple CloudKit database. Images, RTF, file references, image OCR text, queues, lists, and workflows stay on your Mac. Copies already in iCloud remain there after sync is turned off; deletions propagate while sync is enabled."
+          },
+          {
+            "q": "How do screen and image OCR work?",
+            "a": "Screen OCR runs only after you press ⌘⇧2 and select an area. Apple Vision recognizes it locally, and macOS requests Screen Recording access for that action. PastePipe does not continuously record the screen. Automatic OCR for newly copied images is off by default; when enabled, it processes new images up to 6 MB."
+          },
+          {
+            "q": "Will the sensitive-content filter always catch passwords?",
+            "a": "The filter is on by default and checks newly captured text locally. PastePipe also ignores sources such as 1Password, Bitwarden, Keychain Access, and KeePassXC by default. Pattern checks can miss sensitive content or flag ordinary text, so do not treat them as a password manager or security audit."
+          },
+          {
+            "q": "Will MCP or Shortcuts send my clipboard to an AI app?",
+            "a": "PastePipe’s MCP interface is read-only and can query local text and OCR history; it does not capture or change the clipboard. Shortcuts can also read or process text on demand. Text you request is shared with the AI app you connect. PastePipe attempts to redact common secret patterns locally, but detection is best-effort; review that app’s data practices first."
+          },
+          {
+            "q": "Are exported backups encrypted?",
+            "a": "The full JSON archive is readable plaintext and may include clipboard content, images, and workflows. Workflow packs are also JSON and contain workflows and snippet templates. Store exports somewhere private and delete them when you no longer need them."
+          }
+        ],
+        "ja": [
+          {
+            "q": "PastePipe はどのクリップボードデータを保存しますか？",
+            "a": "コピー時にテキスト、HTML/RTF、画像、カラー、ファイル参照を Mac に保存でき、コピー元アプリと時刻も記録します。記録の一時停止、件数と保存期間の設定、個別削除や履歴の消去ができます。"
+          },
+          {
+            "q": "iCloud 同期ですべての履歴が送信されますか？",
+            "a": "いいえ。同期は初期状態でオフです。Pro と macOS 14 以降が必要で、利用者が有効にした場合のみ動作します。700,000 バイト以下の対象テキスト履歴（HTML とタグを含む場合があります）とスニペットを、Apple CloudKit の個人用データベースに同期します。画像、RTF、ファイル参照、画像 OCR テキスト、キュー、リスト、ワークフローは Mac に残ります。同期をオフにしても既存の iCloud コピーは残ります。同期中に削除した項目は削除が反映されます。"
+          },
+          {
+            "q": "画面と画像の OCR はどのように動作しますか？",
+            "a": "画面 OCR は ⌘⇧2 を押して範囲を選択したときだけ実行し、Apple Vision でローカル認識します。この操作時に macOS が画面収録の許可を求めます。画面を常時記録することはありません。新しくコピーした画像の自動 OCR は初期状態でオフです。有効にすると 6 MB 以下の新しい画像を処理します。"
+          },
+          {
+            "q": "機密情報フィルタはパスワードを必ず検出しますか？",
+            "a": "フィルタは初期状態でオンで、新しく取得したテキストをローカルで確認します。1Password、Bitwarden、Keychain Access、KeePassXC などのコピー元も初期状態で除外します。パターン検出は機密情報を見逃したり、通常のテキストを誤検出したりするため、パスワード管理やセキュリティ監査の代わりにはなりません。"
+          },
+          {
+            "q": "MCP やショートカットはクリップボードを AI アプリに送りますか？",
+            "a": "MCP は読み取り専用で、ローカルのテキストと OCR 履歴を検索できます。クリップボードの取得や変更はしません。ショートカットも要求時にテキストを読み取るか処理します。要求したテキストは接続先の AI アプリに共有されます。一般的な機密パターンをローカルで伏せますが、検出は完全ではありません。先に AI アプリのデータ取扱いを確認してください。"
+          },
+          {
+            "q": "書き出したバックアップは暗号化されていますか？",
+            "a": "完全な JSON アーカイブは読み取り可能な平文で、クリップボードの内容、画像、ワークフローなどを含む場合があります。ワークフローパックも JSON で、ワークフローとスニペットテンプレートを含みます。安全な場所に保管し、不要になったら削除してください。"
+          }
+        ],
+        "ko": [
+          {
+            "q": "PastePipe은 어떤 클립보드 데이터를 저장하나요?",
+            "a": "복사할 때 텍스트, HTML/RTF, 이미지, 색상 및 파일 참조를 Mac에 저장할 수 있으며 원본 앱과 시간도 기록합니다. 캡처를 일시 중지하고 기록 수와 만료 기간을 설정하거나 항목별 삭제 및 전체 기록 삭제를 할 수 있습니다."
+          },
+          {
+            "q": "iCloud 동기화가 전체 기록을 업로드하나요?",
+            "a": "아니요. 동기화는 기본적으로 꺼져 있으며 Pro와 macOS 14 이상이 필요하고 사용자가 직접 켜야 합니다. 700,000바이트 이하의 적격 텍스트 기록(HTML 및 태그 포함 가능)과 스니펫만 개인 Apple CloudKit 데이터베이스에 동기화합니다. 이미지, RTF, 파일 참조, 이미지 OCR 텍스트, 대기열, 목록 및 워크플로는 Mac에 남습니다. 동기화를 꺼도 이미 iCloud에 있는 사본은 남으며, 동기화가 켜진 동안 삭제한 항목은 클라우드에서도 삭제됩니다."
+          },
+          {
+            "q": "화면 및 이미지 OCR은 어떻게 작동하나요?",
+            "a": "화면 OCR은 ⌘⇧2를 누르고 영역을 선택한 경우에만 실행됩니다. Apple Vision이 로컬에서 인식하며 macOS가 해당 작업에 화면 기록 권한을 요청합니다. 화면을 계속 녹화하지 않습니다. 새로 복사한 이미지의 자동 OCR은 기본적으로 꺼져 있고, 켜면 6MB 이하의 새 이미지만 처리합니다."
+          },
+          {
+            "q": "민감 정보 필터가 비밀번호를 항상 찾아내나요?",
+            "a": "필터는 기본적으로 켜져 있으며 새로 캡처한 텍스트를 로컬 규칙으로 확인합니다. 1Password, Bitwarden, Keychain Access, KeePassXC 등의 출처도 기본적으로 제외합니다. 규칙은 민감 정보를 놓치거나 일반 텍스트를 잘못 표시할 수 있으므로 비밀번호 관리자나 보안 감사의 대체 수단으로 보지 마세요."
+          },
+          {
+            "q": "MCP 또는 단축어가 클립보드를 AI 앱으로 보내나요?",
+            "a": "MCP 인터페이스는 읽기 전용으로 로컬 텍스트 및 OCR 기록을 조회하며 클립보드를 캡처하거나 변경하지 않습니다. 단축어도 요청에 따라 텍스트를 읽거나 처리합니다. 요청한 텍스트는 연결한 AI 앱과 공유됩니다. 일반적인 비밀 패턴을 로컬에서 가리려 하지만 탐지는 완벽하지 않으므로 먼저 해당 앱의 데이터 처리 방식을 확인하세요."
+          },
+          {
+            "q": "내보낸 백업은 암호화되나요?",
+            "a": "전체 JSON 아카이브는 읽을 수 있는 평문이며 클립보드 콘텐츠, 이미지 및 워크플로 등을 포함할 수 있습니다. 워크플로 팩도 JSON이며 워크플로와 스니펫 템플릿을 포함합니다. 안전한 장소에 저장하고 더 이상 필요하지 않을 때 삭제하세요."
+          }
+        ],
+        "de": [
+          {
+            "q": "Welche Zwischenablagedaten speichert PastePipe?",
+            "a": "Beim Kopieren kann PastePipe Text, HTML/RTF, Bilder, Farben und Dateiverweise lokal speichern, zusammen mit Quell-App und Zeitpunkt. Du kannst die Erfassung pausieren, Umfang und Ablaufzeit festlegen, einzelne Einträge löschen oder den Verlauf leeren."
+          },
+          {
+            "q": "Lädt der iCloud-Sync meinen gesamten Verlauf hoch?",
+            "a": "Nein. Der Sync ist standardmäßig deaktiviert, erfordert Pro und macOS 14 oder neuer und muss von dir eingeschaltet werden. Geeignete Textverläufe bis 700.000 Byte (gegebenenfalls mit HTML und Tags) sowie Snippets werden in deiner privaten Apple-CloudKit-Datenbank synchronisiert. Bilder, RTF, Dateiverweise, Bild-OCR-Text, Queues, Listen und Workflows bleiben auf deinem Mac. Bereits in iCloud gespeicherte Kopien bleiben nach dem Ausschalten erhalten; Löschungen werden während aktivem Sync übertragen."
+          },
+          {
+            "q": "Wie funktionieren Bildschirm- und Bild-OCR?",
+            "a": "Bildschirm-OCR läuft nur, wenn du ⌘⇧2 drückst und einen Bereich auswählst. Apple Vision erkennt ihn lokal; macOS fragt für diesen Vorgang nach Bildschirmaufnahmezugriff. Eine dauerhafte Aufnahme gibt es nicht. Automatische OCR neuer kopierter Bilder ist standardmäßig aus und verarbeitet nach Aktivierung neue Bilder bis 6 MB."
+          },
+          {
+            "q": "Erkennt der Filter Passwörter immer?",
+            "a": "Der Filter ist standardmäßig aktiv und prüft neu erfassten Text lokal. Quellen wie 1Password, Bitwarden, Schlüsselbundverwaltung und KeePassXC werden standardmäßig ignoriert. Muster können Geheimnisse übersehen oder normalen Text fälschlich markieren. Der Filter ersetzt weder einen Passwort-Manager noch ein Sicherheitsaudit."
+          },
+          {
+            "q": "Senden MCP oder Kurzbefehle meine Zwischenablage an eine KI-App?",
+            "a": "Die MCP-Schnittstelle ist schreibgeschützt und kann lokale Text- und OCR-Verläufe abfragen; sie erfasst oder verändert die Zwischenablage nicht. Kurzbefehle lesen oder verarbeiten Text ebenfalls nur auf Anfrage. Angeforderter Text wird mit der verbundenen KI-App geteilt. PastePipe versucht gängige Geheimnismuster lokal zu schwärzen, kann sie aber nicht zuverlässig alle erkennen. Prüfe zuerst die Datenschutzpraxis der KI-App."
+          },
+          {
+            "q": "Sind exportierte Backups verschlüsselt?",
+            "a": "Das vollständige JSON-Archiv ist lesbarer Klartext und kann Zwischenablageinhalte, Bilder und Workflows enthalten. Workflow-Pakete sind ebenfalls JSON und enthalten Workflows sowie Snippet-Vorlagen. Bewahre Exporte an einem privaten Ort auf und lösche sie, wenn du sie nicht mehr benötigst."
+          }
+        ],
+        "fr": [
+          {
+            "q": "Quelles données du presse-papiers PastePipe enregistre-t-il ?",
+            "a": "Lors d’une copie, PastePipe peut enregistrer localement le texte, HTML/RTF, les images, couleurs et références de fichiers, avec l’app source et l’heure. Vous pouvez suspendre la capture, régler la limite et l’expiration, supprimer un élément ou vider l’historique."
+          },
+          {
+            "q": "La synchro iCloud envoie-t-elle tout mon historique ?",
+            "a": "Non. Elle est désactivée par défaut, nécessite Pro et macOS 14 ou ultérieur, et doit être activée par vous. Seuls les textes admissibles jusqu’à 700 000 octets (HTML et tags éventuels) et les snippets sont synchronisés vers votre base privée Apple CloudKit. Images, RTF, références de fichiers, OCR d’image, files, listes et flux restent sur le Mac. Les copies déjà dans iCloud restent après désactivation ; les suppressions se propagent tant que la synchro est active."
+          },
+          {
+            "q": "Comment fonctionnent l’OCR d’écran et d’image ?",
+            "a": "L’OCR d’écran ne démarre qu’après ⌘⇧2 et la sélection d’une zone. Apple Vision la reconnaît localement et macOS demande l’accès à l’enregistrement de l’écran pour cette action. Il n’y a pas de capture continue. L’OCR automatique des nouvelles images copiées est désactivé par défaut ; une fois activé, il traite les nouvelles images jusqu’à 6 Mo."
+          },
+          {
+            "q": "Le filtre repère-t-il toujours les mots de passe ?",
+            "a": "Activé par défaut, il examine localement le texte nouvellement capturé. Les sources comme 1Password, Bitwarden, Trousseaux d’accès et KeePassXC sont aussi ignorées par défaut. Les règles peuvent manquer un secret ou signaler un texte ordinaire ; ce filtre ne remplace ni un gestionnaire de mots de passe ni un audit de sécurité."
+          },
+          {
+            "q": "MCP ou Raccourcis transmet-il mon presse-papiers à une IA ?",
+            "a": "L’interface MCP est en lecture seule : elle peut interroger l’historique local de texte et d’OCR, sans capturer ni modifier le presse-papiers. Raccourcis lit ou traite aussi du texte à la demande. Le texte demandé est partagé avec l’app IA connectée. PastePipe tente de masquer localement les motifs secrets courants, sans garantie de détection ; vérifiez d’abord les pratiques de cette app."
+          },
+          {
+            "q": "Les sauvegardes exportées sont-elles chiffrées ?",
+            "a": "L’archive JSON complète est lisible en clair et peut contenir le presse-papiers, des images et des flux. Les packs de flux sont aussi en JSON et contiennent les flux et modèles de snippets. Conservez les exports dans un emplacement privé et supprimez-les lorsqu’ils ne sont plus nécessaires."
+          }
+        ],
+        "es": [
+          {
+            "q": "¿Qué datos del portapapeles guarda PastePipe?",
+            "a": "Al copiar, PastePipe puede guardar localmente texto, HTML/RTF, imágenes, colores y referencias de archivos, junto con la app de origen y la hora. Puedes pausar la captura, fijar límites y caducidad, borrar elementos o vaciar el historial."
+          },
+          {
+            "q": "¿La sincronización con iCloud sube todo mi historial?",
+            "a": "No. Está desactivada por defecto, requiere Pro y macOS 14 o posterior, y debes activarla. Solo sincroniza el historial de texto apto de hasta 700.000 bytes (puede incluir HTML y etiquetas) y fragmentos con tu base privada de Apple CloudKit. Las imágenes, RTF, referencias de archivos, OCR de imágenes, colas, listas y flujos permanecen en el Mac. Las copias que ya estén en iCloud permanecen al desactivar la sincronización; las eliminaciones se propagan mientras esté activa."
+          },
+          {
+            "q": "¿Cómo funcionan el OCR de pantalla e imágenes?",
+            "a": "El OCR de pantalla solo se ejecuta al pulsar ⌘⇧2 y seleccionar una zona. Apple Vision la reconoce localmente y macOS solicita permiso de grabación de pantalla para esa acción. No hay grabación continua. El OCR automático de imágenes recién copiadas está desactivado por defecto; al activarlo, procesa imágenes nuevas de hasta 6 MB."
+          },
+          {
+            "q": "¿El filtro detecta siempre las contraseñas?",
+            "a": "Está activado por defecto y revisa localmente el texto recién capturado. También omite por defecto fuentes como 1Password, Bitwarden, Acceso a Llaveros y KeePassXC. Los patrones pueden pasar por alto información sensible o marcar texto normal; el filtro no sustituye a un gestor de contraseñas ni a una auditoría de seguridad."
+          },
+          {
+            "q": "¿MCP o Atajos envían mi portapapeles a una app de IA?",
+            "a": "La interfaz MCP es de solo lectura y puede consultar el historial local de texto y OCR; no captura ni modifica el portapapeles. Atajos también lee o procesa texto bajo demanda. El texto solicitado se comparte con la app de IA conectada. PastePipe intenta ocultar localmente patrones comunes, pero la detección no es infalible. Revisa primero las prácticas de datos de esa app."
+          },
+          {
+            "q": "¿Las copias exportadas están cifradas?",
+            "a": "El archivo JSON completo es texto legible y puede incluir contenido del portapapeles, imágenes y flujos. Los paquetes de flujos también son JSON e incluyen flujos y plantillas de fragmentos. Guarda las exportaciones en un lugar privado y bórralas cuando ya no las necesites."
+          }
+        ]
+      }
     },
     'vertiplay': {
       name: 'VertiPlay', platform: 'iOS',
@@ -1351,36 +1698,56 @@
         '裝置別名、周邊檔案、除錯巨集、MIB 字典、區網清單與現場紀錄保存在受 iOS 檔案保護的本機目錄；RTSP 憑證存放於本機鑰匙圈；Pro 本機錄影與 30 天事件歷史排除於裝置備份之外；SNMPv3 憑證與 Trap/鄰居歷史僅駐留記憶體；可選 Pro 機位同步僅向個人 CloudKit 私有庫寫入淨化後的位址；所有防注入暫存匯出檔於分享後自動刪除。'
       ]
     },
-    'pastepipe': {
-      title: [
-        '剪贴板内容、管道处理与屏幕识字',
-        'Clipboard, text pipes, and screen OCR',
-        'Presse-papiers, filtres et OCR d’écran',
-        'Zwischenablage, Text-Pipes und Bildschirm-OCR',
-        'Portapapeles, filtros de texto y OCR',
-        '클립보드, 텍스트 파이프라인 및 화면 OCR',
-        'クリップボード・テキスト整形・画面 OCR',
-        '剪貼板內容、管道處理與螢幕辨識'
+    "pastepipe": {
+      "title": [
+        "剪贴板历史、文本工作流与屏幕 OCR",
+        "Clipboard history, text workflows, and screen OCR",
+        "Historique, flux de texte et OCR d’écran",
+        "Zwischenablage-Verlauf, Text-Workflows und Bildschirm-OCR",
+        "Historial, flujos de texto y OCR de pantalla",
+        "클립보드 기록, 텍스트 워크플로 및 화면 OCR",
+        "履歴・テキストワークフロー・画面 OCR",
+        "剪貼簿歷史、文字工作流程與螢幕 OCR"
       ],
-      body: [
-        '剪贴板文本、图像、颜色与文件引用仅在你的 Mac 本地捕获与保存。历史记录、片段与工作流使用 macOS 钥匙串生成的 AES-GCM 密钥加密存储。默认忽略密码管理器复制内容，并内置端侧机密规则跳过疑似令牌。屏幕与图像 OCR 均通过 Apple Vision 在本机执行，不上传任何像素或文本。',
-        'Clipboard text, images, colors, and file references are captured and stored locally on your Mac. History, snippets, and workflows are encrypted at rest with an AES-GCM key held in your macOS Keychain. Password managers are ignored by default, and an on-device secrets filter skips likely tokens. Screen and image OCR runs locally via Apple Vision without uploading pixels or text.',
-        'Les textes, images, couleurs et références de fichiers sont capturés et conservés localement sur votre Mac. L’historique, les snippets et les flux sont chiffrés (AES-GCM) via le Trousseau macOS. Les gestionnaires de mots de passe sont ignorés par défaut et un filtre local écarte les secrets. L’OCR d’écran et d’images fonctionne exclusivement sur l’appareil sans téléversement.',
-        'Zwischenablagentexte, Bilder, Farben und Dateireferenzen werden lokal auf deinem Mac erfasst und gespeichert. Verlauf, Snippets und Workflows sind per AES-GCM mit Schlüsseln im macOS Keychain verschlüsselt. Passwort-Manager werden standardmäßig ignoriert; ein lokaler Filter überspringt Tokens. OCR läuft vollständig lokal über Apple Vision ohne Uploads.',
-        'Los textos, imágenes, colores y referencias se capturan y guardan localmente en tu Mac. El historial, fragmentos y flujos están cifrados con AES-GCM mediante el Llavero de macOS. Los gestores de contraseñas se omiten por defecto y un filtro local descarta claves. El OCR de pantalla e imágenes opera localmente con Apple Vision sin subir datos.',
-        '클립보드 텍스트, 이미지, 색상 및 파일 참조는 Mac 로컬에서만 캡처 및 저장됩니다. 기록, 스니펫 및 워크플로는 macOS 키체인의 AES-GCM 키로 암호화됩니다. 비밀번호 관리자는 기본적으로 제외되며, 로컬 민감정보 필터가 토큰을 건너뜁니다. 화면 및 이미지 OCR은 Apple Vision을 통해 로컬에서 실행되며 데이터를 업로드하지 않습니다.',
-        'クリップボードのテキスト、画像、カラー、ファイル参照は Mac ローカルでのみ記録・保存されます。履歴やスニペットは macOS Keychain の AES-GCM 鍵で暗号化されます。パスワード管理アプリは初期状態で除外され、機密フィルタがトークンを自動検知します。画面および画像 OCR は Apple Vision により端末内で実行され、外部へ送信されません。',
-        '剪貼板文字、影像、色彩與檔案參照僅在你的 Mac 本機擷取與保存。歷史紀錄、片段與工作流使用 macOS 鑰匙圈產生的 AES-GCM 金鑰加密儲存。預設略過密碼管理器複製內容，並內建端側機密規則跳過疑似權杖。螢幕與影像 OCR 均透過 Apple Vision 在本機執行，不外傳任何像素或文字。'
+      "body": [
+        "PastePipe 在 Mac 本机处理剪贴板文本、HTML/RTF、图像、颜色和文件引用，并记录来源应用与时间。已保存内容使用 AES-GCM 加密，密钥保存在 macOS 钥匙串中。屏幕 OCR 和可选的图片 OCR 由 Apple Vision 在本机运行。",
+        "PastePipe processes clipboard text, HTML/RTF, images, colors, and file references on your Mac, with source app and time. Saved content is encrypted with AES-GCM using a key held in macOS Keychain. Screen OCR and optional image OCR run locally with Apple Vision.",
+        "PastePipe traite sur votre Mac le texte, HTML/RTF, les images, couleurs et références de fichiers du presse-papiers, avec l’app source et l’heure. Les éléments enregistrés sont chiffrés en AES-GCM avec une clé du Trousseau macOS. L’OCR d’écran et l’OCR d’image facultative fonctionnent localement avec Apple Vision.",
+        "PastePipe verarbeitet Zwischenablagentext, HTML/RTF, Bilder, Farben und Dateiverweise lokal auf deinem Mac und speichert Quell-App und Zeitpunkt. Gespeicherte Inhalte werden mit AES-GCM und einem Schlüssel im macOS Keychain verschlüsselt. Bildschirm-OCR und optionale Bild-OCR laufen lokal mit Apple Vision.",
+        "PastePipe procesa en tu Mac texto, HTML/RTF, imágenes, colores y referencias de archivos del portapapeles, junto con la app de origen y la hora. El contenido guardado se cifra con AES-GCM mediante una clave del Llavero de macOS. El OCR de pantalla y el OCR opcional de imágenes se ejecutan localmente con Apple Vision.",
+        "PastePipe는 클립보드의 텍스트, HTML/RTF, 이미지, 색상 및 파일 참조를 Mac에서 처리하고 출처 앱과 시간을 기록합니다. 저장된 콘텐츠는 macOS 키체인에 보관된 키로 AES-GCM 암호화됩니다. 화면 OCR과 선택적 이미지 OCR은 Apple Vision으로 로컬에서 실행됩니다.",
+        "PastePipe はクリップボードのテキスト、HTML/RTF、画像、カラー、ファイル参照を Mac 上で処理し、コピー元アプリと時刻を記録します。保存データは macOS Keychain の鍵で AES-GCM 暗号化されます。画面 OCR と任意の画像 OCR は Apple Vision でローカル実行します。",
+        "PastePipe 在 Mac 本機處理剪貼簿文字、HTML/RTF、影像、色彩與檔案參照，並記錄來源 App 與時間。已儲存內容使用 AES-GCM 加密，金鑰保存在 macOS 鑰匙圈。螢幕 OCR 與可選的圖片 OCR 由 Apple Vision 在本機執行。"
       ],
-      local: [
-        '偏好设置、自定义管道工作流、置顶项与加密历史均保存在应用本地沙盒中。可选的辅助功能权限仅在启用自动直接粘贴时使用；屏幕录制权限仅在触发 ⌘⇧2 框选 OCR 时由 macOS 授权用于截取指定区域。',
-        'Preferences, custom workflows, pinned items, and encrypted history remain in the local app container. Optional Accessibility access is used only if direct paste is enabled; Screen Recording access is authorized by macOS only when you trigger ⌘⇧2 screen OCR.',
-        'Préférences, flux personnalisés et historique chiffré restent dans le conteneur local de l’app. L’accès Accessibilité facultatif ne sert que si le collage direct est activé ; l’accès Enregistrement de l’écran n’est requis que lors du déclenchement de l’OCR d’écran ⌘⇧2.',
-        'Einstellungen, eigene Workflows und der verschlüsselte Verlauf verbleiben im lokalen App-Container. Der optionale Bedienungshilfen-Zugriff wird nur bei aktiviertem direktem Einfügen genutzt; die Bildschirmaufnahme nur beim Auslösen des ⌘⇧2-Bildschirm-OCRs.',
-        'Las preferencias, flujos personalizados y el historial cifrado residen en el contenedor local de la app. El permiso opcional de Accesibilidad solo se usa al activar el pegado directo; Grabación de pantalla solo se autoriza al iniciar el OCR ⌘⇧2.',
-        '환경설정, 맞춤 워크플로 및 암호화된 기록은 로컬 앱 컨테이너에 보관됩니다. 선택적 손쉬운 사용 권한은 직접 붙여넣기 활성화 시에만 쓰이며, 화면 기록 권한은 ⌘⇧2 화면 OCR을 실행할 때만 지정 영역 캡처에 사용됩니다.',
-        '設定、カスタムワークフロー、暗号化履歴はローカルアプリコンテナに保持されます。任意のアクセシビリティ権限は直接ペースト有効時のみ、画面収録権限は ⌘⇧2 画面 OCR を実行した時のみ指定領域の取得に使用されます。',
-        '偏好設定、自訂管道工作流、置頂項與加密歷史均保存在 App 本機沙盒中。可選的輔助使用權限僅在啟用自動直接貼上時使用；螢幕錄製權限僅在觸發 ⌘⇧2 框選 OCR 時由 macOS 授權用於截取指定區域。'
+      "local": [
+        "你可暂停捕获、设定历史数量（250 / 1,000 / 5,000 条）及自动过期（永不、7、30 或 90 天）。屏幕录制权限仅用于你主动触发的 ⌘⇧2 区域 OCR；辅助功能权限仅在开启直接粘贴时使用。",
+        "You can pause capture, set the history limit (250, 1,000, or 5,000 items), and choose expiration (never, 7, 30, or 90 days). Screen Recording access is used only for screen OCR you start with ⌘⇧2; Accessibility access is used only when direct paste is enabled.",
+        "Vous pouvez suspendre la capture, limiter l’historique (250, 1 000 ou 5 000 éléments) et choisir son expiration (jamais, 7, 30 ou 90 jours). L’accès à l’enregistrement de l’écran ne sert qu’à l’OCR lancé avec ⌘⇧2 ; l’accès Accessibilité n’est utilisé que si le collage direct est activé.",
+        "Du kannst die Erfassung pausieren, den Verlauf auf 250, 1.000 oder 5.000 Einträge begrenzen und eine Ablaufzeit von nie, 7, 30 oder 90 Tagen wählen. Bildschirmaufnahmezugriff wird nur für das von dir gestartete ⌘⇧2-OCR verwendet; Bedienungshilfenzugriff nur bei aktiviertem Direkteinfügen.",
+        "Puedes pausar la captura, limitar el historial a 250, 1.000 o 5.000 elementos y elegir una caducidad de nunca, 7, 30 o 90 días. Grabación de pantalla solo se usa para el OCR ⌘⇧2 que inicias; Accesibilidad solo cuando activas el pegado directo.",
+        "캡처를 일시 중지하고 기록 한도(250, 1,000 또는 5,000개)와 만료 기간(없음, 7일, 30일 또는 90일)을 설정할 수 있습니다. 화면 기록 권한은 직접 시작한 ⌘⇧2 OCR에만 사용되며, 손쉬운 사용 권한은 직접 붙여넣기를 켠 경우에만 사용됩니다.",
+        "記録を一時停止し、履歴上限（250 / 1,000 / 5,000 件）と保存期間（無期限、7、30、90 日）を設定できます。画面収録権限は自分で開始した ⌘⇧2 OCR にのみ使用し、アクセシビリティ権限は直接ペーストを有効にした場合のみ使用します。",
+        "你可暫停擷取、設定歷史數量（250 / 1,000 / 5,000 筆）及自動到期（永不、7、30 或 90 天）。螢幕錄製權限僅用於你主動觸發的 ⌘⇧2 區域 OCR；輔助使用權限僅在開啟直接貼上時使用。"
+      ],
+      "network": [
+        "应用不设开发者云端账户、分析或广告 SDK。Pro 用户可在 macOS 14+ 主动开启 Apple CloudKit 私有数据库同步，范围仅为不超过 700,000 字节的合格文本历史（含 HTML/标签）和片段。购买由 Apple StoreKit 处理；MCP 与快捷指令只在本机按需运行。",
+        "PastePipe has no developer cloud account, analytics, or advertising SDKs. Pro users can enable Apple CloudKit private-database sync on macOS 14 or later; it covers only eligible text history up to 700,000 bytes (including HTML/tags) and snippets. Apple StoreKit handles purchases. MCP and Shortcuts run locally on demand.",
+        "Aucun compte cloud développeur, outil d’analyse ou SDK publicitaire. Les utilisateurs Pro peuvent activer la synchro dans la base privée Apple CloudKit sur macOS 14 ou ultérieur ; seuls les textes admissibles jusqu’à 700 000 octets (HTML/tags compris) et les snippets sont concernés. Les achats passent par Apple StoreKit. MCP et Raccourcis s’exécutent localement à la demande.",
+        "Kein Entwickler-Cloudkonto, keine Analyse und keine Werbe-SDKs. Pro-Nutzer können ab macOS 14 die Synchronisierung mit der privaten Apple-CloudKit-Datenbank aktivieren; sie umfasst nur geeignete Textverläufe bis 700.000 Byte (einschließlich HTML/Tags) und Snippets. Käufe verarbeitet Apple StoreKit. MCP und Kurzbefehle laufen bei Bedarf lokal.",
+        "No hay cuenta en la nube del desarrollador, analítica ni SDK publicitarios. Los usuarios Pro pueden activar la sincronización con la base privada de Apple CloudKit en macOS 14 o posterior; solo abarca el historial de texto apto de hasta 700.000 bytes (incluidos HTML/etiquetas) y fragmentos. Apple StoreKit procesa las compras. MCP y Atajos se ejecutan localmente bajo demanda.",
+        "개발자 클라우드 계정, 분석 또는 광고 SDK가 없습니다. Pro 사용자는 macOS 14 이상에서 Apple CloudKit 개인 데이터베이스 동기화를 켤 수 있으며, 700,000바이트 이하의 적격 텍스트 기록(HTML/태그 포함)과 스니펫만 포함됩니다. 구매는 Apple StoreKit이 처리합니다. MCP와 단축어는 요청 시 로컬에서 실행됩니다.",
+        "開発者クラウドアカウント、解析、広告 SDK はありません。Pro ユーザーは macOS 14 以降で Apple CloudKit 個人用データベース同期を有効にできます。対象は 700,000 バイト以下のテキスト履歴（HTML/タグを含む場合あり）とスニペットのみです。購入は Apple StoreKit が処理し、MCP とショートカットは要求時にローカル実行します。",
+        "App 不設開發者雲端帳戶、分析或廣告 SDK。Pro 使用者可在 macOS 14+ 主動開啟 Apple CloudKit 私有資料庫同步，範圍僅限不超過 700,000 位元組的合格文字歷史（含 HTML/標籤）與片段。購買由 Apple StoreKit 處理；MCP 與捷徑僅在本機依需求執行。"
+      ],
+      "retention": [
+        "你可在应用内删除记录并设置自动过期。关闭 iCloud 同步不会移除已存在云端的副本；同步开启时删除项目会同步删除。完整 JSON 归档为可读明文，可能含剪贴板内容、图像和工作流。",
+        "Delete items in the app or set automatic expiration. Turning off iCloud sync does not remove copies already stored there; deletions sync while sync is on. The full JSON archive is readable plaintext and may contain clipboard content, images, and workflows.",
+        "Supprimez des éléments dans l’app ou définissez leur expiration automatique. Désactiver la synchro iCloud ne supprime pas les copies déjà stockées ; les suppressions se propagent lorsque la synchro est active. L’archive JSON complète est lisible en clair et peut contenir le presse-papiers, des images et des flux.",
+        "Du kannst Einträge in der App löschen oder automatisch ablaufen lassen. Das Ausschalten des iCloud-Syncs entfernt keine bereits dort gespeicherten Kopien; bei aktivem Sync werden Löschungen übertragen. Das vollständige JSON-Archiv ist lesbarer Klartext und kann Zwischenablageinhalte, Bilder und Workflows enthalten.",
+        "Borra elementos en la app o configura su caducidad automática. Desactivar la sincronización con iCloud no elimina las copias ya guardadas allí; las eliminaciones se sincronizan mientras esté activa. El archivo JSON completo es texto legible y puede contener contenido del portapapeles, imágenes y flujos.",
+        "앱에서 항목을 삭제하거나 자동 만료를 설정할 수 있습니다. iCloud 동기화를 꺼도 이미 저장된 사본은 삭제되지 않으며, 동기화가 켜져 있을 때만 삭제가 반영됩니다. 전체 JSON 아카이브는 읽을 수 있는 평문이며 클립보드 콘텐츠, 이미지 및 워크플로를 포함할 수 있습니다.",
+        "アプリ内で項目を削除するか、自動期限を設定できます。iCloud 同期をオフにしても既存のコピーは削除されず、同期中は削除が反映されます。完全な JSON アーカイブは読み取り可能な平文で、クリップボード内容、画像、ワークフローを含む場合があります。",
+        "你可在 App 內刪除記錄並設定自動到期。關閉 iCloud 同步不會移除已存在雲端的副本；同步開啟時刪除項目會同步刪除。完整 JSON 封存檔是可讀明文，可能含剪貼簿內容、影像與工作流程。"
       ]
     },
     'vertiplay': {

@@ -2981,123 +2981,119 @@
       },
       {
         "type": "p",
-        "text": "生效日期：2026 年 10 月 28 日"
+        "text": "更新日期：2026 年 12 月 11 日"
       },
       {
         "type": "p",
-        "text": "PastePipe 是一款专为 Mac 设计的剪贴板历史管理、文本清洗管道与屏幕文字识别工具。本隐私政策说明 PastePipe 在您使用剪贴板记录、快捷短语、文本管道、屏幕 OCR、iCloud 同步以及技术支持时，如何收集、使用与保护您的信息。"
+        "text": "PastePipe 是面向 macOS 的剪贴板历史、文本处理、快捷片段、工作流、顺序粘贴和 OCR 工具。本政策说明应用如何处理本机数据、可选 iCloud 同步、系统权限、MCP 与快捷指令，以及你主动联系支持时提供的信息。"
       },
       {
         "type": "p",
-        "text": "简要原则：PastePipe 坚持端侧运算与本地优先（Local-First）。应用无需注册账户，不设开发者运营的数据收集服务器，不包含任何第三方数据分析或广告追踪 SDK。您的剪贴板数据与个人隐私始终由您完全掌控。"
+        "text": "PastePipe 默认在 Mac 本机处理数据，不要求注册开发者账户，也不运行开发者数据收集服务器，不包含第三方分析或广告 SDK。部分功能会按需使用 Apple CloudKit、Apple StoreKit，或将你请求的内容交给所连接的 AI 应用；详见下文。"
       },
       {
         "type": "h2",
-        "text": "1. 剪贴板历史与数据存储"
+        "text": "剪贴板记录与本机加密"
       },
       {
         "type": "p",
-        "text": "在您复制文本、富文本（RTF/HTML）、图像、色彩或文件路径时，PastePipe 会在您的 Mac 本机捕获并建立索引，以便您通过快捷键（如 ⌘⇧V）快速回溯与搜索。"
+        "text": "当剪贴板内容变化时，PastePipe 可记录文本、HTML/RTF、图像、颜色和文件引用，并保存来源应用与时间，供你搜索、整理和再次使用。你可以暂停捕获、设置历史数量上限（250、1,000 或 5,000 条）及自动过期时间（永不、7、30 或 90 天），也可以删除单条内容或清空记录。"
       },
       {
         "type": "p",
-        "text": "本地强加密：所有本地保存的历史记录、收藏片段、分类标签和自定义工作流均使用 AES-GCM 高强度加密算法存储在本地沙盒数据库中，其加密密钥由 macOS 钥匙串（Keychain）安全生成并保管。除您授权的系统服务外，其他应用无法读取该密钥。"
+        "text": "保存在本机的历史内容、片段、工作流、列表、队列、图像、富文本和 OCR 文本使用 AES-GCM 加密；加密密钥由 macOS 钥匙串保存。图片与富文本载荷有各自的本地存储上限，达到上限时，旧载荷可能被清理而历史条目仍保留。"
       },
       {
         "type": "h2",
-        "text": "2. 密码管理器与敏感机密过滤"
+        "text": "密码管理器与敏感内容过滤"
       },
       {
         "type": "p",
-        "text": "为保障账户凭据安全，PastePipe 开箱即对已知密码管理器（包括 1Password、Bitwarden、KeePassXC 以及 Apple 官方密码与钥匙串访问）采取默认过滤机制，不记录这些应用复制的临时凭据。"
+        "text": "敏感内容过滤默认开启，会在本机检查新捕获的文本、HTML 和 RTF，并尝试跳过看起来像 API 密钥、令牌、密码、私钥或凭据 URL 的内容。PastePipe 默认也会忽略来自 1Password、Bitwarden、Keychain Access 和 KeePassXC 等密码管理器的复制内容；你可以在设置中调整相关选项。"
       },
       {
         "type": "p",
-        "text": "端侧机密内容过滤：应用内置启发式安全检测器，在保存剪贴板内容前于端侧扫描文本。若检测到疑似 API 密钥、私钥、OAuth 令牌或强随机密码模式，将自动跳过保存。此检测纯在端侧完成，且可于偏好设置中灵活调整。"
+        "text": "这些过滤使用本机特征与模式匹配，可能漏过敏感内容，也可能误判普通文本。它不是密码管理器、杀毒工具或安全审计的替代品。开启图片 OCR 时，敏感规则也可能在 OCR 结果生成后检查图片；不能读取或未运行 OCR 的图片无法据此筛查。"
       },
       {
         "type": "h2",
-        "text": "3. 屏幕与图片文字识别（OCR）"
+        "text": "屏幕与图片 OCR"
       },
       {
         "type": "p",
-        "text": "当您使用屏幕识字快捷键（默认 ⌘⇧2）框选屏幕区域，或对复制的图片执行文字提取时，PastePipe 调用 macOS 原生 Apple Vision 框架在设备芯片上离线进行文字识别与二维码解析。"
+        "text": "按下 ⌘⇧2 并主动框选屏幕区域时，PastePipe 使用 Apple Vision 在 Mac 本机识别文字及支持的条码或二维码。macOS 会在使用屏幕 OCR 时要求屏幕录制权限；PastePipe 不会持续录制屏幕或收听音频。识别结果会复制到剪贴板，并按应用设置加入历史；若命中敏感过滤，结果仍可供本次操作使用，但不会作为普通历史保存。"
       },
       {
         "type": "p",
-        "text": "整个识别流程 100% 在 Mac 本机运算完成，图像像素与识别出的文字绝不会上传至任何远程服务器或云端 API。"
+        "text": "新复制图片的自动 OCR 默认关闭。你主动开启后，PastePipe 会在本机处理符合大小限制的新图片，识别文字与码值可供搜索、复制或进一步处理。图片像素及 OCR 内容不会发送到开发者服务器。"
       },
       {
         "type": "h2",
-        "text": "4. macOS 系统权限说明"
+        "text": "系统权限与直接粘贴"
       },
       {
         "type": "p",
-        "text": "PastePipe 严格遵循最小权限原则，核心剪贴板复制取用与文本管道转换无需任何特殊系统权限："
-      },
-      {
-        "type": "li",
-        "text": "屏幕录制权限（Screen Recording）：仅在您主动按下 ⌘⇧2 触发屏幕框选取词时，由系统请求该权限用于捕获您框选的局部矩形图像。PastePipe 从不进行后台持续录屏或音频监听。"
-      },
-      {
-        "type": "li",
-        "text": "辅助功能权限（Accessibility）：此权限完全为可选。仅当您在设置中明确启用了“直接粘贴到上一个应用”时需要，以便在您选择历史项后模拟 ⌘V 击键完成直接插入。若不开启此权限，按回车仅复制到系统剪贴板，核心体验不受影响。"
+        "text": "屏幕录制权限只用于你主动触发的屏幕区域 OCR。辅助功能权限是可选的，仅在你开启“直接粘贴到上一个应用”时用于模拟粘贴按键；不启用时，PastePipe 只把所选内容复制到系统剪贴板。"
       },
       {
         "type": "h2",
-        "text": "5. 可选的私有 iCloud 同步（Pro 功能）"
+        "text": "可选 iCloud 同步"
       },
       {
         "type": "p",
-        "text": "iCloud 同步默认为关闭状态。若您主动开启，PastePipe 通过 Apple CloudKit 框架仅将文本历史记录和代码片段同步到与您 Apple 账户绑定的私有数据库中。"
+        "text": "iCloud 同步默认关闭，仅向 PastePipe Pro 用户提供，且需要 macOS 14 或更新版本。你主动开启后，PastePipe 使用 Apple CloudKit 将符合条件的文本历史（包括 HTML 和标签）及片段同步到你 Apple 账户的私有数据库。单条文本载荷超过 700,000 字节时不会同步。"
       },
       {
         "type": "p",
-        "text": "同步通道由 Apple 负责全程传输加密与身份验证，开发者无权访问您的 iCloud 容器。为节省带宽并确保私密性，大尺寸图片、富文本附件、文件引用和 OCR 识别结果始终保留在当前 Mac 本地，不执行云端同步。您可随时在设置中一键暂停或停止同步。"
+        "text": "图像、RTF 富文本载荷、文件引用、图片 OCR 文本、工作流、已保存列表、手动合集和顺序粘贴队列不会通过此同步功能发送；这些资料留在当前 Mac。CloudKit 的账户、传输与存储由 Apple 提供，开发者没有访问你私有 CloudKit 数据库的常规入口。"
+      },
+      {
+        "type": "p",
+        "text": "关闭同步会停止后续同步，但不会删除已存在 iCloud 的副本。同步保持开启时，你删除符合条件的项目会向 CloudKit 提交删除。你也可在 Apple 的 iCloud 设置中管理 iCloud 数据。"
       },
       {
         "type": "h2",
-        "text": "6. 开发者工具集成（MCP 与快捷指令）"
+        "text": "MCP、快捷指令与 AI 应用"
       },
       {
         "type": "p",
-        "text": "PastePipe 提供只读的 Model Context Protocol (MCP) 接口及 macOS 快捷指令（Shortcuts）操作，方便您在本地构建 AI 工作流或自动化脚本。这些接口仅在本地按需调用，不会对外监听或修改您的系统剪贴板，且输出时默认对敏感特征进行脱敏处理。"
+        "text": "PastePipe 的 MCP 接口以本机只读方式提供文本与 OCR 历史查询及工作流预览，不启动剪贴板捕获，也不修改系统剪贴板。macOS 快捷指令可按需读取、搜索文本/OCR 历史或处理输入文本，并返回文本结果。"
+      },
+      {
+        "type": "p",
+        "text": "当你通过 MCP 向兼容 AI 应用请求内容时，所选或返回的文字会提供给该 AI 应用，之后由该应用如何处理取决于其自身的数据规则。PastePipe 会在本机尝试遮盖返回文本中的常见机密模式，但检测仅为尽力而为。使用前请检查所连接 AI 应用的数据处理设置，并避免请求或传输不必要的敏感内容。"
       },
       {
         "type": "h2",
-        "text": "7. App Store 购买与订阅"
+        "text": "购买与付款"
       },
       {
         "type": "p",
-        "text": "PastePipe Pro 的年订阅或终身买断购买完全通过 Apple StoreKit 官方框架与 App Store 通信。开发者不收集、处理或存储任何银行卡号、账单地址或 Apple 账户密码。"
+        "text": "PastePipe Pro 订阅或买断通过 Apple StoreKit 和 App Store 处理。付款信息与 Apple 账户凭据由 Apple 管理，开发者不会收到或保存银行卡号、账单地址或 Apple 账户密码。"
       },
       {
         "type": "h2",
-        "text": "8. 数据保留、导出与彻底删除"
+        "text": "导出、保留与删除"
       },
       {
         "type": "p",
-        "text": "您对自己的数据拥有最高控制权：您可以在应用中逐条删除历史、批量清空列表、清除特定标签或重置全部设置。若您卸载 PastePipe 并移除其沙盒容器，所有本地加密数据和偏好设置将被彻底销毁。若开启了 iCloud 同步，在应用内清空项目也会同步从私有 CloudKit 中删除对应记录。"
+        "text": "完整 PastePipe JSON 归档可包含剪贴板历史、图像、富文本载荷、标签、片段、工作流和已保存列表。该归档是可读的明文 JSON，不会由 PastePipe 设置密码加密。工作流包也以明文 JSON 导出，包含工作流与片段模板，不包含剪贴板历史。请将导出文件保存在可信位置。"
+      },
+      {
+        "type": "p",
+        "text": "你可以在 PastePipe 中删除记录、清空历史或调整自动过期设置。删除本机项目不会改变已导出的归档。若 iCloud 同步开启，符合条件项目的删除会同步到云端；若同步已关闭，云端已有副本仍会保留。卸载应用并删除其数据目录可移除本机数据；iCloud 数据仍需在同步开启时删除，或在 Apple iCloud 设置中管理。"
       },
       {
         "type": "h2",
-        "text": "9. 儿童隐私与政策变更"
+        "text": "支持联系与政策变更"
       },
       {
         "type": "p",
-        "text": "PastePipe 是面向大众的 macOS 效率工具，不针对 13 岁以下儿童收集个人信息。若我们的数据处理方式发生调整，我们将更新此页面并注明更新日期。"
-      },
-      {
-        "type": "h2",
-        "text": "10. 联系我们"
+        "text": "如果你主动发送支持邮件，开发者会收到邮件中你选择提供的信息，用于回复和排查问题。请勿发送密码、私钥、完整剪贴板归档或其他不必要的敏感资料。联系邮箱：zipmaster_support@126.com。"
       },
       {
         "type": "p",
-        "text": "若您对本隐私政策或 PastePipe 的数据处理有任何疑问、意见或反馈，请通过以下方式联系技术支持团队："
-      },
-      {
-        "type": "p",
-        "text": "支持邮箱：zipmaster_support@126.com"
+        "text": "PastePipe 不以 13 岁以下儿童为对象，也不会通过开发者服务器收集儿童信息。若数据处理方式发生变化，我们会更新本政策并注明日期。"
       }
     ],
     "en": [
@@ -3107,123 +3103,119 @@
       },
       {
         "type": "p",
-        "text": "Effective Date: October 28, 2026"
+        "text": "Last updated: December 11, 2026"
       },
       {
         "type": "p",
-        "text": "PastePipe is a macOS clipboard history manager, text transformation pipe, and screen OCR tool. This Privacy Policy explains how PastePipe handles your data when you use clipboard capture, snippet templates, text pipes, screen OCR, optional iCloud sync, and customer support."
+        "text": "PastePipe is a macOS clipboard history, text transformation, snippets, workflow, paste queue, and OCR tool. This policy explains how the app handles local data, optional iCloud sync, system permissions, MCP and Shortcuts integrations, and information you choose to send to support."
       },
       {
         "type": "p",
-        "text": "Core Principles: PastePipe is local-first by design. The app requires no user accounts, operates no developer cloud database, and includes no third-party analytics or advertising tracking SDKs. You retain full control over your clipboard data."
+        "text": "PastePipe processes data on your Mac by default. It requires no developer account, operates no developer data-collection server, and includes no third-party analytics or advertising SDKs. Some features use Apple CloudKit or StoreKit on demand, or share requested content with an AI app you connect; details are below."
       },
       {
         "type": "h2",
-        "text": "1. Clipboard History and Local Storage"
+        "text": "Clipboard capture and local encryption"
       },
       {
         "type": "p",
-        "text": "When you copy text, rich text (RTF/HTML), images, colors, or file paths, PastePipe indexes them locally on your Mac so you can search and access them via global shortcuts (such as ⌘⇧V)."
+        "text": "When the clipboard changes, PastePipe can capture text, HTML/RTF, images, colors, and file references, together with the source app and time, so you can search, organize, and reuse them. You can pause capture, set a history limit (250, 1,000, or 5,000 items) and expiration (never, 7, 30, or 90 days), delete individual items, or clear history."
       },
       {
         "type": "p",
-        "text": "Strong Local Encryption: All locally stored history, saved snippets, tags, and custom workflows are encrypted at rest using AES-GCM. The encryption key is securely generated and kept in the macOS Keychain, inaccessible to unauthorized applications."
+        "text": "Local history content, snippets, workflows, lists, queues, images, rich-text data, and OCR text are encrypted with AES-GCM. The encryption key is held in macOS Keychain. Images and rich-text payloads have separate local storage limits; when a limit is reached, older payload data may be removed while its history entry remains."
       },
       {
         "type": "h2",
-        "text": "2. Password Managers & Secrets Filtering"
+        "text": "Password managers and sensitive-content filtering"
       },
       {
         "type": "p",
-        "text": "To protect sensitive credentials, PastePipe ignores items copied from recognized password managers (such as 1Password, Bitwarden, KeePassXC, and Apple Passwords/Keychain) out of the box."
+        "text": "Sensitive-content filtering is on by default. It checks newly captured text, HTML, and RTF locally and attempts to skip content that looks like an API key, token, password, private key, or credential URL. PastePipe also ignores copied items from password managers such as 1Password, Bitwarden, Keychain Access, and KeePassXC by default; you can adjust these options in Settings."
       },
       {
         "type": "p",
-        "text": "On-Device Secrets Filter: An integrated heuristic filter scans text before saving. If patterns matching API keys, private keys, access tokens, or high-entropy passwords are detected, PastePipe automatically skips recording them. This analysis runs strictly on your Mac."
+        "text": "Filtering uses local patterns and heuristics. It can miss sensitive content or flag ordinary text, and is not a replacement for a password manager, anti-malware tool, or security audit. If image OCR is enabled, a sensitive match may be detected after OCR and the image may then be removed. Images that cannot be read or are not OCR-processed cannot be checked this way."
       },
       {
         "type": "h2",
-        "text": "3. Screen & Image OCR"
+        "text": "Screen and image OCR"
       },
       {
         "type": "p",
-        "text": "When you invoke Screen OCR (⌘⇧2) to select a screen area, or extract text from a copied image, PastePipe utilizes Apple native Vision framework on-device to recognize text and QR codes."
+        "text": "When you press ⌘⇧2 and select a screen area, PastePipe uses Apple Vision on your Mac to recognize text and supported barcodes or QR codes. macOS requests Screen Recording access for screen OCR. PastePipe does not continuously record your screen or listen to audio. Results are copied to the clipboard and added to history according to your settings; if a sensitive filter matches, the result can remain available for that action without being saved as ordinary history."
       },
       {
         "type": "p",
-        "text": "The entire OCR process runs 100% locally on your Mac hardware. Pixels and recognized text are never transmitted to any external server or cloud API."
+        "text": "Automatic OCR for newly copied images is off by default. If you enable it, PastePipe processes eligible new images locally; recognized text and codes can then be searched, copied, or processed. Image pixels and OCR text are not sent to a developer server."
       },
       {
         "type": "h2",
-        "text": "4. macOS System Permissions"
+        "text": "System permissions and direct paste"
       },
       {
         "type": "p",
-        "text": "PastePipe adheres to the principle of least privilege. Core clipboard access and text transformation pipes require no special system permissions:"
-      },
-      {
-        "type": "li",
-        "text": "Screen Recording Permission: Requested only when you press ⌘⇧2 to perform screen OCR. It is used solely to capture the specific rectangle you select. PastePipe never records your screen continuously or monitors audio."
-      },
-      {
-        "type": "li",
-        "text": "Accessibility Permission: Completely optional. Required only if you enable Direct Paste in Settings to simulate keystrokes into the target app. Without this permission, pressing Return copies the clip to the clipboard for manual pasting (⌘V), keeping all core functions intact."
+        "text": "Screen Recording access is used only for screen-area OCR that you start. Accessibility access is optional and used only when you enable Direct Paste to the previous app, where it simulates paste keystrokes. Otherwise, PastePipe copies the selected item to the system clipboard."
       },
       {
         "type": "h2",
-        "text": "5. Optional Private iCloud Sync (Pro)"
+        "text": "Optional iCloud sync"
       },
       {
         "type": "p",
-        "text": "iCloud sync is off by default. When explicitly enabled, PastePipe synchronizes text history and snippet boards via Apple CloudKit directly to your personal, private iCloud container."
+        "text": "iCloud sync is off by default, available only to PastePipe Pro users, and requires macOS 14 or later. When you enable it, PastePipe uses Apple CloudKit to sync eligible text history (including HTML and tags) and snippets to the private database associated with your Apple account. A text payload larger than 700,000 bytes is not synced."
       },
       {
         "type": "p",
-        "text": "Data in transit is encrypted by Apple; developers cannot access your iCloud database. Large images, RTF payloads, file references, and OCR outputs remain on your local Mac. You can disable sync at any time in Settings."
+        "text": "Images, RTF payloads, file references, image OCR text, workflows, saved lists, manual collections, and the paste queue are not sent through this sync feature; they remain on the current Mac. Apple provides CloudKit account, transport, and storage services. The developer has no ordinary access to your private CloudKit database."
+      },
+      {
+        "type": "p",
+        "text": "Turning sync off stops future synchronization but does not delete copies already in iCloud. While sync stays enabled, deleting an eligible item submits its deletion to CloudKit. You can also manage iCloud data in Apple’s iCloud settings."
       },
       {
         "type": "h2",
-        "text": "6. Developer Integrations (MCP & Shortcuts)"
+        "text": "MCP, Shortcuts, and AI apps"
       },
       {
         "type": "p",
-        "text": "PastePipe offers a read-only Model Context Protocol (MCP) server and Apple Shortcuts actions. These integrations run on-demand locally, do not alter your clipboard, and automatically redact common sensitive patterns."
+        "text": "PastePipe’s MCP interface provides read-only, on-device queries of text and OCR history and workflow previews. It does not start clipboard capture or change the system clipboard. macOS Shortcuts can read or search text/OCR history or process supplied text on demand, and returns text results."
+      },
+      {
+        "type": "p",
+        "text": "When you request content through MCP from a compatible AI app, the requested or returned text is shared with that AI app; its later handling is governed by that app’s own practices. PastePipe attempts to redact common secret patterns locally, but detection is best-effort. Review the connected AI app’s data practices and avoid requesting or sending sensitive content that is not needed."
       },
       {
         "type": "h2",
-        "text": "7. In-App Purchases & Subscriptions"
+        "text": "Purchases and payments"
       },
       {
         "type": "p",
-        "text": "Purchases for PastePipe Pro (annual subscription or lifetime unlock) are processed through Apple StoreKit and the Mac App Store. The developer does not receive or store any payment information or Apple account credentials."
+        "text": "PastePipe Pro subscriptions and lifetime purchases are handled through Apple StoreKit and the App Store. Apple manages payment information and Apple account credentials; the developer does not receive or store card numbers, billing addresses, or Apple account passwords."
       },
       {
         "type": "h2",
-        "text": "8. Data Retention, Export, and Deletion"
+        "text": "Exports, retention, and deletion"
       },
       {
         "type": "p",
-        "text": "You can delete individual clips, clear search history, or wipe all records within the app at any time. Uninstalling PastePipe and removing its container directory permanently deletes all local encrypted files. If iCloud sync was active, deleting clips locally propagates deletion to your private CloudKit records."
+        "text": "A full PastePipe JSON archive can include clipboard history, images, rich-text payloads, tags, snippets, workflows, and saved lists. It is readable plaintext JSON and is not password-encrypted by PastePipe. Workflow packs are also exported as plaintext JSON and contain workflows and snippet templates, but not clipboard history. Keep export files somewhere private."
+      },
+      {
+        "type": "p",
+        "text": "You can delete records, clear history, or change expiration settings in PastePipe. Deleting local items does not change an export you already made. If iCloud sync is enabled, deletion of eligible items is sent to iCloud; if sync is off, existing cloud copies remain. Uninstalling the app and removing its data directory removes local data; iCloud data must be deleted while sync is enabled or managed in Apple iCloud settings."
       },
       {
         "type": "h2",
-        "text": "9. Children Privacy & Policy Updates"
+        "text": "Support and policy updates"
       },
       {
         "type": "p",
-        "text": "PastePipe does not knowingly collect information from children under 13. If our privacy practices change, updates will be reflected on this page alongside a revised effective date."
-      },
-      {
-        "type": "h2",
-        "text": "10. Contact Us"
+        "text": "If you send a support email, the developer receives the information you choose to include so we can reply and troubleshoot. Do not send passwords, private keys, a full clipboard archive, or other sensitive information that is not needed. Contact: zipmaster_support@126.com."
       },
       {
         "type": "p",
-        "text": "If you have questions, suggestions, or concerns regarding this Privacy Policy, please reach out to our team at:"
-      },
-      {
-        "type": "p",
-        "text": "Email: zipmaster_support@126.com"
+        "text": "PastePipe is not directed to children under 13 and does not collect children’s information through a developer server. If our data practices change, we will update this policy and its date."
       }
     ]
   },

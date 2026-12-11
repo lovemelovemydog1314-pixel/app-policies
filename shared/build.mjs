@@ -154,7 +154,7 @@ const html = (app, page) => {
         <section class="privacy-callout reveal">
           <div class="callout-symbol" aria-hidden="true"></div>
           <div>
-            <p class="callout-label">隐私摘要</p>
+${p.hidePrivacyCalloutLabel ? '' : '            <p class="callout-label">隐私摘要</p>'}
             <h2>${esc(privacySummaryZh)}</h2>
             <a href="privacy.html">阅读隐私政策 →</a>
           </div>
@@ -301,7 +301,7 @@ const html = (app, page) => {
   }
 
   const assets = '<link rel="stylesheet" href="../shared/site.css?v=20261107">';
-  const scriptVersion = app === 'luxframe' ? '20261211' : '20261107';
+  const scriptVersion = ['luxframe', 'pastepipe'].includes(app) ? '20261211' : '20261107';
   const scripts = `<script defer src="../shared/privacy-source.js?v=${scriptVersion}"></script><script defer src="../shared/content.js?v=${scriptVersion}"></script><script defer src="../shared/site.js?v=${scriptVersion}"></script>`;
   return `<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d14"><meta name="description" content="${esc(description)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><title>${esc(title)}</title>${assets}</head><body data-app="${app}" data-page="${page}">${header}${main}${footer}${scripts}</body></html>\n`;
 };
