@@ -347,7 +347,11 @@
   function revealVisible() {
     document.querySelectorAll('.reveal:not(.revealed)').forEach(el => {
       const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight + 40 && rect.bottom > -40) {
+      // Reveal elements that entered the viewport or have already scrolled past it.
+      // A fast/page-sized scroll can skip an IntersectionObserver callback while
+      // the element is intersecting; leaving the lower-bound check here made
+      // those sections stay transparent forever.
+      if (rect.top < window.innerHeight + 40) {
         el.classList.add('revealed');
         revealObserver?.unobserve(el);
       }
